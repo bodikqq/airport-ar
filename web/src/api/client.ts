@@ -9,6 +9,7 @@ import {
 } from "@aerolens/shared";
 import type {
   CalibratedMapPosition,
+  ChatContext,
   ChatRequest,
   ChatResponse,
   DestinationLookupResponse,
@@ -163,11 +164,13 @@ export async function getFlightInfo(
 export async function sendChat(
   message: string,
   calibratedPosition?: CalibratedMapPosition,
+  context?: ChatContext,
 ): Promise<ChatResponse> {
   const request: ChatRequest = {
     contractVersion: CONTRACT_VERSION,
     message,
     ...(calibratedPosition === undefined ? {} : { calibratedPosition }),
+    ...(context === undefined ? {} : { context }),
   };
   return expectValid(
     validateChatResponse(
