@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="AeroLens web foundation and mock airport assistant"
+    />
+    <link rel="icon" type="image/svg+xml" href="/aerolens-mark.svg" />
+    <title>AeroLens | Mock terminal assistant</title>
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="topbar">
+        <a class="brand" href="/" aria-label="AeroLens home">
+          <img src="/aerolens-mark.svg" alt="" width="38" height="38" />
+          <span>
+            <strong>AeroLens</strong>
+            <small>Terminal assistant</small>
+          </span>
+        </a>
+        <div class="status-cluster" aria-label="System status">
+          <span class="status-pill status-pill--mock">Mock mode</span>
+          <span class="status-pill">Synthetic data</span>
+          <span class="status-pill">No XR session</span>
+        </div>
+      </header>
+
+      <main>
+        <section class="intro" aria-labelledby="page-title">
+          <div>
+            <p class="eyebrow">Web foundation</p>
+            <h1 id="page-title">Ask the demo terminal.</h1>
+            <p class="lede">
+              Explore fixture destinations and exercise the validated mock
+              assistant contract. No physical route is active.
+            </p>
+          </div>
+          <div class="data-status" role="status" aria-live="polite">
+            <span class="data-status__dot" aria-hidden="true"></span>
+            <span id="api-status">Connecting to local API</span>
+          </div>
+        </section>
+
+        <div class="notice" role="note">
+          <strong>Illustrative workspace.</strong>
+          <span>
+            The demo graph is synthetic and not measured. Assistant actions are
+            returned for inspection and are never executed by this page.
+          </span>
+        </div>
+
+        <div class="workspace">
+          <section class="destinations" aria-labelledby="destinations-title">
+            <div class="section-heading">
+              <div>
+                <p class="eyebrow">Known places</p>
+                <h2 id="destinations-title">Demo destinations</h2>
+              </div>
+              <span class="count-badge" id="destination-count">0 places</span>
+            </div>
+            <div
+              class="destination-grid"
+              id="destination-list"
+              aria-live="polite"
+            ></div>
+            <div class="provenance" id="map-provenance"></div>
+          </section>
+
+          <section class="assistant-panel" aria-labelledby="assistant-title">
+            <div class="section-heading">
+              <div>
+                <p class="eyebrow">Assistant</p>
+                <h2 id="assistant-title">Message the mock API</h2>
+              </div>
+              <span class="contract-badge">Contract v1.0.0</span>
+            </div>
+
+            <form id="chat-form" novalidate>
+              <label for="message">Ask about a demo place</label>
+              <div class="composer">
+                <input
+                  id="message"
+                  name="message"
+                  type="text"
+                  maxlength="1000"
+                  autocomplete="off"
+                  placeholder="Where is Gate A1?"
+                  required
+                />
+                <button class="primary-button" id="submit-button" type="submit">
+                  Send
+                </button>
+              </div>
+              <div class="suggestions" aria-label="Example questions">
+                <button type="button" data-prompt="Where is Gate A1?">
+                  Gate A1
+                </button>
+                <button type="button" data-prompt="Take me to the pharmacy">
+                  Pharmacy
+                </button>
+                <button type="button" data-prompt="Where is my gate?">
+                  My demo gate
+                </button>
+                <button type="button" data-prompt="Stop navigation">
+                  Stop
+                </button>
+              </div>
+            </form>
+
+            <div class="request-state" id="request-state" aria-live="polite">
+              <span class="request-state__idle">
+                Ready to call <code>POST /api/v1/assistant/chat</code>
+              </span>
+            </div>
+
+            <article class="response" id="response" hidden>
+              <header class="response__header">
+                <div>
+                  <p class="eyebrow" id="response-origin">Mock API response</p>
+                  <h3>Assistant reply</h3>
+                </div>
+                <span class="mode-badge" id="response-mode"></span>
+              </header>
+              <p class="response__message" id="response-message"></p>
+              <div class="response__block">
+                <h4>Returned action</h4>
+                <div id="response-action"></div>
+              </div>
+              <div class="response__block">
+                <h4>Sources</h4>
+                <ul class="source-list" id="response-sources"></ul>
+              </div>
+            </article>
+
+            <div class="error-panel" id="error-panel" role="alert" hidden>
+              <strong id="error-title">Request failed</strong>
+              <p id="error-message"></p>
+            </div>
+          </section>
+        </div>
+      </main>
+
+      <footer>
+        <span>AeroLens foundation issue #2</span>
+        <span>No tracking, routing, or live provider calls</span>
+      </footer>
+    </div>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

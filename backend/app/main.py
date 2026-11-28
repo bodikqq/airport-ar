@@ -1,0 +1,301 @@
+from __future__ import annotations
+
+import json
+import logging
+import os
+from typing import Annotated, Any
+from uuid import uuid4
+
+from fastapi import FastAPI, Path, Query, Request
+from fastapi.exceptions import RequestValidationError
+from fastapi.responses import JSONResponse
+from pydantic import ValidationError
+from starlette.exceptions import HTTPException as StarletteHTTPException
+
+from .contracts import (
+    CONTRACT_VERSION,
+    ContractIssue,
+    ContractValidationError,
+    require_valid_contract,
+    validate_contract,
+)
+from .data import (
+    DEMO_AIRPORT_INFO,
+    DEMO_FLIGHT_RESPONSE,
+    DEMO_MAP,
+    airport_guidance_source,
+)
+from .mock_assistant import lookup_destinations, mock_chat_response, utc_now
+from .models import ChatRequest
+
+
+logger = logging.getLogger("aerolens.api")
+MODE = os.getenv("AEROLENS_MODE", "mock").strip().lower() or "mock"
+if MODE != "mock":
+    raise RuntimeError(
+        "Only AEROLENS_MODE=mock is implemented in the foundation issue."
+    )
+
+app = FastAPI(
+    title="AeroLens API",
+    version=CONTRACT_VERSION,
+    description="Mock-only foundation API for the AeroLens shared contracts.",
+)
+
+MAX_CHAT_BODY_BYTES = 64 * 1024
+
+
+def _request_id() -> str:
+    return f"req-{uuid4().hex[:16]}"
+
+
+def _details(issues: list[ContractIssue]) -> list[dict[str, str]]:
+    return [
+        {
+            "field": issue.path,
+            "message": issue.message,
+        }
+        for issue in issues[:20]
+    ]
+
+
+def _error_payload(
+    code: str,
+    message: str,
+    request_id: str,
+    details: list[dict[str, str]] | None = None,
+) -> dict[str, Any]:
+    error: dict[str, Any] = {
+        "code": code,
+        "message": message,
+        "requestId": request_id,
+    }
+    if details:
+        error["details"] = details
+    payload = {
+        "contractVersion": CONTRACT_VERSION,
+        "error": error,
+    }
+    require_valid_contract("error", payload)
+    return payload
+
+
+def _error_response(
+    status_code: int,
+    code: str,
+    message: str,
+    request_id: str | None = None,
+    details: list[dict[str, str]] | None = None,
+) -> JSONResponse:
+    return JSONResponse(
+        status_code=status_code,
+        content=_error_payload(
+            code=code,
+            message=message,
+            request_id=request_id or _request_id(),
+            details=details,
+        ),
+    )
+
+
+def _validated_response(payload: dict[str, Any], contract_name: str) -> JSONResponse:
+    require_valid_contract(contract_name, payload)
+    return JSONResponse(content=payload)
+
+
+def _reject_non_finite_json_constant(value: str) -> None:
+    raise ValueError(f"Non-finite JSON number is not allowed: {value}.")
+
+
+@app.exception_handler(RequestValidationError)
+async def request_validation_error(
+    request: Request,
+    exc: RequestValidationError,
+) -> JSONResponse:
+    details = []
+    for error in exc.errors()[:20]:
+        location = [
+            str(part)
+            for part in error["loc"]
+            if part not in {"body", "query", "path"}
+        ]
+        details.append(
+            {
+                "field": ".".join(location) or "request",
+                "message": error["msg"],
+            }
+        )
+    return _error_response(
+        status_code=422,
+        code="INVALID_REQUEST",
+        message="The request did not match the published API contract.",
+        details=details,
+    )
+
+
+@app.exception_handler(StarletteHTTPException)
+async def http_error(
+    request: Request,
+    exc: StarletteHTTPException,
+) -> JSONResponse:
+    code = "INVALID_REQUEST" if exc.status_code < 500 else "INTERNAL_ERROR"
+    return _error_response(
+        status_code=exc.status_code,
+        code=code,
+        message=str(exc.detail),
+    )
+
+
+@app.exception_handler(ContractValidationError)
+async def contract_error(
+    request: Request,
+    exc: ContractValidationError,
+) -> JSONResponse:
+    logger.error("Generated contract validation failure: %s", exc)
+    return _error_response(
+        status_code=500,
+        code="CONTRACT_VALIDATION_FAILED",
+        message="A generated response failed the shared contract.",
+        details=_details(list(exc.issues)),
+    )
+
+
+@app.exception_handler(Exception)
+async def unexpected_error(request: Request, exc: Exception) -> JSONResponse:
+    logger.exception("Unhandled API failure", exc_info=exc)
+    return _error_response(
+        status_code=500,
+        code="INTERNAL_ERROR",
+        message="The API could not complete the request.",
+    )
+
+
+@app.get("/api/v1/health")
+def health() -> JSONResponse:
+    return _validated_response(
+        {
+            "contractVersion": CONTRACT_VERSION,
+            "status": "ok",
+            "mode": "mock",
+            "service": "aerolens-api",
+        },
+        "health",
+    )
+
+
+@app.get("/api/v1/map")
+def map_data() -> JSONResponse:
+    return _validated_response(DEMO_MAP, "map")
+
+
+@app.get("/api/v1/destinations/lookup")
+def destination_lookup(
+    query: Annotated[str, Query(min_length=1, max_length=120)],
+) -> JSONResponse:
+    return _validated_response(
+        lookup_destinations(query),
+        "destination-lookup",
+    )
+
+
+@app.get("/api/v1/flights/{flight_id}")
+def flight_info(
+    flight_id: Annotated[
+        str,
+        Path(min_length=2, max_length=32, pattern=r"^[A-Z0-9][A-Z0-9-]{1,31}$"),
+    ],
+) -> JSONResponse:
+    if flight_id != DEMO_FLIGHT_RESPONSE["flight"]["id"]:
+        return _error_response(
+            status_code=404,
+            code="FLIGHT_NOT_FOUND",
+            message=f'No mock flight is available for "{flight_id}".',
+        )
+    return _validated_response(
+        {
+            **DEMO_FLIGHT_RESPONSE,
+            "generatedAt": utc_now(),
+        },
+        "flight-info",
+    )
+
+
+@app.get("/api/v1/airport-information")
+def airport_information(
+    query: Annotated[str, Query(min_length=1, max_length=240)],
+) -> JSONResponse:
+    payload = {
+        "contractVersion": CONTRACT_VERSION,
+        "query": query,
+        "answer": (
+            "This is a mock airport guidance response. Use the known "
+            "destination lookup for fixture places; live airport information "
+            "is not connected."
+        ),
+        "synthetic": True,
+        "sources": [airport_guidance_source()],
+        "generatedAt": utc_now(),
+    }
+    return _validated_response(payload, "airport-info")
+
+
+@app.post("/api/v1/assistant/chat")
+async def assistant_chat(request: Request) -> JSONResponse:
+    raw_body = await request.body()
+    if len(raw_body) > MAX_CHAT_BODY_BYTES:
+        return _error_response(
+            status_code=413,
+            code="INVALID_REQUEST",
+            message=(
+                f"The chat request body exceeds {MAX_CHAT_BODY_BYTES} bytes."
+            ),
+        )
+
+    try:
+        payload = json.loads(
+            raw_body.decode("utf-8"),
+            parse_constant=_reject_non_finite_json_constant,
+        )
+    except (UnicodeDecodeError, ValueError):
+        return _error_response(
+            status_code=422,
+            code="INVALID_REQUEST",
+            message="The chat request body must be valid JSON.",
+        )
+
+    issues = validate_contract("chat-request", payload)
+    if issues:
+        return _error_response(
+            status_code=422,
+            code="INVALID_REQUEST",
+            message="The chat request did not match the published contract.",
+            details=_details(issues),
+        )
+
+    try:
+        body = ChatRequest.model_validate(payload)
+    except ValidationError as exc:
+        details = [
+            {
+                "field": ".".join(
+                    str(part)
+                    for part in error["loc"]
+                    if part not in {"body"}
+                )
+                or "request",
+                "message": error["msg"],
+            }
+            for error in exc.errors()[:20]
+        ]
+        return _error_response(
+            status_code=422,
+            code="INVALID_REQUEST",
+            message="The chat request could not be normalized.",
+            details=details,
+        )
+
+    demo_flight_id = (
+        body.context.demo_flight_id if body.context is not None else None
+    )
+    response = mock_chat_response(body.message, demo_flight_id)
+    return _validated_response(response, "chat-response")

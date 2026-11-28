@@ -1,0 +1,38 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://aerolens.local/schemas/v1/chat-request.schema.json",
+  "title": "Assistant chat request",
+  "type": "object",
+  "required": [
+    "contractVersion",
+    "message"
+  ],
+  "properties": {
+    "contractVersion": {
+      "const": "1.0.0"
+    },
+    "message": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 1000
+    },
+    "context": {
+      "type": "object",
+      "properties": {
+        "conversationId": {
+          "type": "string",
+          "pattern": "^[a-z0-9][a-z0-9._-]{1,63}$"
+        },
+        "demoFlightId": {
+          "type": "string",
+          "pattern": "^[A-Z0-9][A-Z0-9-]{1,31}$"
+        }
+      },
+      "additionalProperties": false
+    },
+    "calibratedPosition": {
+      "$ref": "calibrated-position.schema.json"
+    }
+  },
+  "additionalProperties": false
+}

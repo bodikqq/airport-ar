@@ -1,0 +1,77 @@
+# Workstreams And Pending Decisions
+
+The boundaries below keep foundation work usable while downstream work remains
+independent. Owners are intentionally unassigned. Nothing in this file records
+team approval, hardware validation, provider selection, or deployment readiness.
+
+## Module Boundaries
+
+| Area | Current deliverable | Downstream owner/status |
+| --- | --- | --- |
+| Foundation | Shared contracts, web/API skeleton, fixtures, docs, checks | Issue #2; review pending |
+| Quest runtime and passthrough | Runtime-neutral adapter interface only | Unassigned; issue #3 pending |
+| Floor survey and map | Illustrative fixture graph only | Unassigned; issue #4 pending |
+| Calibration | Calibrated-position contract and fixture only | Unassigned; issue #5 pending |
+| Graph routing | Route contract and semantic checks only | Unassigned; issue #6 pending |
+| Navigation lifecycle and progress | Route state shape only | Unassigned; issue #7 pending |
+| XR route rendering | No implementation | Unassigned; issue #8 pending |
+| Simulated data and provenance | Synthetic fixtures and source metadata only | Unassigned; issue #9 pending |
+| FastAPI and provider spike | Mock-only API scaffold | Unassigned; issue #10 pending |
+| Grounded AI assistant and tools | Deterministic fixture lookup only | Unassigned; issue #11 pending |
+| UI and action integration | Basic non-XR request/response flow | Unassigned; issue #12 pending |
+| Full physical integration, demo, and HTTPS | Local development proxy guidance only | Unassigned; issue #13 pending |
+| Voice | No implementation | Unassigned; issue #14 pending |
+| ETA and rerouting | No implementation | Unassigned; issue #15 pending |
+| Flight context | Seeded synthetic flight fixture only | Unassigned; issue #16 pending |
+| Full non-XR UI | Foundation page only | Unassigned; issue #17 pending |
+
+The future XR adapter must consume the same validated `NavigationAction` shape
+as the standard web page. XR pose, calibration, routing, and rendering stay
+outside the assistant and do not emit free-form route coordinates.
+
+## Pending Decisions
+
+| Decision | Tracking issue | Status |
+| --- | --- | --- |
+| Confirm IWSDK/WebXR runtime pin and Quest browser behavior | #3 | Pending; no device verification recorded |
+| Confirm secure-context and LAN/headset access path | #3 and #13 | Pending; plain HTTP localhost is desktop-only |
+| Capture floor survey data and select safe waypoints; preferred approach is guided walking with waypoint marking on Quest | #4 | Pending; not implemented, and a hand-drawn map is not required |
+| Choose and validate calibration transform/checkpoint tolerance | #5 | Pending; fixture is not a measured calibration |
+| Implement graph routing and confirm directed reachability and one-way edge semantics | #6 | Pending; v1 connectivity is weak only |
+| Implement navigation lifecycle, progress, and arrival behavior | #7 | Pending; only route shape exists |
+| Implement XR route rendering | #8 | Pending; no XR rendering exists |
+| Confirm synthetic data/provenance boundaries and replacement criteria | #9 | Pending; fixtures remain synthetic |
+| Verify FastAPI deployment and provider integration path | #10 | Pending; mock mode only |
+| Choose LLM model/provider and verify grounded assistant/tool support | #11 | Pending; mock mode only |
+| Integrate validated actions into the user interface | #12 | Pending; basic request/response flow only |
+| Confirm physical integration, demo, hosting, TLS, and same-origin `/api` proxy | #13 | Pending; no hardware or headset-ready URL claimed |
+| Choose STT/TTS provider and verify microphone permissions in XR | #14 | Pending; no voice implementation |
+| Implement ETA calculation and rerouting | #15 | Pending; no implementation |
+| Integrate live or supplied flight context | #16 | Pending; seeded synthetic flight fixture only |
+| Complete the full non-XR UI | #17 | Pending; foundation page only |
+
+## Dependency Shape
+
+- The shared schema and TypeScript/Python validators can be developed without a
+  provider key or live airport service.
+- The mock web page and API can run without XR hardware.
+- XR work may begin after issue #3 confirms the runtime and secure-context
+  approach, while consuming the v1 action and calibrated-position contracts.
+- Floor surveying and map creation (#4) and calibration (#5) can begin
+  independently, but must not relabel illustrative fixture geometry as
+  measured. The preferred survey approach is guided walking with waypoint
+  marking on Quest; that workflow is not yet implemented.
+- Provider work can begin independently, but credentials remain backend-only
+  and must not enter the browser bundle or repository.
+
+## Handoff Checklist
+
+1. Confirm a contract steward and review venue; record the decision in the
+   tracker rather than inferring approval here.
+2. Install from the coordinator-owned lockfiles and run both required checks.
+3. Exchange measured and synthetic source metadata without conflating them.
+4. Validate all client-generated or assistant-generated actions before use.
+5. Confirm HTTPS, same-origin proxying, and device access under #3/#13 before
+   publishing an endpoint for headset testing.
+6. Keep issue-specific implementation changes separate and report unrun or
+   hardware-dependent verification explicitly.

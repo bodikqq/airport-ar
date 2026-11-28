@@ -1,0 +1,45 @@
+{
+  "schemaVersion": "1.0.0",
+  "id": "route-demo-gate-a1",
+  "destinationId": "gate-a1",
+  "floorId": "demo-floor-1",
+  "state": "planned",
+  "points": [
+    {
+      "x": 0,
+      "z": 0
+    },
+    {
+      "x": 0,
+      "z": 8
+    },
+    {
+      "x": 12,
+      "z": 8
+    },
+    {
+      "x": 18,
+      "z": 8
+    }
+  ],
+  "segments": [
+    "edge-entrance-main",
+    "edge-main-east",
+    "edge-east-gate"
+  ],
+  "estimatedDistanceMeters": 26,
+  "estimatedDurationSeconds": 31,
+  "createdAt": "2026-11-28T08:05:00Z",
+  "updatedAt": "2026-11-28T08:05:00Z",
+  "sources": [
+    {
+      "id": "src-demo-route",
+      "type": "computed",
+      "label": "Illustrative route fixture",
+      "synthetic": true,
+      "retrievedAt": "2026-11-28T08:05:00Z",
+      "updatedAt": "2026-11-28T08:05:00Z",
+      "notes": "Example contract payload only; no navigation has started."
+    }
+  ]
+}

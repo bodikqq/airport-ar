@@ -1,0 +1,26 @@
+{
+  "contractVersion": "1.0.0",
+  "query": "chemist",
+  "status": "match",
+  "results": [
+    {
+      "id": "pharmacy",
+      "name": "Pharmacy",
+      "category": "pharmacy",
+      "nodeId": "pharmacy-node",
+      "matchedAlias": "chemist"
+    }
+  ],
+  "sources": [
+    {
+      "id": "src-demo-map",
+      "type": "synthetic",
+      "label": "Illustrative demo graph",
+      "synthetic": true,
+      "retrievedAt": "2026-11-28T08:00:00Z",
+      "updatedAt": "2026-11-28T08:00:00Z",
+      "notes": "Synthetic geometry for integration development. Not measured or safe for physical navigation."
+    }
+  ],
+  "generatedAt": "2026-11-28T08:12:00Z"
+}

@@ -1,0 +1,173 @@
+{
+  "schemaVersion": "1.0.0",
+  "floorId": "demo-floor-1",
+  "name": "Illustrative Demo Terminal",
+  "units": "meters",
+  "coordinateSystem": {
+    "handedness": "right",
+    "upAxis": "y",
+    "xAxis": "east/right",
+    "zAxis": "south/back"
+  },
+  "geometryStatus": "illustrative",
+  "nodes": [
+    {
+      "id": "entrance",
+      "x": 0,
+      "z": 0,
+      "kind": "entrance",
+      "name": "Demo entrance"
+    },
+    {
+      "id": "main-junction",
+      "x": 0,
+      "z": 8,
+      "kind": "junction",
+      "name": "Main junction"
+    },
+    {
+      "id": "east-junction",
+      "x": 12,
+      "z": 8,
+      "kind": "junction",
+      "name": "East junction"
+    },
+    {
+      "id": "gate-a1-node",
+      "x": 18,
+      "z": 8,
+      "kind": "service",
+      "name": "Gate A1 entrance"
+    },
+    {
+      "id": "pharmacy-node",
+      "x": -6,
+      "z": 8,
+      "kind": "service",
+      "name": "Pharmacy entrance"
+    },
+    {
+      "id": "restroom-node",
+      "x": 0,
+      "z": 14,
+      "kind": "service",
+      "name": "Restroom entrance"
+    },
+    {
+      "id": "help-desk-node",
+      "x": 12,
+      "z": 14,
+      "kind": "service",
+      "name": "Help desk entrance"
+    }
+  ],
+  "edges": [
+    {
+      "id": "edge-entrance-main",
+      "from": "entrance",
+      "to": "main-junction",
+      "bidirectional": true,
+      "lengthMeters": 8,
+      "accessible": true
+    },
+    {
+      "id": "edge-main-east",
+      "from": "main-junction",
+      "to": "east-junction",
+      "bidirectional": true,
+      "lengthMeters": 12,
+      "accessible": true
+    },
+    {
+      "id": "edge-east-gate",
+      "from": "east-junction",
+      "to": "gate-a1-node",
+      "bidirectional": true,
+      "lengthMeters": 6,
+      "accessible": true
+    },
+    {
+      "id": "edge-main-pharmacy",
+      "from": "main-junction",
+      "to": "pharmacy-node",
+      "bidirectional": true,
+      "lengthMeters": 6,
+      "accessible": true
+    },
+    {
+      "id": "edge-main-restroom",
+      "from": "main-junction",
+      "to": "restroom-node",
+      "bidirectional": true,
+      "lengthMeters": 6,
+      "accessible": true
+    },
+    {
+      "id": "edge-east-help",
+      "from": "east-junction",
+      "to": "help-desk-node",
+      "bidirectional": true,
+      "lengthMeters": 6,
+      "accessible": true
+    }
+  ],
+  "destinations": [
+    {
+      "id": "gate-a1",
+      "name": "Gate A1",
+      "category": "gate",
+      "nodeId": "gate-a1-node",
+      "aliases": [
+        "gate a1",
+        "a1",
+        "my gate",
+        "departure gate"
+      ]
+    },
+    {
+      "id": "pharmacy",
+      "name": "Pharmacy",
+      "category": "pharmacy",
+      "nodeId": "pharmacy-node",
+      "aliases": [
+        "pharmacy",
+        "chemist",
+        "medicine"
+      ]
+    },
+    {
+      "id": "restroom",
+      "name": "Restroom",
+      "category": "restroom",
+      "nodeId": "restroom-node",
+      "aliases": [
+        "restroom",
+        "toilet",
+        "washroom",
+        "bathroom"
+      ]
+    },
+    {
+      "id": "help-desk",
+      "name": "Help Desk",
+      "category": "help-desk",
+      "nodeId": "help-desk-node",
+      "aliases": [
+        "help desk",
+        "information",
+        "information desk"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "src-demo-map",
+      "type": "synthetic",
+      "label": "Illustrative demo graph",
+      "synthetic": true,
+      "retrievedAt": "2026-11-28T08:00:00Z",
+      "updatedAt": "2026-11-28T08:00:00Z",
+      "notes": "Synthetic geometry for integration development. Not measured or safe for physical navigation."
+    }
+  ]
+}
