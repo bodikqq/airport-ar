@@ -9,7 +9,7 @@ team approval, hardware validation, provider selection, or deployment readiness.
 | Area | Current deliverable | Downstream owner/status |
 | --- | --- | --- |
 | Foundation | Shared contracts, web/API skeleton, fixtures, docs, checks | Issue #2; review pending |
-| Quest runtime and passthrough | Runtime-neutral adapter interface only | Unassigned; issue #3 pending |
+| Quest runtime and passthrough | Standalone IWSDK 1.1.0 spike, typed pose/session adapter, 75 tests | Issue #3: basic Quest smoke test user-reported; full validation and foundation integration pending |
 | Floor survey and map | Illustrative fixture graph only | Unassigned; issue #4 pending |
 | Calibration | Calibrated-position contract and fixture only | Unassigned; issue #5 pending |
 | Graph routing | Route contract and semantic checks only | Unassigned; issue #6 pending |
@@ -33,8 +33,8 @@ outside the assistant and do not emit free-form route coordinates.
 
 | Decision | Tracking issue | Status |
 | --- | --- | --- |
-| Confirm IWSDK/WebXR runtime pin and Quest browser behavior | #3 | Pending; no device verification recorded |
-| Confirm secure-context and LAN/headset access path | #3 and #13 | Pending; plain HTTP localhost is desktop-only |
+| Confirm IWSDK/WebXR runtime pin and Quest browser behavior | #3 | IWSDK 1.1.0 pinned; basic Quest AR/passthrough/marker test user-reported; exact Browser/OS versions and remaining checks pending |
+| Confirm secure-context and LAN/headset access path | #3 and #13 | Local HTTPS LAN launch user-reported for xr-spike; deployment remains pending |
 | Capture floor survey data and select safe waypoints; preferred approach is guided walking with waypoint marking on Quest | #4 | Pending; not implemented, and a hand-drawn map is not required |
 | Choose and validate calibration transform/checkpoint tolerance | #5 | Pending; fixture is not a measured calibration |
 | Implement graph routing and confirm directed reachability and one-way edge semantics | #6 | Pending; v1 connectivity is weak only |

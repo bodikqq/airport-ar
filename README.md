@@ -75,6 +75,25 @@ verified HTTPS path from the #3 Quest runtime/passthrough work and an HTTPS
 deployment with a same-origin reverse proxy to `/api` from #13. No ready-made
 tunnel or headset URL is claimed here.
 
+## Quest 3 Runtime Spike
+
+The isolated [xr-spike](xr-spike/README.md) pins IWSDK 1.1.0 and provides an
+HTTPS scene with a floor marker, pose/session adapter, recovery UI, and microphone
+permission check. It has its own package and lockfile:
+
+```sh
+cd xr-spike
+npm ci
+npm run dev
+```
+
+Open the printed HTTPS Network URL in Meta Quest Browser. Basic AR entry,
+passthrough, marker visibility, and stability during head turns were confirmed
+by the user on 2026-11-28. Exact device versions, diagnostic values, measured
+drift, and the remaining device checks are tracked in
+[docs/quest3-runtime-validation.md](docs/quest3-runtime-validation.md).
+Integration with the foundation web client remains separate.
+
 ## Checks
 
 JavaScript and public-build checks:
@@ -87,6 +106,8 @@ That command runs shared/web TypeScript checks, Vitest, the Vite build, and the
 public-output scanner. The scanner fails if `web/dist` is missing or contains
 specific private configuration or credential markers. It does not use the
 network.
+
+For the isolated Quest spike, run `npm --prefix xr-spike run check`.
 
 Backend tests:
 

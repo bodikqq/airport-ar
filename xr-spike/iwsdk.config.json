@@ -1,0 +1,50 @@
+{
+  "$schema": "./node_modules/@iwsdk/core/dist/schemas/iwsdk-project.v1.schema.json",
+  "version": "iwsdk.project.v1",
+  "scene": "./public/scenes/main.iwsdk.scene.json",
+  "world": {
+    "xr": {
+      "mode": "ar",
+      "offer": "none",
+      "referenceSpace": {
+        "type": "local-floor",
+        "required": false,
+        "fallbackOrder": ["local"]
+      },
+      "restoreCameraOnExit": true,
+      "features": {
+        "handTracking": true
+      }
+    },
+    "input": {
+      "canvasPointerEvents": true
+    },
+    "render": {
+      "fov": 70,
+      "near": 0.01,
+      "far": 50,
+      "camera": {
+        "position": [0, 1.6, 0],
+        "lookAt": [0, 0.5, -2]
+      }
+    },
+    "features": {
+      "locomotion": false,
+      "grabbing": false,
+      "physics": false,
+      "sceneUnderstanding": false,
+      "environmentRaycast": false,
+      "spatialUI": false
+    }
+  },
+  "dev": {
+    "emulator": {
+      "device": "metaQuest3",
+      "environment": "sunlit_living_room",
+      "activation": "localhost",
+      "userAgentException": {
+        "source": "OculusBrowser"
+      }
+    }
+  }
+}
