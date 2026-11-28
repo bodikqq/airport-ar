@@ -1,0 +1,119 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://aerolens.local/schemas/v1/calibrated-position.schema.json",
+  "title": "Calibrated map position",
+  "type": "object",
+  "required": [
+    "floorId",
+    "mapPosition",
+    "units",
+    "frame",
+    "calibrationId",
+    "validity",
+    "calibratedAt",
+    "sources"
+  ],
+  "properties": {
+    "floorId": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9-]{1,63}$"
+    },
+    "mapPosition": {
+      "type": "object",
+      "required": [
+        "x",
+        "z"
+      ],
+      "properties": {
+        "x": {
+          "type": "number"
+        },
+        "z": {
+          "type": "number"
+        }
+      },
+      "additionalProperties": false
+    },
+    "units": {
+      "const": "meters"
+    },
+    "frame": {
+      "const": "map"
+    },
+    "calibrationId": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9-]{1,63}$"
+    },
+    "validity": {
+      "type": "object",
+      "required": [
+        "valid",
+        "trackingState",
+        "reasons"
+      ],
+      "properties": {
+        "valid": {
+          "type": "boolean"
+        },
+        "trackingState": {
+          "type": "string",
+          "enum": [
+            "tracked",
+            "limited",
+            "lost",
+            "uninitialized"
+          ]
+        },
+        "reasons": {
+          "type": "array",
+          "maxItems": 10,
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 240
+          }
+        }
+      },
+      "oneOf": [
+        {
+          "properties": {
+            "valid": {
+              "const": true
+            },
+            "trackingState": {
+              "const": "tracked"
+            },
+            "reasons": {
+              "type": "array",
+              "maxItems": 0
+            }
+          }
+        },
+        {
+          "properties": {
+            "valid": {
+              "const": false
+            },
+            "reasons": {
+              "type": "array",
+              "minItems": 1
+            }
+          }
+        }
+      ],
+      "additionalProperties": false
+    },
+    "calibratedAt": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(?:\\.\\d+)?Z$"
+    },
+    "sources": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "source.schema.json"
+      }
+    }
+  },
+  "additionalProperties": false
+}

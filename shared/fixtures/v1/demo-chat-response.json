@@ -1,0 +1,24 @@
+{
+  "id": "chat-example-gate-a1",
+  "contractVersion": "1.0.0",
+  "mode": "mock",
+  "message": "Gate A1 is available in the illustrative demo graph. A navigation request is ready for the client to validate.",
+  "actions": [
+    {
+      "type": "START_NAVIGATION",
+      "destinationId": "gate-a1"
+    }
+  ],
+  "sources": [
+    {
+      "id": "src-demo-map",
+      "type": "synthetic",
+      "label": "Illustrative demo graph",
+      "synthetic": true,
+      "retrievedAt": "2026-11-28T08:00:00Z",
+      "updatedAt": "2026-11-28T08:00:00Z",
+      "notes": "Synthetic geometry for integration development. Not measured or safe for physical navigation."
+    }
+  ],
+  "createdAt": "2026-11-28T08:10:00Z"
+}

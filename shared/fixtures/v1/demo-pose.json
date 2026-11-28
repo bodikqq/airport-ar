@@ -1,0 +1,16 @@
+{
+  "timestamp": "2026-11-28T08:25:00Z",
+  "trackingState": "tracked",
+  "position": {
+    "x": 0.2,
+    "y": 1.6,
+    "z": 0.4
+  },
+  "orientation": {
+    "x": 0,
+    "y": 0,
+    "z": 0,
+    "w": 1
+  },
+  "confidence": 0.94
+}

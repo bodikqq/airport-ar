@@ -1,0 +1,18 @@
+{
+  "contractVersion": "1.0.0",
+  "query": "Where is the pharmacy?",
+  "answer": "The illustrative demo pharmacy is west of the main junction. Use the known destination lookup before any navigation request.",
+  "synthetic": true,
+  "sources": [
+    {
+      "id": "src-demo-guidance",
+      "type": "synthetic",
+      "label": "Mock airport guidance",
+      "synthetic": true,
+      "retrievedAt": "2026-11-28T08:20:00Z",
+      "updatedAt": "2026-11-28T08:20:00Z",
+      "notes": "Fictional guidance for offline development."
+    }
+  ],
+  "generatedAt": "2026-11-28T08:20:00Z"
+}

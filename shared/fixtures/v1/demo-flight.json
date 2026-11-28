@@ -1,0 +1,25 @@
+{
+  "contractVersion": "1.0.0",
+  "synthetic": true,
+  "flight": {
+    "id": "DEMO-100",
+    "flightNumber": "AL100",
+    "airline": "AeroLens Demo Air",
+    "status": "delayed",
+    "gateDestinationId": "gate-a1",
+    "scheduledDepartureAt": "2026-11-28T18:30:00Z",
+    "updatedAt": "2026-11-28T08:15:00Z"
+  },
+  "sources": [
+    {
+      "id": "src-demo-flight",
+      "type": "synthetic",
+      "label": "Demo flight schedule",
+      "synthetic": true,
+      "retrievedAt": "2026-11-28T08:15:00Z",
+      "updatedAt": "2026-11-28T08:15:00Z",
+      "notes": "Fictional flight data for the hackathon prototype."
+    }
+  ],
+  "generatedAt": "2026-11-28T08:15:00Z"
+}

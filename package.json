@@ -1,0 +1,28 @@
+{
+  "name": "aerolens",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Web-first AeroLens airport assistant foundation workspace",
+  "packageManager": "npm@11.6.2",
+  "engines": {
+    "node": ">=24"
+  },
+  "workspaces": [
+    "shared",
+    "web"
+  ],
+  "devDependencies": {
+    "@types/node": "24.19.4"
+  },
+  "scripts": {
+    "dev": "npm run dev:web",
+    "dev:web": "npm run dev --workspace @aerolens/web",
+    "dev:api": "node scripts/dev-api.mjs",
+    "typecheck": "npm run typecheck --workspace @aerolens/shared && npm run typecheck --workspace @aerolens/web",
+    "test": "npm run test --workspace @aerolens/shared && npm run test --workspace @aerolens/web",
+    "build": "npm run build --workspace @aerolens/web",
+    "test:public-build-check": "node scripts/check-public-build.test.mjs",
+    "check:public": "npm run test:public-build-check && node scripts/check-public-build.mjs",
+    "check": "npm run typecheck && npm run test && npm run build && npm run check:public"
+  }
+}

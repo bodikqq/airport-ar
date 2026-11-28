@@ -1,0 +1,27 @@
+{
+  "floorId": "demo-floor-1",
+  "mapPosition": {
+    "x": 0.2,
+    "z": 0.4
+  },
+  "units": "meters",
+  "frame": "map",
+  "calibrationId": "calibration-demo-1",
+  "validity": {
+    "valid": true,
+    "trackingState": "tracked",
+    "reasons": []
+  },
+  "calibratedAt": "2026-11-28T08:25:00Z",
+  "sources": [
+    {
+      "id": "src-demo-calibration",
+      "type": "computed",
+      "label": "Illustrative calibration fixture",
+      "synthetic": true,
+      "retrievedAt": "2026-11-28T08:25:00Z",
+      "updatedAt": "2026-11-28T08:25:00Z",
+      "notes": "Example transform output only. This is not a measured calibration."
+    }
+  ]
+}
