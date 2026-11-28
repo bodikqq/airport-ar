@@ -23,3 +23,8 @@ work/
 
 .DS_Store
 Thumbs.db
+
+# Local agent instructions and secrets
+/AGENTS.md
+/docs/tcodex-agents.md
+/.env

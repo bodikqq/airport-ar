@@ -45,3 +45,26 @@ jobs:
 
       - name: Run backend tests
         run: python -m pytest backend/tests -q
+
+  xr-spike:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: xr-spike
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: npm
+          cache-dependency-path: xr-spike/package-lock.json
+
+      - name: Install XR dependencies
+        run: npm ci
+
+      - name: Run XR typecheck, tests, and build
+        run: npm run check
