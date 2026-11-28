@@ -49,6 +49,17 @@ def test_all_representative_fixtures_validate() -> None:
     assert validate_contract("flight-info", fixture("demo-flight.json")) == []
 
 
+def test_health_contract_accepts_mock_and_live_modes() -> None:
+    health = {
+        "contractVersion": "1.0.0",
+        "status": "ok",
+        "service": "aerolens-api",
+    }
+    assert validate_contract("health", {**health, "mode": "mock"}) == []
+    assert validate_contract("health", {**health, "mode": "live"}) == []
+    assert_rejected(validate_contract("health", {**health, "mode": "other"}))
+
+
 def test_action_contract_rejects_invalid_shapes() -> None:
     assert_rejected(
         validate_contract(

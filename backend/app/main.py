@@ -8,6 +8,7 @@ from uuid import uuid4
 
 from fastapi import FastAPI, Path, Query, Request
 from fastapi.exceptions import RequestValidationError
+from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 from pydantic import ValidationError
 from starlette.exceptions import HTTPException as StarletteHTTPException
@@ -25,22 +26,38 @@ from .data import (
     DEMO_MAP,
     airport_guidance_source,
 )
+from .llm_provider import LiveProviderError, live_chat_response
 from .mock_assistant import lookup_destinations, mock_chat_response, utc_now
 from .models import ChatRequest
 
 
 logger = logging.getLogger("aerolens.api")
 MODE = os.getenv("AEROLENS_MODE", "mock").strip().lower() or "mock"
-if MODE != "mock":
-    raise RuntimeError(
-        "Only AEROLENS_MODE=mock is implemented in the foundation issue."
-    )
+if MODE not in {"mock", "live"}:
+    raise RuntimeError("AEROLENS_MODE must be 'mock' or 'live'.")
 
 app = FastAPI(
     title="AeroLens API",
     version=CONTRACT_VERSION,
-    description="Mock-only foundation API for the AeroLens shared contracts.",
+    description=(
+        "AeroLens shared-contract API. Serves deterministic mock responses "
+        "in mock mode and live assistant responses via the configured LLM "
+        "provider in live mode."
+    ),
 )
+
+_cors_origins = [
+    origin.strip()
+    for origin in os.getenv("AEROLENS_CORS_ORIGINS", "").split(",")
+    if origin.strip()
+]
+if _cors_origins:
+    app.add_middleware(
+        CORSMiddleware,
+        allow_origins=_cors_origins,
+        allow_methods=["GET", "POST", "OPTIONS"],
+        allow_headers=["Content-Type", "Accept", "Authorization"],
+    )
 
 MAX_CHAT_BODY_BYTES = 64 * 1024
 
@@ -176,7 +193,7 @@ def health() -> JSONResponse:
         {
             "contractVersion": CONTRACT_VERSION,
             "status": "ok",
-            "mode": "mock",
+            "mode": MODE,
             "service": "aerolens-api",
         },
         "health",
@@ -297,5 +314,24 @@ async def assistant_chat(request: Request) -> JSONResponse:
     demo_flight_id = (
         body.context.demo_flight_id if body.context is not None else None
     )
-    response = mock_chat_response(body.message, demo_flight_id)
+    conversation_id = (
+        body.context.conversation_id if body.context is not None else None
+    )
+    calibrated_position = payload.get("calibratedPosition")
+    if MODE == "mock":
+        response = mock_chat_response(body.message, demo_flight_id)
+    else:
+        try:
+            response = live_chat_response(
+                message=body.message,
+                demo_flight_id=demo_flight_id,
+                conversation_id=conversation_id,
+                calibrated_position=calibrated_position,
+            )
+        except LiveProviderError as exc:
+            return _error_response(
+                status_code=exc.status_code,
+                code=exc.code,
+                message=exc.message,
+            )
     return _validated_response(response, "chat-response")

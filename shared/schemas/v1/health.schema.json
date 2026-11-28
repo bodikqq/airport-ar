@@ -17,7 +17,8 @@
       "const": "ok"
     },
     "mode": {
-      "const": "mock"
+      "type": "string",
+      "enum": ["mock", "live"]
     },
     "service": {
       "const": "aerolens-api"

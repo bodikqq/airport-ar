@@ -232,6 +232,6 @@ export interface AirportInfoResponse {
 export interface HealthResponse {
   contractVersion: ContractVersion;
   status: "ok";
-  mode: "mock";
+  mode: "mock" | "live";
   service: "aerolens-api";
 }
