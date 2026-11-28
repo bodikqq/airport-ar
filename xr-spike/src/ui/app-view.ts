@@ -80,6 +80,7 @@ export class AppView {
   showBootError(message: string): void {
     this.bootError.hidden = false;
     this.bootError.textContent = message;
+    byId<HTMLButtonElement>('boot-retry').hidden=false;
   }
 
   setMicrophoneStatus(

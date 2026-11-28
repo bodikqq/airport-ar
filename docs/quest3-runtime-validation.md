@@ -82,7 +82,7 @@ evidence.
 5. У `xr-spike/` виконайте `npm ci && npm run dev`. Сервер слухає
    `0.0.0.0:8081`; Vite/IWSDK генерує HTTPS-сертифікат у `.iwsdk/https/` з SAN
    для localhost, loopback і non-internal IPv4-адрес.
-6. Відкрийте на шоломі `https://<LAN_IP>:8081/` і прийміть попередження
+6. Відкрийте на шоломі `https://<LAN_IP>:8081/?runtime=1` і прийміть попередження
    локального development certificate для цієї адреси, як описано в
    [офіційній інструкції IWSDK](https://iwsdk.dev/guides/02-testing-experience.html).
 7. Перевірте `HTTPS: так` і `WebXR AR: так`, потім фактичний вхід в AR. Сам факт
@@ -94,7 +94,7 @@ evidence.
 
 1. У Quest 3 знайдіть і запишіть точні версії Browser та OS/firmware. Запишіть
    також фактичний шлях, де їх було знайдено.
-2. Запустіть dev server і відкрийте саме Network URL `https://<LAN_IP>:8081/`
+2. Запустіть dev server і відкрийте саме Network URL `https://<LAN_IP>:8081/?runtime=1`
    у Meta Quest Browser.
 3. Прийміть попередження локального development certificate, якщо воно
    з’явиться. До входу в AR перевірте HTTPS-адресу та діагностику

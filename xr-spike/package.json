@@ -8,6 +8,7 @@
   },
   "scripts": {
     "dev": "vite",
+    "demo": "npm run build && vite preview --host 0.0.0.0 --port 8081 --strictPort",
     "build": "vite build",
     "preview": "vite preview --host 0.0.0.0",
     "typecheck": "tsc --noEmit",

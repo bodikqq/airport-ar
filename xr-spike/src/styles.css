@@ -303,6 +303,19 @@ button:disabled {
   line-height: 1.45;
 }
 
+.mode-links { display: flex; gap: 16px; margin-bottom: 16px; font-size: 0.85rem; }
+.mode-links a { color: #71f7ca; }
+#survey-controls { display: none; }
+html[data-mode="survey"] #survey-controls { display: block; }
+html[data-mode="survey"] .panel { width: min(600px, calc(100vw - 36px)); }
+#survey-controls p { font-size: 0.8rem; line-height: 1.5; margin: 10px 0; color: #b6ccdc; }
+#survey-controls label { display: grid; gap: 5px; margin-top: 12px; }
+#survey-controls input { flex: 1; min-width: 0; padding: 9px; background: #102b3e; color: #fff; border: 1px solid #50778e; border-radius: 6px; font: inherit; }
+.location-card { padding: 16px; margin-bottom: 16px; border: 1px solid #3e7186; border-radius: 16px; background: #0b2535; }
+.location-row { display: flex; gap: 8px; align-items: stretch; margin-top: 5px; }
+.location-row select { flex: 1; min-width: 0; padding: 10px; border: 1px solid #50778e; border-radius: 8px; background: #102b3e; color: #fff; font: inherit; }
+html[data-mode="survey"] .metrics, html[data-mode="survey"] .pose-card, html[data-mode="survey"] .microphone-card, html[data-mode="survey"] .footnote { display: none; }
+
 .boot-error {
   position: fixed;
   right: 20px;

@@ -1,4 +1,4 @@
-import { describe, expect, it, vi } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import {
   detectImmersiveAr,
   type ImmersiveArSystem,
@@ -15,7 +15,14 @@ function xrSystem(result: boolean | Error): ImmersiveArSystem {
   };
 }
 
+afterEach(()=>vi.useRealTimers());
 describe('detectImmersiveAr', () => {
+  it('returns an explicit error if the browser capability query never settles',async()=>{
+    vi.useFakeTimers();
+    const pending=detectImmersiveAr({secureContext:true,xr:{isSessionSupported:()=>new Promise(()=>{})}});
+    await vi.advanceTimersByTimeAsync(5001);
+    await expect(pending).resolves.toMatchObject({arSupported:null,error:expect.stringContaining('Перевірка WebXR')});
+  });
   it('reports insecure context without probing the XR runtime', async () => {
     const xr = xrSystem(true);
 
