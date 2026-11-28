@@ -1,9 +1,10 @@
 # AeroLens
 
 AeroLens is a web-first airport assistant foundation for the TELIT Hackathon
-"Ask the Airport" challenge. This repository currently implements issue #2:
-the runnable web/API skeleton, versioned shared contracts, deterministic mock
-assistant, illustrative fixtures, and local verification commands.
+"Ask the Airport" challenge. The repository includes the issue #2 web/API
+foundation, shared contracts and mock assistant, plus a standalone Quest runtime,
+guided floor survey and persistent-anchor relocalization. Physical survey and
+anchor accuracy validation remain pending.
 
 The fixture map is synthetic and illustrative. It is not a measured floor plan
 and must not be used for physical navigation.
@@ -129,9 +130,10 @@ HTTPS scene with a floor marker, pose/session adapter, recovery UI, and micropho
 permission check. It has its own package and lockfile:
 
 ```sh
+npm ci
 cd xr-spike
 npm ci
-npm run dev
+npm run demo
 ```
 
 Open the printed HTTPS Network URL in Meta Quest Browser. Basic AR entry,
@@ -140,8 +142,13 @@ by the user on 2026-11-28. Exact device versions, diagnostic values, measured
 drift, and the remaining device checks are tracked in
 [docs/quest3-runtime-validation.md](docs/quest3-runtime-validation.md).
 
-The xr-spike HTTPS dev server also proxies same-origin `/api` to FastAPI,
-mirroring `web/vite.config.ts`. The target comes from
+The room demo at `https://<LAN_IP>:8081/` captures geometry from Quest Space Setup
+and saves named locations with persistent anchors. Select an existing location
+and enter AR to restore its saved geometry. Runtime diagnostics are available
+at `/?runtime=1`. See the [Quest room scanning instructions](docs/floor-survey.md).
+
+The xr-spike HTTPS dev server (`npm run dev` in `xr-spike`) proxies same-origin
+`/api` to FastAPI, mirroring `web/vite.config.ts`. The target comes from
 `AEROLENS_API_PROXY_TARGET` (loaded from the repository-root env, default
 `http://127.0.0.1:8000`) and stays in the server config only. This lets a Quest
 headset or any HTTPS browser on the LAN exercise API/chat calls from an HTTPS
@@ -269,7 +276,8 @@ Before parallel implementation starts:
    Quest.
 4. Replace illustrative geometry only after the #4 floor survey/map and #5
    calibration work has measured, reviewed data. The preferred mapping approach
-   is guided walking with waypoint marking on Quest; it is not implemented, and
-   a hand-drawn map is not required.
+   is the implemented guided walking mode with waypoint marking on Quest;
+   physical device validation and a measured map are pending. An annotated SVG
+   is generated from captured points; a hand-drawn map is not required.
 5. Confirm #13 deployment and HTTPS reverse-proxy details before advertising a
    headset URL.

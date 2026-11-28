@@ -13,7 +13,8 @@
       },
       "restoreCameraOnExit": true,
       "features": {
-        "handTracking": true
+        "handTracking": true,
+        "anchors": true
       }
     },
     "input": {

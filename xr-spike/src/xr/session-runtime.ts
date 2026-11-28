@@ -141,7 +141,7 @@ export class SessionRuntime {
     this.stopXRFrame = this.world.onXRFrame(this.handleXRFrame);
   }
 
-  enter(): void {
+  enter(options?: Parameters<World['launchXR']>[0]): void {
     if (this.session != null || this.adapter.getSnapshot().phase === 'requesting') {
       return;
     }
@@ -158,7 +158,7 @@ export class SessionRuntime {
       // Called directly from the click handler so the browser still sees user
       // activation. IWSDK handles requestSession(), reference-space adoption and
       // transparent-background switching.
-      this.world.launchXR();
+      this.world.launchXR(options);
     } catch (error) {
       this.adapter.markRequestFailure(error);
       return;

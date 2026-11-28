@@ -1,3 +1,5 @@
+import { bootStage } from '../boot-stage.js';
+
 export interface ImmersiveArSystem {
   isSessionSupported(mode: 'immersive-ar'): Promise<boolean>;
 }
@@ -54,7 +56,7 @@ export async function detectImmersiveAr(
     return {
       secureContext: true,
       webXrAvailable: true,
-      arSupported: await input.xr.isSessionSupported('immersive-ar'),
+      arSupported: await bootStage('Перевірка WebXR',()=>input.xr!.isSessionSupported('immersive-ar'),5000),
       error: null,
     };
   } catch (error) {
