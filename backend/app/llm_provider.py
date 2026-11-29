@@ -21,6 +21,7 @@ from .data import (
     flight_source,
     map_source,
 )
+from .flights import get_airport_flights
 from .mock_assistant import detect_language, utc_now
 from .rag_index import (
     search_knowledge as search_ksc_knowledge,
@@ -64,6 +65,16 @@ SYSTEM_PROMPT = (
     "stop_navigation operate only on the synthetic DEMO_MAP and DEMO-100 "
     "fixtures. They are not live flight, gate, queue, parking-availability, "
     "or KSC indoor-navigation data.\n"
+    "- get_airport_flights queries a configured live provider for real KSC "
+    "arrivals or departures. Use it for real flight status, arrivals, or "
+    "departures; state only fields it returns. Present provider data as "
+    "provider data, not as an official airport statement. Do not claim live "
+    "gate, queue, or parking information beyond the tool result.\n"
+    "- get_flight_info is the synthetic DEMO-100 fixture only. Never use it "
+    "for a real KSC flight and never mix DEMO-100 with get_airport_flights.\n"
+    "- If get_airport_flights returns unavailable, stale, or empty, say so "
+    "plainly and point to the airline or airport. If the user asks about "
+    "'my flight' without a flight number, ask for the flight number.\n"
     "- When find_destination returns an exact demo destination for a specific "
     "place lookup, answer only from that demo result. Do not also call "
     "search_knowledge or get_airport_information for that place, and do not "
@@ -273,8 +284,8 @@ TOOLS: list[dict[str, Any]] = [
         "function": {
             "name": "get_flight_info",
             "description": (
-                "Look up the synthetic DEMO-100 flight. No live flight feed "
-                "is connected."
+                "Look up the synthetic DEMO-100 fixture only. Never use this "
+                "for a real KSC flight and never mix it with live flight data."
             ),
             "parameters": {
                 "type": "object",
@@ -287,6 +298,41 @@ TOOLS: list[dict[str, Any]] = [
                         ),
                     }
                 },
+                "additionalProperties": False,
+            },
+        },
+    },
+    {
+        "type": "function",
+        "function": {
+            "name": "get_airport_flights",
+            "description": (
+                "Look up provider-backed live arrivals or departures for "
+                "Košice Airport (KSC). Use only for real flight status, "
+                "arrivals, or departures. The result may be unavailable, "
+                "stale, or empty; never invent a status or gate. Do not use "
+                "this for the synthetic DEMO-100 fixture."
+            ),
+            "parameters": {
+                "type": "object",
+                "properties": {
+                    "direction": {
+                        "type": "string",
+                        "enum": ["arrivals", "departures"],
+                    },
+                    "flight_number": {
+                        "type": "string",
+                        "description": (
+                            "Optional flight number, for example FR1234."
+                        ),
+                    },
+                    "limit": {
+                        "type": "integer",
+                        "minimum": 1,
+                        "maximum": 10,
+                    },
+                },
+                "required": ["direction"],
                 "additionalProperties": False,
             },
         },
@@ -422,6 +468,7 @@ class _ToolSession:
         self.demo_flight_id = demo_flight_id
         self.staged_action: dict[str, str] | None = None
         self.source_ids: list[str] = []
+        self.live_flight_sources: list[dict[str, Any]] = []
         self.used_demo_map = False
         self.flight_info_succeeded = False
         self.tool_call_count = 0
@@ -715,6 +762,22 @@ def _execute_tool(
             else None
         )
         return get_flight_info(flight_id, session)
+    if name == "get_airport_flights":
+        raw_limit = arguments.get("limit", 5)
+        limit = (
+            raw_limit
+            if isinstance(raw_limit, int) and not isinstance(raw_limit, bool)
+            else 5
+        )
+        result = get_airport_flights(
+            str(arguments.get("direction", "arrivals")),
+            flight_number=_optional_string(arguments.get("flight_number")),
+            limit=limit,
+        )
+        source = result.get("source")
+        if isinstance(source, dict):
+            session.live_flight_sources.append(source)
+        return result
     if name == "get_airport_information":
         return get_airport_information(
             str(arguments.get("query", "")),
@@ -793,6 +856,10 @@ def _build_final_sources(session: _ToolSession) -> list[dict[str, Any]]:
         sources.append(map_source())
 
     for source in source_metadata_for_ids(session.source_ids):
+        if validate_contract("source-v1.1", source) == []:
+            sources.append(source)
+
+    for source in session.live_flight_sources:
         if validate_contract("source-v1.1", source) == []:
             sources.append(source)
 

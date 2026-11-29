@@ -191,6 +191,36 @@ def test_default_corpus_excludes_transit_and_disputed_pricing() -> None:
     )
 
 
+def test_fragment_without_approved_source_is_not_indexed(
+    tmp_path: Path,
+) -> None:
+    corpus_dir = copy_corpus(tmp_path / "corpus")
+    corpus_path = corpus_dir / "rag-corpus.json"
+    corpus = json.loads(corpus_path.read_text(encoding="utf-8"))
+    corpus["fragments"].append(
+        {
+            "id": "test-unapproved-source",
+            "title": "Unapproved source fragment",
+            "content": "This content must never enter the retrieval index.",
+            "category": "faq",
+            "language": "en",
+            "source_ids": ["wizz-bags-candidate"],
+            "content_nature": "structured_official_source",
+            "retrieval_status": "повний текст",
+        }
+    )
+    corpus_path.write_text(
+        json.dumps(corpus, ensure_ascii=False),
+        encoding="utf-8",
+    )
+
+    chunks = load_corpus_chunks(corpus_dir)
+    indexed_ids = {chunk.origin_fragment_id for chunk in chunks}
+
+    assert chunks
+    assert "test-unapproved-source" not in indexed_ids
+
+
 @pytest.fixture(scope="module")
 def real_index() -> KnowledgeBaseIndex:
     return KnowledgeBaseIndex.load_or_build(

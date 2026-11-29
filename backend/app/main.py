@@ -31,6 +31,7 @@ from .data import (
 from .llm_provider import LiveProviderError, live_chat_response
 from .mock_assistant import lookup_destinations, mock_chat_response, utc_now
 from .models import ChatRequest
+from .sources import build_source_whitelist
 
 
 logger = logging.getLogger("aerolens.api")
@@ -205,6 +206,14 @@ def health() -> JSONResponse:
 @app.get("/api/v1/map")
 def map_data() -> JSONResponse:
     return _validated_response(DEMO_MAP, "map")
+
+
+@app.get("/api/v1/sources/whitelist")
+def source_whitelist() -> JSONResponse:
+    return _validated_response(
+        build_source_whitelist(),
+        "source-whitelist",
+    )
 
 
 @app.get("/api/v1/destinations/lookup")
