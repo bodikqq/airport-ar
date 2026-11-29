@@ -92,6 +92,28 @@ $env:AEROLENS_LLM_API_KEY = "..."
 npm run dev:api
 ```
 
+### Live flight data
+
+The `get_airport_flights` tool has a provider-neutral HTTP adapter and a
+60-120 second in-memory cache, but no live provider is enabled. The free
+MyAirports, Aviationstack, and AirLabs checks did not produce usable KSC data
+without a key; KSC coverage could not be confirmed. See
+[flight-provider-verification.md](docs/flight-provider-verification.md) for the
+request evidence, free-tier notes, and terms links.
+
+These backend-only placeholders are reserved for a future verified adapter and
+never reach the browser bundle:
+
+| Variable | Purpose |
+| --- | --- |
+| `AEROLENS_FLIGHTS_PROVIDER` | Provider id for a future verified adapter. Unset or unknown keeps live flight data disabled. |
+| `AEROLENS_FLIGHTS_API_KEY` | Provider key; never expose it through `VITE_*`. |
+| `AEROLENS_FLIGHTS_BASE_URL` | Provider base URL for a future verified adapter. |
+
+A configured provider value does not turn on network calls until a verified
+adapter is wired in. Without one, the assistant returns an `unavailable`
+contract result and points to the airline or airport.
+
 ## Run
 
 Use two terminals from the repository root.
@@ -188,6 +210,17 @@ Health:
 ```powershell
 Invoke-RestMethod http://127.0.0.1:8000/api/v1/health
 ```
+
+Approved source whitelist (available in both `mock` and `live` mode):
+
+```powershell
+Invoke-RestMethod http://127.0.0.1:8000/api/v1/sources/whitelist
+```
+
+It returns only registry entries with `approved_for_facts: true`, plus the
+unfiltered registry counts so excluded and partial/unavailable sources remain
+visible. The web response area has a **Source whitelist** dialog with the same
+data; it shows an error instead of a fixture when the API is unreachable.
 
 Mock chat (PowerShell):
 

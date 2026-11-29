@@ -1,11 +1,10 @@
 # AeroLens Contracts
 
 This document describes the proposed `1.0.0` contracts used by the issue #2
-foundation and the additive `1.1.0` chat-response/source contract used by the
-live KSC knowledge assistant. They are implementation inputs, not evidence
-that downstream XR, calibration, routing, provider, or deployment features
-exist.
-
+foundation and the additive `1.1.0` chat-response/source, source-whitelist,
+and live-flight-board contracts used by the live KSC knowledge assistant. They
+are implementation inputs, not evidence that downstream XR, calibration,
+routing, provider, or deployment features exist.
 ## Core Conventions
 
 ### Coordinate frame
@@ -56,6 +55,9 @@ an ID, type, label, provenance dates, and synthetic flag.
   timestamps. A calendar date must never be padded into a fabricated timestamp.
 - Non-synthetic sources must provide at least one of `retrievedAt`,
   `checkedDate`, or `publishedDate`.
+- Optional `dataNature` (`live`, `synthetic`, or `static`) and `provider`
+  distinguish live provider data from static corpus sources. A live flight
+  source must use `dataNature: "live"`.
 
 Synthetic demo geometry and flight data must remain visibly labelled.
 
@@ -152,8 +154,10 @@ The `v1.1` set currently contains:
 
 | Schema | Purpose |
 | --- | --- |
-| `source.schema.json` | Nullable provenance timestamps plus checked/published calendar dates and retrieval status |
+| `source.schema.json` | Nullable provenance timestamps plus checked/published calendar dates, retrieval status, and live/static nature |
 | `chat-response.schema.json` | A live assistant response using v1.1 sources and the unchanged v1 action contract |
+| `source-whitelist.schema.json` | Approved source whitelist, unfiltered registry counts, and live provider descriptors |
+| `live-flight-board.schema.json` | Provider-normalized KSC arrivals/departures with nullable flight fields and a live source |
 
 The v1 schemas and fixtures remain valid and unchanged. Validators dispatch
 chat responses by `contractVersion`; `1.0.0` continues to use the v1 schema and
@@ -210,7 +214,28 @@ consumers remain valid. The response envelope is otherwise unchanged, but
 `retrievedAt` and `updatedAt` are required but nullable. Optional
 `checkedDate` and `publishedDate` use calendar-date form and are never
 converted to midnight UTC timestamps. Retrieval status is one of `full`,
-`partial`, or `unavailable`.
+`partial`, or `unavailable`. Optional `dataNature` and `provider` identify a
+live source without changing the v1 source contract.
+
+### Source whitelist v1.1
+
+`GET /sources/whitelist` reads the same `load_source_registry()` used by
+retrieval and returns only sources with `approved_for_facts: true`. It never
+returns `archive_path` or any filesystem path. `counts` covers the whole
+registry, including excluded and partial/unavailable sources. The optional
+`liveProviders` group is separate from the static corpus. The web client shows
+this response in a keyboard-accessible native dialog and does not use a fixture
+fallback.
+
+### Live flight board v1.1
+
+The `get_airport_flights` LLM tool returns this schema. Real flights have no
+`gateDestinationId`; optionally unavailable gate, terminal, and status fields
+are present as `null`. Times are normalized to UTC and also rendered in
+`Europe/Bratislava`. The source carries `dataNature: "live"`, the provider
+name, the provider URL, and `retrievedAt`. The default provider is disabled
+because no free KSC provider was verified; an unavailable result is a normal
+contract response, not a synthetic flight.
 
 ## API Endpoints
 
@@ -219,6 +244,7 @@ The development API is mounted under `/api/v1`.
 | Method | Path | Success contract |
 | --- | --- | --- |
 | `GET` | `/health` | Health |
+| `GET` | `/sources/whitelist` | Approved source whitelist and registry counts |
 | `GET` | `/map` | Map |
 | `GET` | `/destinations/lookup?query=...` | Destination lookup, including `no_match` |
 | `GET` | `/flights/{flightId}` | Flight info for the seeded demo flight |
