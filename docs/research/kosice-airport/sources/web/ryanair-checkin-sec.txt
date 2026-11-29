@@ -1,0 +1,46 @@
+SOURCE_URL: https://help.ryanair.com/hc/en-us/sections/12488859020049-Check-In
+RETRIEVED_AT: 2026-11-29T00:15:47Z
+RETRIEVAL_STATUS: повний текст
+---
+How do I check in for my flights?
+You can check in on the Ryanair.com website or on the mobile App.
+Go to the Ryanair.com website or open the mobile App.
+Log in or retrieve your booking using:
+your reservation number and
+the email address used to book the flight
+Once you are logged in:
+Select check-in.
+Follow the steps from the App/Web and enter your travel document details.
+For your safety and security, and for the safety and security of your fellow passengers and our crew, the check-in process must be completed by you personally, by a passenger on your booking, or by an individual with personal knowledge of you and of the contents of your luggage.
+This requirement is to ensure you are on notice of, and that you, a passenger on your booking, or an individual with personal knowledge of you and of the contents of your luggage have confirmed compliance with required safety, security and public health protocols;
+Including those set out by the ICAO Technical Instructions, Regulation (EU) 2015/1998, and the EASA/ECDC Covid-19 Aviation Health Safety Protocol.
+When can I check in?
+If you have pre-reserved a seat, you can check in online up to 60 days before scheduled departure. However, your outbound and return flights must be within those 60 days of departure. If you have not reserved a seat and this is being assigned to you randomly, check-in opens 72 hours before your flight and closes 2 hours before.
+Can I check in at the airport?
+Yes. You can check in for your flight at the airport, but you will have to pay an airport check-in fee per passenger to cover the extra cost of the airport check-in service. Please see our Table of Fees.
+If you checked in but cannot present your boarding pass on the app when you arrive at the airport, you will receive a free of charge boarding pass.
+Please note: All passengers departing from a Moroccan airport must check-in online as normal and then collect a free of charge boarding pass at the airport check-in desk.
+What happens if I do not check in online?
+If you do not check in online up to 2 hours before your scheduled departure time, you may check in at the airport up to 60 minutes before departure, but you will be charged an airport check-in fee. See our Table of Fees.
+We urge all passengers to check in online before arriving at the airport so these fees can be avoided.
+Please note that check-in desks at airports in Morocco close 60 minutes before the scheduled departure time due to local airport procedures.
+What do I need to check in?
+In order to check-in, you need a valid travel document. When travelling with Ryanair, we generally accept 2 forms of ID.
+A valid passport;
+A valid National Identity Card.
+We do not accept a driver's license or birth cert for travel to any location. It is each passenger’s responsibility to carry Photo ID which meets our requirements and the requirements of the relevant Immigration Authority.
+There are different rules for different destinations, so please check these before you travel. You can confirm what’s needed by clicking here.
+I received an error alert and cannot check in online or on the App. What should I do?
+If you have any issues checking in, you should use an alternative device, clear cache and cookies on your web browser, or make sure you have downloaded the latest version of the App. Alternatively, contact us here.
+If you are having difficulties checking in because you booked with an online travel agent instead of directly through the Ryanair.com, you should verify yourself on Ryanair’s website by clicking here. You will be able to check in through Ryanair’s website once the verification process is successfully completed.
+If you are still getting an error message, please contact our assistance service here.
+When & Why is Ryanair moving airport check-in & bag drop times to 60 mins?
+From Tues 10 Nov 2026, airport check-in & bag drop will close 60 mins prior to scheduled departure to allow more time for passengers to get through airport security and passport queues and reach their departure gate on-time, thereby reducing the very small number of passengers who miss their flights because they get stuck in airport queues.
+Are Ryanair kiosks replacing check-in desks/staff?
+No, check-in desks and staff will remain, however, Ryanair kiosks will be available at over 95% of airports by October, making it quicker and easier for passengers with checked bags to selfserve and get through the airport more quickly.
+Will this change web/app check-in times?
+No, online check-in remains available, up to 2 hours pre-departure via the Ryanair website or app.
+Will more people have to pay an airport check-in fee?
+No. Over 99.99% of Ryanair passengers already check-in online before arriving at the airport. It is only the tiny (and declining) minority of passengers who don’t check-in online before arriving at the airport (despite receiving multiple email and SMS reminders to do so) who will still have to pay the airport check-in fee (£/€55), as is the case today. We expect this tiny number will continue to decline.
+How many people will benefit from this change?
+Only these 20% of our guests who wish to check in a bag will benefit from this change. Over 80% of Ryanair passengers who don’t check-in any bags will be unaffected by this small 20- minute change.

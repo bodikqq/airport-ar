@@ -1,0 +1,208 @@
+SOURCE_URL: https://www.wizzair.com/en-gb/help-centre/restricted-items
+RETRIEVED_AT: 2026-11-29T00:18:04Z
+RETRIEVAL_STATUS: повний текст
+---
+Restricted Items on Board
+Help Centre
+Restricted Items on Board
+Please note that certain limitations may apply to specific items, and they might be restricted from being carried onboard. Kindly review this page and ensure that your luggage does not contain any restricted items.
+Items restricted from carriage
+For health and safety reasons, we cannot transport items if they:
+Are likely to endanger the aircraft, persons, or property.
+Are likely to be damaged during transportation by air.
+Are unsuitably packed items.
+Are forbidden by any applicable laws, regulations, or orders of any state to be flown from, into, or over.
+Are not suitable for carriage due to weight, size, or any other unusual characteristics.
+Are likely to cause discomfort or disgust to those on board.
+Include firearms, ammunition, and explosives, including weapons for hunting or sporting purposes.
+Resemble firearms, ammunition, or explosives.
+Contain flammable substances (except for alcoholic beverages, hair spray, perfume, cologne).
+Contain radioactive materials.
+Include condensed gas (except for CO2 used for moving artificial limbs; containers of inflammable gas used for self-inflating lifejackets).
+Contain poisonous or infectious substances.
+Include corrosives (except for mercury in thermometers, barometers, and in wheelchair batteries).
+Are briefcases and security-type attaché cases with built-in alarm devices, lithium batteries, or pyrotechnical material.
+Include items and materials that endanger the safety, property, life, health, and bodily integrity of those on board.
+Contain any material forbidden under the rules and regulations of the countries affected by the carriage.
+Are items not suitable for carriage due to weight, size, or any other characteristics.
+Contain the remains of human bodies.
+Include any glue or paint.
+Include items specified in the International Civil Aviation Organization (ICAO) Technical Instructions for the Safe Transport of Dangerous Goods by Air and the International Air Transport Association (IATA) Dangerous Goods Regulations.
+Passengers and cabin baggage — list of prohibited articles
+Without prejudice to applicable safety rules, passengers are not permitted to carry the following articles into security restricted areas and on board an aircraft:
+(a) guns, firearms and other devices that discharge projectiles — devices capable, or appearing capable, of being used to cause serious injury by discharging a projectile, including:
+firearms of all types, such as pistols, revolvers, rifles, shotguns,
+toy guns, replicas and imitation firearms capable of being mistaken for real weapons,
+component parts of firearms, excluding telescopic sights,— compressed air and CO 2 guns, such as pistols, pellet guns, rifles and ball bearing guns,
+signal flare pistols and starter pistols,
+bows, cross bows and arrows,
+harpoon guns and spear guns,
+slingshots and catapults;
+(b) stunning devices — devices designed specifically to stun or immobilise, including:
+devices for shocking, such as stun guns, tasers and stun batons,
+animal stunners and animal killers,
+disabling and incapacitating chemicals, gases and sprays, such as mace, pepper sprays, capsicum sprays, tear gas, acid sprays and animal repellent sprays;
+(c) objects with a sharp point or sharp edge — objects with a sharp point or sharp edge capable of being used to cause serious injury, including:
+items designed for chopping, such as axes, hatchets and cleavers,
+ice axes and ice picks,
+razor blades,
+box cutters,
+knives with blades of more than 6 cm,
+scissors with blades of more than 6 cm as measured from the fulcrum,
+martial arts equipment with a sharp point or sharp edge,
+swords and sabres;
+(d) workmen's tools — tools capable of being used either to cause serious injury or to threaten the safety of aircraft, including:
+crowbars,
+drills and drill bits, including cordless portable power drills,
+tools with a blade or a shaft of more than 6 cm capable of use as a weapon, such as screwdrivers and chisels,
+saws, including cordless portable power saws,
+blowtorches,
+bolt guns and nail guns;
+(e) blunt instruments — objects capable of being used to cause serious injury when used to hit, including:
+baseball and softball bats,
+clubs and batons, such as billy clubs, blackjacks and night sticks,
+martial arts equipment;
+(f) explosives and incendiary substances and devices — explosives and incendiary substances and devices capable, or appearing capable, of being used to cause serious injury or to pose a threat to the safety of aircraft, including:
+ammunition,
+blasting caps,
+detonators and fuses,
+replica or imitation explosive devices,
+mines, grenades and other explosive military stores,
+fireworks and other pyrotechnics,
+smoke-generating canisters and smoke-generating cartridges,
+dynamite, gunpowder and plastic explosives.
+Hold baggage — list of prohibited articles
+Passengers are not permitted to carry the following articles in their hold baggage:
+explosives and incendiary substances and devices — explosives and incendiary substances and devices capable of being used to cause serious injury or to pose a threat to the safety of aircraft, including:
+ammunition,
+blasting caps,
+detonators and fuses,
+mines, grenades and other explosive military stores,
+fireworks and other pyrotechnics,
+smoke-generating canisters and smoke-generating cartridges,
+dynamite, gunpowder and plastic explosives.
+For detailed information, please check our General Conditions of Carriage for Passenger and Baggage.
+Did you find this helpful?
+Lithium batteries
+Whether or not a lithium battery can be carried by air depends on its Watt-hour (Wh) rating (for lithium-ion, chargeable batteries) or its lithium content in grams (for lithium-metal, non-chargeable batteries).
+Power banks are not to be used during any phase of the flight duration! Please do not allocate power banks in the checked in baggage. For the flight duration the power banks must be carried in a place where they can be continuously monitored by the passenger.
+When carrying consumer electronic devices (watches, calculating machines, cameras, mobile phones, laptop computers, camcorders, etc.) containing lithium or lithium ion cells or batteries, spare batteries must be individually protected to prevent short
+circuits (by placement in original retail packaging or by otherwise insulating terminals, e.g. by taping over exposed terminals or placing each battery in a separate plastic bag or protective pouch) and carried in cabin baggage only.
+Don’t put spare batteries in your checked-in baggage!
+Each person is limited to a maximum of 20 spare batteries, including maximum 1 power bank. Power banks exceeding 100 Wh are forbidden.
+In addition, each installed or spare battery must not exceed the following:
+Lithium metal or lithium alloy batteries cannot contain more than 2 grams of lithium.
+Lithium ion batteries cannot have a watt-hour rating of more than 100 Wh.
+Lithium ion batteries exceeding a watt-hour rating of 100 Wh but not exceeding 160 Wh may be carried as spare batteries or in equipment in cabin baggage only, after the approval of Wizz Air.
+No more than two (2) individually protected spare batteries with watt-hour rating between 100 and 160Wh may be carried per person.
+Lithium ion batteries, lithium metal batteries or power banks without any clear marks of the Watt-hour rating
+or lithium metal content or where the Watt-hour rating cannot be calculated are forbidden.
+Spare batteries (including spare lithium batteries) and articles containing lithium metal or lithium ion cells or batteries, whose primary purpose is to provide power to another device are forbidden for transport in checked baggage and are permitted in
+carry-on baggage under following conditions:
+They cannot be charged or used for charging another device during all phases of flight, including power banks.
+They cannot be placed in the overhead compartments. Such items can only be placed in cabin baggage under the seat in front or in seat back pocket.
+The devices have to be individually protected so as to prevent short circuits ((by placement in original retail packaging or by otherwise insulating terminals, e.g. by taping over exposed terminals or placing each battery in a separate plastic bag
+or protective pouch).
+Power banks and e-cigarettes should be carried where they can be monitored i.e. on the person.
+Items
+Carry-on Baggage
+Checked (hold) Baggage
+On One's Person
+Airline approval required
+Portable electronic devices containing lithium ion batteries
+exceeding a Watt-hour rating of 100 Wh but not exceeding
+160 Wh when carried for personal use.
+Should be carried as carry-on baggage. Measures must be taken
+to prevent unintentional activation and to protect from damage
+and the device must be completely switched off
+(not in sleep or hibernation mode).
+Large portable electronic devices such as laptops and tablets
+should not be packed near aerosols or perfumes.
+Yes
+No
+Yes
+Yes
+Portable electronic devices powered by fuel cells such as cameras,
+mobile phones, laptop computers and camcorders.
+Fuel cells containing fuel are permitted in carry-on baggage only.
+Fuel cell cartridges may only contain flammable liquids,
+corrosive substances, liquefied flammable gas, water reactive substances
+or hydrogen in metal hydride.
+Yes
+No
+Yes
+No
+Portable electronic devices such as watches, calculating
+machines, cameras, cellular phones, laptop computers, camcorders
+when carried for personal use.
+Each installed or spare battery must not exceed the following:
+lithium metal batteries, a lithium content of
+not more than 2 grams; or
+lithium ion batteries, a watt-hour rating of
+not more than 100 Wh.
+Each person is limited to a maximum of 15 such devices, out of which maximum 5 large portable electronic items that cannot be carried in the passenger cabin, may be permitted in checked baggage.
+If a device is carried in checked baggage, measures must be taken to prevent unintentional activation and to protect from damage. The device must be completely switched off (not in sleep or hibernation mode).
+Portable electronic devices (including medical devices) containing
+lithium metal or lithium ion cells or batteries (articles containing
+lithium metal or lithium cells or batteries, the primary purpose of which
+is to provide
+power to another device must be
+carried as spare batteries).
+Yes
+Yes
+Yes
+No
+Portable electronic equipment containing a non-spillable battery
+meeting Special Provision A67of the ICAO Technical Instructions.
+Your airline should be able to assist you prior to travel.
+The battery must not have a voltage greater than 12 volts and
+a Watt-hour rating of not greater than 100 Wh. Each person is limited to a maximum of 2 spare
+batteries.
+The equipment either must be protected from inadvertent activation,
+or the battery must be disconnected and exposed terminals
+must be insulated.
+Yes
+Yes
+No
+No
+Battery-powered electronic smoking devices
+(e.g.e-cigarettes, e-cigs, e-cigars, e-pipes, personal vaporizers,
+electronic nicotine delivery systems).
+Carried by passengers or crew for personal use.
+Content of Lithium metal batteries must not exceed
+2 gms Lithium ion batteries must not exceed
+a Watt hour rating of 100 Wh.
+Recharging of the devices and / or batteries on board the aircraft is
+forbidden.
+Yes
+No
+Yes
+No
+Please note, that a regular laptop lithium-ion battery has a capacity of approximately 53 Wh.
+Did you find this helpful?
+Electronic devices on board
+You can use portable electronic devices (PEDs) such as mobile phones, electronic readers, and tablet computers on all of our flights in flight mode.
+Large electronic devices need to be stored for takeoff and landing.
+Passengers are asked to remove headphones during safety announcements and to switch off electronic devices if activating flight mode is not possible.
+Some electronic devices can be used during the entire duration of the flight without any restrictions:
+Heart pacemakers
+Hearing aids
+Implanted medical devices
+Electronic nerve stimulators
+Electronic Cigarettes
+You may carry electronic cigarettes, including e-cigars and other personal vaporizers containing batteries, for personal use, in your carry-on baggage only. It is prohibited to include electronic cigarettes in checked baggage. Recharging these devices and/or batteries on board the aircraft is not permitted, and measures must be taken to prevent accidental activation.
+Please be aware that the use of electronic cigarettes (or e-cigarettes) on board is prohibited.
+Drones
+Drones are allowed for transportation in both
+carry-on and checked baggage. If packing it in checked baggage, make sure the
+drone is switched off and well-protected to avoid damage. Ensure the drone and
+its batteries comply with the requirements for portable electronic devices
+described on this page.
+Battery-Powered Electric Vehicles
+Small electric vehicles powered by batteries are not permitted for transport, either in carry-on or checked baggage. This includes hoverboards, e-scooters, e-bikes, electric skateboards, Segways, solowheels, airwheels, balance wheels, similar self-balancing vehicles, and electric baby strollers. These restrictions apply regardless of battery size.
+Motorized
+suitcases
+For
+safety reasons, motorized suitcases are not allowed for transportation, either
+onboard or in the aircraft hold.
+Did you find this helpful?

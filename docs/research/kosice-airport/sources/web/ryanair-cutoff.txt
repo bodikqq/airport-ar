@@ -1,0 +1,6 @@
+SOURCE_URL: https://help.ryanair.com/hc/en-us/articles/45954440547729-When-Why-is-Ryanair-moving-airport-check-in-bag-drop-times-to-60-mins
+RETRIEVED_AT: 2026-11-29T00:15:47Z
+RETRIEVAL_STATUS: повний текст
+---
+When & Why is Ryanair moving airport check-in & bag drop times to 60 mins?
+From Tues 10 Nov 2026, airport check-in & bag drop will close 60 mins prior to scheduled departure to allow more time for passengers to get through airport security and passport queues and reach their departure gate on-time, thereby reducing the very small number of passengers who miss their flights because they get stuck in airport queues.

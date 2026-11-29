@@ -1,0 +1,111 @@
+SOURCE_URL: https://help.ryanair.com/hc/en-gb/categories/12488242270609-Cancelled-Delayed-and-Rescheduled-Flights
+RETRIEVED_AT: 2026-11-29T00:19:41Z
+RETRIEVAL_STATUS: повний текст
+---
+Cancelled, Delayed and Rescheduled Flights
+Search
+Cancelled, Delayed and Rescheduled Flights
+Rescheduled Flight
+How do I know if my flight is cancelled, delayed, or rescheduled?
+You will be contacted about your booking via email, push notification, or SMS using your provided details. If booked through a third-party agent without correct contact information, you may not receive direct updates about flight changes.
+We will contact you by email, push notification or, occasionally, SMS text message using the contact details you provided in your booking. Alternatively, you can check your flight status via My Bookings.
+If you have booked through a third-party travel agent which did not provide us with your correct contact details (i.e., e-mail address or phone number), we may not be able to inform you directly of any important changes affecting your flight. For more details, please see here.
+My flight is/was rescheduled. What are my options?
+Depending on the length and direction of the time change, you may be eligible to choose from the following options, as applicable:
+Take the rescheduled flight;
+Request to be re-routed, under comparable transport conditions, to your final destination at your earliest opportunity or at a later date at your convenience, subject to availability;
+Change your flight to new times/dates on the same route for free;
+Apply for a refund following the instructions you received by email.
+If my flight is rescheduled, how much notice will I get?
+We try to notify customers of a rescheduled flight at least 90 days before their outbound flight or as soon as possible.
+If I accept the rescheduled flight time, am I entitled to any compensation or expenses?
+You may be entitled to compensation or care, such as meals, accommodation, and transport, if your Ryanair flight is rescheduled, unless certain conditions apply (e.g., extraordinary circumstances, sufficient notice, or suitable rerouting). Always contact Ryanair before arranging alternatives; reasonable expenses may be reimbursed if they cannot provide care.
+You may be entitled to compensation or expenses as set out in the following notice of your rights under Passenger Rights Notice.
+You are not entitled to compensation when:
+we can prove that the rescheduling is due to extraordinary circumstances which could not have been avoided even if all reasonable measures had been taken by Ryanair, including but not limited to political instability, safety and security reasons, weather disruption, labour disputes or failure or delay of air traffic control facilities;
+you were notified about the rescheduling of your flight more than 14 days before its scheduled departure date;
+you were notified about the rescheduling between two weeks and seven days before the scheduled time of departure and are offered rerouting, allowing you to depart no more than two hours before the scheduled time of departure and reach your final destination less than four hours after the scheduled time of arrival;
+you were notified about the rescheduling less than seven days before the scheduled time of departure and are offered re-routing, allowing you to depart no more than one hour before the scheduled time of departure and to reach your final destination less than two hours after the scheduled time of arrival.
+You may be entitled to the following care:
+Meals and Refreshments (relative to the waiting time);
+Two telephone calls;
+Hotel accommodation;
+Transport between the airport and place of accommodation (hotel or other).
+You will need to contact us before arranging any alternative transport so that we have the chance to try and accommodate you first. Where it is not feasible for us to arrange the care set out above, we will reimburse you for your reasonable receipted expenses to be submitted here.
+Cancelled Flight
+I was informed of the cancellation on my flight more than 14 days before my scheduled departure time. What are my options?
+If you were informed of the cancellation of your flight at least 14 days before the scheduled time of departure you can:
+Apply for a refund for your flight here;
+Request to be re-routed, under comparable transport conditions, to your final destination at your earliest opportunity or at a later date at your convenience, subject to availability;
+Change your cancelled flight to new times/dates on the same route for free.
+I was informed of the cancellation of my flight less than 14 days before my scheduled departure time. What are my options?
+If your Ryanair flight is cancelled less than 14 days before departure, you can change to another flight, request re-routing, or apply for a refund. Compensation may be available depending on the reason for cancellation, but not if caused by factors beyond Ryanair's control. Additional self-arranged costs may not be reimbursed.
+If you were informed of the cancellation of your flight less than 14 days prior to your scheduled departure time you can:
+Change your cancelled flight to new times/dates on the same route for free here or;
+Request to be re-routed, under comparable transport conditions, to your final destination at your earliest opportunity or at a later date at your convenience, subject to availability of seats or;
+Apply for a refund here.
+You may also be entitled to compensation in accordance with the applicable Passenger Rights Regulations. Entitlement for compensation depends on the reasons that determined the cancellation. You will not be entitled to compensation if the flight is cancelled for reasons beyond our control, for example, ATC strikes, adverse weather conditions, medical emergencies, etc. which could not have been avoided even if all reasonable measures had been taken. Check to see if you are entitled to receive compensation by clicking here. Ryanair operates over 3,600 flights per day so it can take 24-96 hours for our Operations Team to establish why a flight has been cancelled. Please rest assured it is a priority for us to resolve all potential claims as quickly as we can.
+If we have contacted you and sought to provide assistance as required by Passenger Rights Notice but you have nonetheless decided to make your own arrangements on this regard, please bear in mind you might not be entitled to be reimbursed any additional costs you incurred.
+How do I change my cancelled flight?
+You can change your flight date (and/or) route by accessing ‘My Booking’ on the Ryanair website or App. Click here to access your booking and change your flight.
+My flight is cancelled, and there are no suitable Ryanair flights available. What should I do?
+Our priority is to ensure you reach your destination. If there are no suitable Ryanair flights available, you will need to contact us to get airport assistance from Ryanair agents before making alternative arrangements so that we have the chance to try to accommodate you first.
+You may then be advised to re-book the flights yourself, and submit your receipts for a refund of your costs.
+Can I transfer bags, seats, and other products from my cancelled flight to my new flight?
+Any extras such as bags, seats or other products you purchased for your flight will be transferred to your new flight booking subject to availability.
+If your purchased product is not available on the new flight, we will offer you a similar product (such as a seat of the same type), and if this is not available, you are entitled to a refund of the fee you paid originally.
+If I decide not to fly but have checked in my bags, how do I get them back?
+If you choose not to fly but have already checked in your bags, your bags will be offloaded and you will be able to reclaim them at the baggage hall of the departure airport.
+Insurance
+How do I get a “No Show” or “Confirmation of Travel” letter for my Insurance Company?
+To request an insurance “no show” or “confirmation of travel” letter please click here.
+How do I get a Flight Cancellation Letter for my insurance company?
+For a flight delay or cancellation, you may request an insurance letter in PDF format. Contact us to request it. This will be sent to the email address you provided to us when you made your booking.
+Delayed Flight
+If my flight has been delayed by 2 hours or more. What are my options?
+If your Ryanair flight is delayed by two hours or more (short flights) or three hours or more (longer flights), you are entitled to assistance such as meal vouchers and, if necessary, hotel accommodation. You may choose to wait for your flight, be rerouted, or change your booking for free. Compensation eligibility depends on the delay's cause, and refunds are available for delays over five hours.
+If your flight is expected to be delayed for two hours or more (for flights up to 1,500km) or three hours or more (for intra-EU flights over 1,500km and other flights between 1,500km and 3,500km) you will receive assistance at the airport, including meal coupons. Flights can be delayed for reasons beyond our control, for example, ATC strike, adverse weather condition, medical emergencies, etc. If your delay extends to the next day, we will oftentimes provide hotel accommodation and transportation between the airport and the accommodation. If this is not offered, please keep all itemised receipts for any reasonable expenses and submit these to Ryanair to claim back your expenses.
+Contact us before arranging transport because if we cannot provide the specified care we will reimburse your reasonable receipted expenses that you submit here.
+Additionally, you may choose among the following options, as applicable:
+Take your original flight at its new departure time or;
+Request to be rerouted, under comparable transport conditions, to your final destination at the earliest opportunity or at a later date at your convenience, subject to availability of seats or;
+Change your flight to new times/dates on the same route for free here.
+You may also be entitled to compensation in accordance with the applicable Passenger Rights Regulations. Entitlement for compensation depends on the reasons determining the delay of the flight. You will not be entitled to compensation if the flight is delayed for reasons beyond our control, for example, ATC strikes, adverse weather conditions, medical emergencies, etc. which could not have been avoided even if all reasonable measures had been taken. Check to see if you are entitled to receive compensation by clicking here. Ryanair operates over 3,600 flights per day so it can take 24-96 hours for our Operations Team to establish why a flight has been delayed. Please rest assured it is a priority for us to resolve all potential claims as quickly as we can.
+For delays of 5 hours or more, if you choose not to travel, you can request a refund here.
+If we have contacted you and sought to provide assistance as required by Passenger Rights Notice but you have nonetheless decided to make your own arrangements on this regard, please bear in mind you might not be entitled to be reimbursed any additional costs you incurred.
+Passenger Rights
+Flight Disruption Information
+In the unfortunate event of a flight delay or flight cancellation, we do our best to minimise the impact of these circumstances. See below for more information on your care entitlements, as well as instructions on how to claim travel expenses and compensation.
+Care Entitlements and Passenger Rights Regulations
+Regulation EU261 and the UK APR 2019 provide compensation and assistance for passengers facing denied boarding, cancellations, or long delays. If re-routed promptly, you may receive meals, communications, hotel accommodation, and transport, but these do not apply if you opt for a later re-routing or a refund.
+Regulation EU261 and the UK Air Passenger Rights 2019 (“APR 2019”) are common rules on compensation and assistance of passengers in the event of denied boarding, flight cancellations or long flight delays.
+If you have experienced a flight delay or flight cancellation and you choose to be re-routed as soon as possible, you may be entitled to the following:
+Meals and Refreshments that are reasonable in relation to the waiting time;
+Two telephone calls or e-mails;
+Reasonable hotel accommodation where a stay of one or more nights becomes necessary;
+Transport that is reasonable between the airport and place of accommodation (hotel or other).
+*Please note that the above care entitlements are not applicable should you choose to be re-routed at a later date at your convenience or if you choose to get a refund.
+Information on Passenger Rights Notice
+Regulation EU261
+EU261 affects passengers departing from/arriving into the European Union and the European Economic Area.
+Please note, not all passengers are entitled to EU261 compensation. Eligibility is determined by a number of criteria, which can be found in the applicable Passenger Rights Regulations.
+Monetary compensation is determined by the following distances between departure/arrival airports:
+€250 in respect of all flights of 1,500 km or less or;
+€400 in respect of all intra-EU flights of more than 1,500 km and for all other flights between 1,500 km and 3,500 km or;
+€600 in respect of all non-internal EU flights of more than 3,500 km.
+The UK Air Passenger Rights 2019
+APR 2019 affects passengers departing from the UK or from outside the UK to the UK when the operating carrier is EU/UK carrier; or to the EU when the operating carrier is UK carrier.
+Please note, not all passengers are entitled to compensation. Eligibility is determined by a number of criteria, which can be found in the applicable Passenger Rights Regulations.
+Monetary compensation is determined by the following distances between departure/arrival airports:
+£220 in respect of all flights of 1,500km or less; or
+£350 in respect of all flights between 1,500km and 3,500km; or
+£520 in respect of all other flights.
+Applying for Compensation
+If your flight has been cancelled or delayed you might be eligible for compensation or expenses. There are various rules and restrictions regarding making a claim, therefore it is advised to check your eligibility before requesting compensation and expenses.
+For more information on your options for a delayed flight, click here.
+For more information on your options for a cancelled flight, click here.
+Compensation will not be paid for the following reasons
+Entitled for compensation for disrupted flights depends on eligibility criteria.
+If the flight delay or cancellation is outside of Ryanair’s control. These are extraordinary circumstances which could not have been avoided by all reasonable measures. They include, adverse weather conditions, de-icing, lightning strikes, runway/airport closure, strike action, issues with Air Traffic Control, bird strike, foreign object debris, external handling difficulties, security and medical emergencies;
+If you were notified of a flight cancellation more than 14 days in advance of your scheduled departure date;
+If your flight was delayed and arrives at its final destination with a delay that is less than 3 hours.

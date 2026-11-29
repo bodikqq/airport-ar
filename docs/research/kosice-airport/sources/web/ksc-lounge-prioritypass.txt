@@ -1,0 +1,17 @@
+SOURCE_URL: https://www.prioritypass.com/en-GB/lounges/slovakia/kosice-international/ksc-airport-lounge
+RETRIEVED_AT: 2026-11-29T02:06:16Z
+RETRIEVAL_STATUS: повний текст
+---
+Lounge Name: Business Lounge (KSC)
+Airport / Terminal: KoÅ¡ice International / Main Terminal
+Location Description: Airside - behind the Security Control Point on the 1st Floor. Follow signs.
+Status: ACTIVE
+Opening Hours:
+Monday: 03:30 - 15:30
+Tuesday: 03:30 - 15:30
+Wednesday: 08:00 - 15:30
+Thursday: 03:30 - 05:30 & 12:00 - 18:00
+Friday: 03:30 - 15:30
+Saturday: 03:30 - 15:30
+Sunday: 05:30 - 15:30
+Conditions: Dress code applicable (no sandals, shorts or vests allowed).

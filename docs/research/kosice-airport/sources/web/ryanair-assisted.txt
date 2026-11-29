@@ -1,0 +1,273 @@
+SOURCE_URL: https://help.ryanair.com/hc/en-gb/categories/12489466690833-Assisted-Travel
+RETRIEVED_AT: 2026-11-29T00:19:03Z
+RETRIEVAL_STATUS: повний текст
+---
+Booking Assisted Travel
+Booking Assisted Travel
+How to add Assistance to an existing booking?
+Click ‘My Bookings’ on Ryanair’s website.
+Log into your myRyanair account.
+Select ‘Manage this booking’ on the booking you need to change.
+Select the ‘Assisted Travel’ option.
+Choose the passenger(s) that require Assisted Travel.
+Confirm the type of Assisted Travel required for outbound and return flight.
+In case you need a different type of Assisted Travel for the return flight, toggle on the option below.
+Click ‘Save’ to save new details to your booking.
+You will receive an updated email itinerary with the Assisted Travel required, added.
+Add Assisted Travel
+Requesting Assistance
+We recommend that you request these services when you book your flight, but you can pre-book them on the Ryanair website up to 48 hours before the scheduled flight departure time.
+After this time and up to 12 hours prior to scheduled flight departure, passengers should contact our Assistance team (subject to opening hours).
+If you do not provide 48 hours' notice, the required assistance may not be available and your travel plans may be disrupted.
+In order for an airport to provide pre-booked Assisted Travel, passengers should present themselves at the airport assistance desk 2 hours before their flight departure time.
+What types of airport assistance are available?
+There are a number of different types of airport assistance available which can be booked in advance online or by contacting our Assistance Team. Please see a summary below which should assist you in choosing the correct level of assistance:
+Passenger requires assistance (departure & arrival) through the airport to the boarding gate - select option WCHR
+Passenger requires assistance (departure & arrival) through the airport and lift on/off to/from the aircraft seat - select option WCHC
+Passenger requires assistance (departure & arrival) through the airport and up/down the aircraft steps - select option WCHS
+Blind/vision impaired passenger requires a walker (departure & arrival) through the airport to the aircraft seat and separate safety briefing from the cabin crew - select option BLND
+Passenger travelling with a guide/assistance dog that requires a walker (departure & arrival) through the airport to the aircraft seat and separate safety briefing from the cabin crew - select option BDGR
+Passenger is blind or vision impaired but requires no assistance (travelling alone or accompanied) - select option BLDP
+Passenger with cognitive or non-visible disability requiring assistance- select option DPNA
+Passenger is profoundly deaf - select option DEAF
+Passenger travelling with a guide / assistance dog – no assistance services required - select option SVAN
+A passenger requiring in-flight therapeutic oxygen must pre-book and pay for the service at least 7 days prior to travel, by contacting our Assisted Travel Line - select option OXYG
+Allocated seats for Assisted Travel
+We are committed to providing appropriate seating for those requiring assistance, within the constraints of safety guidelines and available seating options.
+If you have booked one of the below types of assistance, we will allocate you a suitable seat on-board, free of charge, along with one travel companion.
+For safety reasons customers requiring one of the below types of airport assistance should be seated next to a window UNLESS the window seat is occupied by a travel companion or the flight load allows for empty seats between the disabled customer and the window.
+Assistance type (BDGR) - Customer travelling with a guide/assistance dog that requires a walker through the airport (departure & arrival) to the aircraft seat and separate safety briefing from cabin crew.
+Assistance type (SVAN) - Customer travelling with a guide/assistance dog, but requires no airport services.
+Assistance type (WCHC) - Customer requires assistance through the airport (departure & arrival) and to be lifted on/off the aircraft and to the aircraft seat.
+Assistance type (WCHS) - Customer requires assistance through the airport (departure & arrival) and up/down the aircraft steps.
+Assistance type (DPNA): Passenger with cognitive or non-visible disability requiring assistance - select option DPNA.
+Assistance type (BLND) - Blind/Vision impaired customer requires a walker (departure & arrival) through the airport to the aircraft seat and separate safety briefing from the cabin crew.
+Please note: Emergency exit row seats cannot be used by passengers requiring airport assistance of any kind.
+To ensure your safety and comfort, cabin crew must ensure that access to emergency equipment and escape routes is not obstructed. As a result, you may not be able to sit in certain seats, or you may need to be moved to another seat for safety reasons.
+Seat Information
+Our seat rows are spaced 73.66 cm (29 inches) apart, and the minimum width between armrests is 39.37 cm (15.5 inches). The minimum size of our plane doors is 76.2 cm x 165.1 cm (30 x 65 inches). If the size of our seats or doors does not meet your specific needs, you may not be able to board the plane.
+Aircraft |
+Capacity |
+Emergency Exit |
+Boeing 737-800 |
+189 |
+1ABC, 16A-F, and 17A-F |
+No movable armrests are available on all seats located next to a window, as well as in row/seat 1ABC, 2DEF, 16A-F, and 17A-F. |
+Boeing 737-Max 8200 |
+197 |
+1BC, 2ABC, 17A-F, 18A-F, 28B-E, 29A-F |
+No movable armrests are available on all seats located next to a window, as well as in row/seat 1BC, 2A, 2DEF, 17A-F, 18A-F, 28B-E, 29A, F and 34A, B, E, F. |
+General Assisted Travel Questions
+Do I get Priority Boarding if I have a disability or require assistance at the airport?
+No. Ryanair does not pre-board passengers.
+If you wish to be one of the first customers to board the flight, we suggest that you purchase Priority Boarding, subject to availability.
+If you require support during boarding, this will be provided according to the Assistance service requested and the airport’s boarding procedures on the day. If you need assistance at the airport or when boarding the aircraft, you must ensure Assistance is added to your booking.
+Hidden Disabilities Sunflower
+We understand that having a hidden disability can often make travelling a more daunting and challenging experience. As an airline we are committed to making your journey as accessible and smooth as possible.
+The sunflower lanyard is designed as a subtle way of indicating someone has a hidden disability and may require some extra assistance. We are proud to say that Ryanair officially recognises the sunflower symbol and the benefits it brings to our customers.
+Lanyards are available at all participating airports on our network and can be collected from passenger assistance desk and reception areas.
+For more information about the Hidden Disabilities Sunflower, you can visit their website here.
+Can I fly with a medical condition?
+If you are in any doubt about your fitness to fly we recommend that you contact your doctor.
+Ryanair only requests medical clearance in certain circumstances.
+Examples include recent illness, hospitalization, injury, surgery or a long standing condition when special services may be required, e.g. therapeutic oxygen.
+Customers with medical conditions such as heart disease or breathing difficulties are recommended to discuss their trip with their doctor prior to making a reservation.
+Can I travel with a broken limb in a cast?
+If you have a broken limb in a cast you should advise Ryanair of both your condition and assistance requirements (if applicable). If you are traveling with upper limbs in cast, waist and above, you will only require one seat.
+If you are travelling with a full leg in cast you must purchase *3 seats* in total, per journey, to travel. This will enable the leg to be elevated during the flight and reduce swelling. If you are travelling with lower leg in plaster, below the knee only, you will only require one seat. If a plaster cast has been fitted on any limb for less than 48 hours then the cast needs to be split (the split needs to run along the entire length of the cast).
+If the plaster cast been fitted for more than 48 hours there is no requirement for the cast to be split. This is applicable for both plaster of pairs and resin casts.
+Can I fly with diabetes?
+There is no reason why a person with insulin-dependent diabetes cannot fly. However, it is best to discuss with your doctor how to manage your insulin needs. Passengers with diabetes do not require a medical agreement to travel on Ryanair flights as long as their condition is stable, and they are able to administer their own medical treatment.
+If you are unable to administer your own treatment, you should bring someone with you to provide the necessary assistance. Passengers must be provided with a letter from their doctor confirming their need to carry syringes, needles, and medication in the aircraft cabin. Since airport security checks are not Ryanair's responsibility, you will always need to have a doctor's letter stating that you need to carry "sharp" objects on board an aircraft. Passengers should keep and then discard any syringes, needles or medication after leaving the aircraft as these should not be disposed of onboard.
+Can I travel with a nut allergy?
+Customers with nut allergies are asked to inform cabin crew when boarding the flight and a public address is then made informing other customers and advising that no products containing nuts will be sold onboard. While other customers are asked not to open peanut products on board, Ryanair cannot guarantee a peanut-free aircraft.
+SignVideo
+Ryanair – Accessibility – SignVideo
+It is important that our website is accessible to all our users and we are working with website accessibility consultants to make improvements and implement features that allow people with additional needs navigate our website and interact with us more easily.
+We have partnered with SignVideo to offer a video relay service for British and Irish sign language users.
+Watch now
+What is SignVideo?
+If you use British or Irish Sign Language (BSL/ISL) the SignVideo service is available to help you get in touch with us easily. If you have a question or would like any help managing your booking, SignVideo will connect you to an online interpreter who can communicate your sign language to one of our advisors.
+This service is free and is available to customers during our contact centre opening hours. Click here for details.
+How do I use it?
+To use the SignVideo service you will need the following:
+• iOS devices (8 or upwards), many Android devices (4.4 upwards), PC (i3 or above) or Mac with a webcam.
+• Microsoft Internet Explorer 9‐11 or Firefox for Windows, Safari for Mac.
+• Internet bandwidth of at least 256 kbp/s upload and download (384kbp/s recommended).
+Connect Now
+Ryanair on Amazon Alexa for Assisted Travel
+What is Ryanair skill on Amazon Alexa?
+If you have a British or Irish Amazon Alexa account, you can access Ryanair information and receive support by using your Alexa device.
+The Alexa Ryanair skill will allow you to:
+Check status of your flight.
+Check Ryanair fares for your selected destination.
+Get travel suggestions by using the “Inspire me” functionality.
+Access key help information.
+Request a call back from Ryanair Assisted Travel team.
+How to request a call back from the Ryanair Assisted Travel team?
+If you wish to speak to our Assisted Travel team, you can request a call back via Alexa, following the procedure below:
+Launch Ryanair skill from Amazon Alexa
+Ask Alexa info about Assistance (e.g. How do I book assistance?)
+Alexa will provide the required info and will ask your phone number.
+Our Assisted Travel team will call you back at the number provided as soon as possible.
+How to get Ryanair skill on your Amazon Alexa device?
+You can search and find the Ryanair skill on Amazon.co.uk and enable it on your Alexa device.
+If you need to know more about the Ryanair Alexa skill, please click here.
+Accompanying Passengers
+Guidelines for Accompanying Passengers
+For safety reasons on Ryanair flights we require a non disabled person aged 18 and over to accompany a reduced mobility passenger who is not self-reliant.
+Guidelines for Air Passenger - Definition of Self Reliance
+The following information regarding air passenger self-reliance is set out by the UK Department for Transport - Access to Air Travel for Disabled People: Code of Practice (July 2008) and in the Guidelines of the European Commission on the application of Regulation EC 1107/2006 (2012).
+Self-reliant requirements
+Each passenger must be self-reliant by reference to all of the categories below. If not, then he/she must travel with a non disabled accompanying adult aged 18 and over who is capable of providing the assistance required. Otherwise, the passenger will be denied boarding.
+Passengers must be able to fasten and unfasten their seatbelt when instructed to do so by crew;
+Passengers must be able to retrieve and fit a lifejacket unaided when instructed to do so by crew;
+Passengers must be able to don an oxygen mask unaided when instructed to do so by crew;
+Passengers must be able to understand the safety briefing and any advice and instructions given by the crew in an emergency situation.
+Additional requirements
+We also require passengers who need assistance in any of the following areas to travel with a personal assistant. Failure to do so will lead to denial of boarding if we reasonably believe that the passengers’ carriage may pose a risk to safety.
+Feeding (passengers must be able to feed themselves unaided);
+Toileting (passengers must be able to use to the toilet facilities unaided);
+Medicating (passenger must be capable of administering their own medicines and medical procedures).
+Each non disabled accompanying adult cannot assist more than one reduced mobility passenger and must purchase the prevailing adult fare. Where a reduced mobility passenger is travelling with an accompanying adult, we will do our best to ensure the accompanying passenger is seated next to them.
+Important information
+In order for an airport to provide pre-booked assisted travel, passengers must present at the assistance desk at least 2 hours before their flight departure.
+Passengers with pre-booked assistance requirements should arrive at the boarding gate at least 30 minutes prior to the flight departure.
+Postural Support Aids
+Requesting to bring your Postural Support
+If you wish to use one of the accepted postural aids onboard (see list below), please ensure that you contact us at least 48 hours before your scheduled departure time, although we would recommend to add your postural support at the time of booking to inform us and we will allocate a seat that is suitable to the support system, free of charge.
+Postural Support Requirements
+Unfortunately, we cannot accept postural support aids for use on-board if they have not been approved by an aviation authority such as EASA, IAA,UK CAA,FAA or a similar body. There are a number of child restraints and postural supports that are accepted for use onboard our aircraft. Ryanair do not provide these items. These supports may be used in addition to an aircraft safety belt, subject to certain safety restrictions.
+Unfortunately we are unable to permit the use of postural supports for children under 2 years.
+Approved Postural Support Aids
+Information on these products listed below can be found on the internet through the links below and we recommend you research this information before making your booking to see if your needs can be met. The following postural supports are permitted for use onboard which must be supplied and fitted by the passenger:
+Meru Travel Chair (provided by the passenger)
+The Meru Travel Chair provides postural support for children aged approximately 3 – 11 years who are unable to use the aircraft seating when flying on commercial aircraft.
+Crelling Harness (provided by the passenger)
+HSB1 - This support consists of shoulder straps only, which are designed to convert a simple belt into a supportive harness - Suitable for passengers from 9 years to adult.
+Model 27 - This is a full 5 point harness designed to offer additional support and is suitable for passengers from 2 years to adult. Passengers using postural supports must be accompanied by an adult (over 18).
+The Crelling harness must be used as per manufacturer’s instructions (weight, age, installation) and it would be helpful for passengers to have the installation instructions available for reference on board.
+Amsafe CARES (Child Aviation Restraint System) (provided by the passenger)
+This is a belt and buckle device that attaches directly to the aircraft seat and is used in conjunction with the aircraft seatbelt. It is designed specifically for aviation use for children who weigh between 22 and 44 pounds (10kg - 20kg).
+The restraint must be provided by the passenger themselves and must be used as per the manufacturer's instructions (weight, age, installation) and it would be helpful for passengers to have the installation instructions available for reference on-board.
+A passenger using the CARES restraint must be accompanied by an adult (over 18).
+Firefly GoTo Seat Size 2 (provided by the passenger)
+This is a lightweight, portable seating solution for children 3-8 years needing additional postural support and stability.
+Burnett Body Support (provided by the passenger)
+The system is based around a sealed welded casing filled with micro beads, which flow to mould to an individual's profile. By extracting the air via a valve the casing contracts and the beads static nature bring them together to provide a mould. This system is available in different sizes to meet the physical dimensions of the individual passenger.
+The above information is for passengers, who cannot sit upright unaided and who do not meet the criteria for sitting on an adults lap or for using a car seat onboard.
+Electric Wheelchairs & Mobility Aids
+Adding mobility equipment
+You can add your mobility equipment at the time of booking after you have selected the relevant assistance required. You must select that you are travelling with an electric wheelchair/mobility scooter, and you will receive an email requesting the details of your mobility device.
+You can also add this information after you have booked via Manage Booking or by contacting us via Chat.
+Required information to notify us in advance with the following details:
+make
+weight
+battery type
+size dimensions including the lowest collapsed height of the wheelchair
+Mobility Equipment Onboard
+If you have reduced mobility, you are entitled to bring two pieces of mobility equipment, as well as any medical equipment you need for the duration of your stay, on the plane free of charge.
+Due to space limitations, we can only accept two Electric Wheelchairs or Mobility Scooters per flight, so we recommend adding equipment at the time of booking.
+Passengers are asked to bring the operation instructions to the airport.
+For safety reasons, electric wheelchairs/mobility scooter must comply with the following to be accepted for carriage:
+The dimensions of the wheelchair when collapsed must not exceed 81cms (height), 119cms (width) and 119cms (depth). Size restrictions for Wheelchairs/Mobility Scooters are due to the aircraft maximum door opening dimensions.
+Wheelchairs/Mobility Scooters weighing more than 150kg require pre-authorization and will not be accepted for carriage without this.
+Dimensions/Weight limits
+The dimensions of the wheelchair when collapsed must not exceed 81cms (height), 119cms (width) and 119cms (depth). Size restrictions for Wheelchairs/Mobility Scooters are due to the aircraft maximum door opening dimensions.
+Wheelchairs/Mobility Scooters weighing more than 150kg require pre-authorization and will not be accepted for carriage without this.
+Batteries for Mobility Aids
+Lithium-ion batteries
+Where a lithium-ion battery is securely attached to the mobility aid:
+The battery must remain installed in the device, securely contained, and isolated so it cannot be accidentally activated.
+No Watt-hour (Wh) limit applies to batteries that remain installed.
+The wheelchair or mobility scooter must be made safe by one of the following methods:
+- Removing the key
+- Deactivating via joystick, isolation switch or button
+Using another isolation mechanism (e.g., Anderson Connector, Airsafe plug)
+In addition, you may carry a maximum of:
+- One spare battery up to 300Wh, OR
+- Two spare batteries up to 160Wh each, in the cabin.
+Where a lithium-ion battery is not securely attached to the mobility aid:
+The battery must be removed following the manufacturer’s or device owner’s instructions.
+Removed batteries must be:
+- Protected against short circuit (e.g., by covering or taping exposed terminals), and
+- Individually placed in protective pouches to prevent damage.
+The operating battery, if removed and carried in the cabin, counts towards this spare battery allowance.
+The spare battery allowance is:
+- 1 x 300Wh for a single battery, or
+- 2 x 160Wh each.
+If the lithium battery/batteries are designed to be removed and you carry them with you in the cabin they must not exceed 1 x 300Wh or 2 x 160Wh. In addition to this operating battery/batteries, you may also carry with you a spare lithium battery not exceeding the same limits, 1 x 300Wh or 2 x 160Wh.
+Dry Cell / Gel Cell / Non-Spillable Batteries
+Where a dry cell, gel cell, or non-spillable battery is securely attached to the mobility aid:
+The battery must remain installed in the device, securely contained, and isolated so it cannot be accidentally activated.
+No Watt-hour (Wh) restriction applies.
+Where such a battery is not securely attached to the mobility aid:
+The battery must be removed following the manufacturer’s or device owner’s instructions.
+Batteries must be:
+- Protected against short circuit (e.g., by covering or taping exposed terminals), and
+- Placed in strong, rigid packaging for carriage in the aircraft hold.
+Additional Info
+The 32kg single item weight limit does not apply to mobility equipment.
+Guide & Assistance Dogs
+Guide/Assistance dogs are NOT accepted on the following routes
+Flights to/from Morocco;
+Flights to/from Israel.
+Guide/Assistance dogs are accepted on the following routes
+All Ryanair intra EU/EEA flights;
+All Ryanair domestic flights.
+Specific Guidelines for the entry of Guide/Assistance Dog into the UK & Republic of Ireland
+When entering the UK or Republic of Ireland, passenger’s travelling with a guide/assistance dog must carry either a Valid EU pet passport or Third country official veterinary health certificate (plus required medical documentation).
+The EU Pet Passport or veterinary health certificate must be supported with documentation confirming that the guide/assistance dog is affiliated to one of the following organisations to enable entry to the UK or the Republic of Ireland:
+International Guide Dog Federation;
+Assistance Dogs UK;
+Assistance Dogs International (ADI).
+Specific Guidelines for the entry of Guide/Assistance Dog into Northern Ireland
+When travelling with a guide/assistance dog between Great Britain (England, Scotland and Wales) and Northern Ireland you will need a Northern Ireland pet travel document (PTD).
+Your dog must be microchipped. They do not need rabies vaccinations or tapeworm treatment if you have a PTD.
+You must tell the Department of Agriculture, Environment and Rural Affairs (DAERA) at least 10 working days before you travel by sending an email to daeratradeimports@daera-ni.gov.uk
+Officials will scan your pet’s microchip when you arrive in Northern Ireland to check that the microchip number matches the number on your pet’s PTD.
+Click here for more information and to apply for the (PTD).
+Specific Guidelines for Guide/Assistance Dog Entry travelling on Intra EU/EEA Flights
+Passengers travelling with a guide/assistance dog must carry a valid Pets Passport or third country official veterinary certificate (plus required medical documentation) on all EU/EEA flights.
+The EU Pet Passport or veterinary health certificate must be supported with documentation confirming that the guide/assistance dog is affiliated to one of the following organizations to enable entry to EU/EEA countries:
+International Guide Dog Federation;
+Assistance Dogs International (ADI).
+Pet Passport/Veterinary Health Certificate
+The dogs must have a pet passport or, in countries that don’t issue pet passports, they must have an official veterinary health certificate.
+It is the passenger’s responsibility to ensure that the Pet Passport presented is up to date and complies with the vaccination and treatment requirements of the destination country. We cannot accept liability for any guide/assistance dogs that are incorrectly documented. We recommend if you have any doubts about your dog’s eligibility to travel that you contact the destination airport prior to travel, to confirm Pet Passport details.
+Guide dog and assistance dog owners in countries which do not issue Pet Passports, will need to obtain an official veterinary health certificate to show that their dog complies with the rules of the Pet Travel Scheme.
+General Guidelines for Travel
+To be accepted on a Ryanair flight a guide/assistance dog must be trained to perform tasks for the benefit of an individual with a disability (physical, sensory or psychiatric) and must be certified by an organization that is a full member of Assistance Dogs International (ADI), Assistance Dogs UK or International Guide Dog Federation (IGDF), the accrediting bodies for assistance dog organizations worldwide;
+Emotional support or therapy dogs that are not recognized as assistance dogs by the above organizations are not permitted to travel with Ryanair;
+The guide/assistance dog shall wear a standard identifying jacket or harness throughout the journey;
+Guide/assistance dogs travel in the aircraft cabin and must sit on the floor at the passenger's feet. A maximum of four guide/assistance dogs are permitted per flight. The dog along with containers and food are carried free of charge;
+Any passenger wishing to travel with their guide/assistance dog on board should pre-advise us preferably on the same day as booking. This can be done online or via the Ryanair Assisted Travel Team;
+A suitable harness, (which must be provided by the owner) must be attached to the owners seat belt or to the seat belt buckle and must be utilized to provide the dog with an effective level of restraint during take-off, landing and turbulence. There may be other devices available with alternative attachment points that would also provide adequate restraint. Any arrangement that adequately secures the assistance dog is acceptable.
+Please note: failure to pre-advise us may result in the service being unavailable on arrival at the airport and you being unable to travel on your booked flight.
+If you are blind/visually impaired, but do not require any airport assistance, you should still notify us in advance of your flight, preferably on the day of booking.
+This is to ensure that the cabin crew can provide an appropriate safety demonstration.
+Carriage of Medical Equipment
+Adding a Medical Device
+If you wish to carry or use a special medical device e.g. (Portable Oxygen Concentrators (POC) and CPAP machines) onboard you must submit your requirements via the online form. Our assistance team will review and determine if your request can be approved. If approved, we will provide you with written confirmation of this.
+For any additional assistance or questions, our Assisted Travel team is here to help ensure a smooth and comfortable journey. You can reach out to them via chat or phone for support.
+Essential Medical Supplies
+EpiPens, capsules, tablets, pills, liquid medications (such as syrups or drops), inhalers, topical medications (like creams or gels), and diabetic supplies can be carried in your cabin baggage. These items are generally small in size and do not require a baggage waiver letter.
+Passengers are permitted to carry syringes in the aircraft cabin if they are needed for medical reasons, for example a diabetic passenger. However, passengers should carry a doctor's letter confirming their requirement.
+If you need to bring essential medical supplies such as ostomy equipment, PKU products, TPN feed, or dialysis fluids in addition to your standard cabin or checked baggage, a medical baggage waiver letter is required.
+Only items listed in the waiver letter will be accepted for carriage free of charge. Please ensure that these items are packed separately and available for inspection at the airport.
+For any additional assistance or questions, our Assisted Travel team is here to help ensure a smooth and comfortable journey. You can reach out to them via chat or phone for support.
+Fit to Fly form
+A Fit to Fly Form is required to be completed when fitness to travel is in doubt as a result of recent illness, hospitalization, injury or surgery, if you have an existing unstable medical condition, if you wish to use medical equipment or therapeutic oxygen on-board.
+If you are in any doubt about your fitness to fly, please consult your doctor before booking your flight. A Fit to Fly Form can be obtained by contacting our Assisted Travel team.
+Dialysis Machine, CPAP Machine, or Bipap Machine
+These devices may be carried in the cabin of the aircraft without prior notification if the device fits in your cabin baggage. However, if the device will be carried in addition to your baggage allowance you must obtain a medical baggage waiver letter by contacting our Assisted Travel team.
+Nebuliser, ventilator, respirator or any other respiratory device
+These devices may be carried in the cabin of the aircraft without prior notification if the device fits in your cabin baggage. However, if the device will be carried in addition to your baggage allowance you must obtain a medical baggage waiver letter by contacting our Assisted Travel team.
+If you wish to use a nebuliser, ventilator, respirator or any other respiratory device during your flight please contact our Assisted Travel line to obtain prior approval. To use one of these machines onboard you will need to complete a “Fit to fly form” which will be sent to you once you have contacted our Assisted Travel team.
+Portable Oxygen Concentrator (POC)
+If you wish to travel with a POC please contact our Assisted Travel team to obtain prior approval and a Medical Equipment Approval & Baggage Waiver.
+This approval & waiver letter must be presented at the Bag Drop desk or at the boarding gate if travelling with no checked baggage.
+If you wish to use a POC during your flight please contact our Assisted Travel team to obtain prior approval.
+Once your device has been approved for use onboard, you must also carry your doctor’s letter confirming that you are fit to fly.
+If the POC is to be used onboard it is the passenger’s responsibility to ensure that they have a sufficient number of fully charged batteries for the duration of the flight and any possible delays, as POC or batteries cannot be charged on board.
+Approved models
