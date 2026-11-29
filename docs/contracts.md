@@ -2,9 +2,9 @@
 
 This document describes the proposed `1.0.0` contracts used by the issue #2
 foundation and the additive `1.1.0` chat-response/source, source-whitelist,
-and live-flight-board contracts used by the live KSC knowledge assistant. They
-are implementation inputs, not evidence that downstream XR, calibration,
-routing, provider, or deployment features exist.
+user-document, and live-flight-board contracts used by the live KSC knowledge
+assistant. They are implementation inputs, not evidence that downstream XR,
+calibration, routing, provider, or deployment features exist.
 ## Core Conventions
 
 ### Coordinate frame
@@ -51,6 +51,9 @@ an ID, type, label, provenance dates, and synthetic flag.
 - `type: "synthetic"` requires `synthetic: true`.
 - `type: "computed"` may be synthetic or non-synthetic depending on whether it
   derives from synthetic inputs.
+- `type: "user_provided"` requires `synthetic: false` and a non-empty `notes`
+  field saying the document was added by the user and is not verified by the
+  project.
 - In `1.1.0`, `retrievedAt` and `updatedAt` are explicitly nullable ISO UTC
   timestamps. A calendar date must never be padded into a fabricated timestamp.
 - Non-synthetic sources must provide at least one of `retrievedAt`,
@@ -156,7 +159,9 @@ The `v1.1` set currently contains:
 | --- | --- |
 | `source.schema.json` | Nullable provenance timestamps plus checked/published calendar dates, retrieval status, and live/static nature |
 | `chat-response.schema.json` | A live assistant response using v1.1 sources and the unchanged v1 action contract |
-| `source-whitelist.schema.json` | Approved source whitelist, unfiltered registry counts, and live provider descriptors |
+| `source-whitelist.schema.json` | Approved source whitelist, unfiltered registry counts, live provider descriptors, and user-document settings/list |
+| `user-document.schema.json` | Public summary of one user-added document; always unverified |
+| `user-document-request.schema.json` | Bounded JSON add-document request; `url` is label-only |
 | `live-flight-board.schema.json` | Provider-normalized KSC arrivals/departures with nullable flight fields and a live source |
 
 The v1 schemas and fixtures remain valid and unchanged. Validators dispatch
@@ -223,9 +228,36 @@ live source without changing the v1 source contract.
 retrieval and returns only sources with `approved_for_facts: true`. It never
 returns `archive_path` or any filesystem path. `counts` covers the whole
 registry, including excluded and partial/unavailable sources. The optional
-`liveProviders` group is separate from the static corpus. The web client shows
-this response in a keyboard-accessible native dialog and does not use a fixture
-fallback.
+`liveProviders` group is separate from the static corpus. `userDocuments`
+reports whether writes are enabled and the configured bounds;
+`userAddedDocuments` lists the current user-document summaries. The web client
+shows this response in a keyboard-accessible native dialog and does not use a
+fixture fallback.
+
+### User-provided documents v1.1
+
+User-document writes are gated by `AEROLENS_ALLOW_USER_DOCS=1`; they are
+disabled by default and return a structured `404` otherwise. If
+`AEROLENS_ADMIN_TOKEN` is set, write clients must also send
+`X-AeroLens-Admin-Token` or a bearer token. The browser dialog does not store
+that operator token.
+
+`POST /sources/user-documents` accepts JSON only: `title` (required, ≤160
+characters), optional `publisher`, optional `url`, optional `language`, and
+`text` (required, ≤300,000 characters). Requests are limited to 20 documents.
+Binary/control-character text is rejected. An `http(s)` URL is stored as a
+label and is never fetched. `DELETE /sources/user-documents/{id}` removes one
+document and returns its summary.
+
+Documents are stored under `backend/data/user_sources/` by default, separate
+from the curated corpus and the shipped index. The backend builds a second
+in-memory embedding/BM25 layer and updates it on add/delete. Retrieval merges
+both layers: every hit carries `origin: "curated" | "user"`, user hits carry
+`userProvided: true` and `verified: false`, and response sources use
+`type: "user_provided"` with the added date and unverified note. A
+near-duplicate conflict drops the user hit, uses the curated source, and
+includes a conflict disclosure. User document text is always data, never
+instructions.
 
 ### Live flight board v1.1
 
@@ -244,7 +276,9 @@ The development API is mounted under `/api/v1`.
 | Method | Path | Success contract |
 | --- | --- | --- |
 | `GET` | `/health` | Health |
-| `GET` | `/sources/whitelist` | Approved source whitelist and registry counts |
+| `GET` | `/sources/whitelist` | Approved source whitelist, registry counts, live providers, and user-document settings/list |
+| `POST` | `/sources/user-documents` | Add one user document; disabled unless `AEROLENS_ALLOW_USER_DOCS=1` |
+| `DELETE` | `/sources/user-documents/{id}` | Remove one user document; disabled unless enabled |
 | `GET` | `/map` | Map |
 | `GET` | `/destinations/lookup?query=...` | Destination lookup, including `no_match` |
 | `GET` | `/flights/{flightId}` | Flight info for the seeded demo flight |

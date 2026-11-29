@@ -114,6 +114,27 @@ A configured provider value does not turn on network calls until a verified
 adapter is wired in. Without one, the assistant returns an `unavailable`
 contract result and points to the airline or airport.
 
+### User-provided documents
+
+User-document indexing is disabled by default. It is a separate, session-level
+layer and never changes the curated corpus, its registry, or the shipped index.
+
+| Variable | Purpose |
+| --- | --- |
+| `AEROLENS_ALLOW_USER_DOCS` | Set to `1` to enable the add/delete endpoints and load the user layer. Default `0`. |
+| `AEROLENS_ADMIN_TOKEN` | Optional. When set, write endpoints require `X-AeroLens-Admin-Token: <token>` or `Authorization: Bearer <token>`. Browser callers must be given this header by the deployment; the dialog never stores it. |
+| `AEROLENS_USER_SOURCES_DIR` | Optional storage override. Default `backend/data/user_sources/`, which is git-ignored. |
+
+The browser reads `.txt`/`.md` files with `FileReader` or accepts pasted text.
+The API accepts JSON only: `POST /api/v1/sources/user-documents` with
+`{title, publisher?, url?, language?, text}` and
+`DELETE /api/v1/sources/user-documents/{id}`. Limits are 300,000 characters per
+document, 20 documents, and a 160-character title. A URL is stored as a label
+only and is never fetched. User hits are marked `userProvided: true` and
+`verified: false`; curated sources win near-duplicate conflicts and the conflict
+is disclosed. When the server disables the feature, the dialog hides the add
+form and explains why.
+
 ## Run
 
 Use two terminals from the repository root.
@@ -219,8 +240,29 @@ Invoke-RestMethod http://127.0.0.1:8000/api/v1/sources/whitelist
 
 It returns only registry entries with `approved_for_facts: true`, plus the
 unfiltered registry counts so excluded and partial/unavailable sources remain
-visible. The web response area has a **Source whitelist** dialog with the same
-data; it shows an error instead of a fixture when the API is unreachable.
+visible, the live-provider descriptor, and the user-document settings/list. The
+web page has a **Source whitelist** button beside the chat input; its native
+dialog shows verified and user-added sources, filters both sections, and shows
+an error instead of a fixture when the API is unreachable.
+
+User-document add/delete (available only with `AEROLENS_ALLOW_USER_DOCS=1`):
+
+```powershell
+$body = @{
+  title = "My airport notes"
+  text = "The observation deck is on the upper level."
+} | ConvertTo-Json
+
+Invoke-RestMethod `
+  -Method Post `
+  -Uri http://127.0.0.1:8000/api/v1/sources/user-documents `
+  -ContentType "application/json" `
+  -Body $body
+
+Invoke-RestMethod `
+  -Method Delete `
+  -Uri http://127.0.0.1:8000/api/v1/sources/user-documents/user-abc123def456
+```
 
 Mock chat (PowerShell):
 
