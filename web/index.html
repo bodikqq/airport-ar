@@ -171,14 +171,26 @@
         <div>
           <h2 id="source-whitelist-title">Sources</h2>
         </div>
-        <button
-          id="source-whitelist-close"
-          class="text-button"
-          type="button"
-          aria-label="Close sources"
-        >
-          Close
-        </button>
+        <div class="whitelist-dialog__actions">
+          <button
+            id="add-document-button"
+            class="primary-button"
+            type="button"
+            aria-expanded="false"
+            aria-controls="user-document-form"
+            disabled
+          >
+            Add document
+          </button>
+          <button
+            id="source-whitelist-close"
+            class="text-button"
+            type="button"
+            aria-label="Close sources"
+          >
+            Close
+          </button>
+        </div>
       </div>
       <p class="whitelist-dialog__note">
         Verified sources can back factual answers. Documents added by you are
@@ -202,76 +214,68 @@
         />
       </div>
 
-      <section class="whitelist-section">
-        <h3>Verified sources</h3>
-        <div id="source-whitelist-results" class="whitelist-results"></div>
-      </section>
-
-      <section class="whitelist-section">
-        <h3>Added by you</h3>
-        <div id="user-source-list" class="whitelist-results"></div>
-        <p id="user-doc-disabled" class="whitelist-empty" hidden>
-          Adding documents is disabled by the server.
-        </p>
-        <form id="user-document-form" class="user-document-form" hidden novalidate>
-          <h4>Add a document</h4>
-          <label for="user-doc-title">Title</label>
-          <input
-            id="user-doc-title"
-            type="text"
-            maxlength="160"
-            autocomplete="off"
-            required
-          />
-          <div class="user-document-form__row">
-            <div>
-              <label for="user-doc-publisher">Publisher (optional)</label>
-              <input
-                id="user-doc-publisher"
-                type="text"
-                maxlength="160"
-                autocomplete="off"
-              />
-            </div>
-            <div>
-              <label for="user-doc-url">Link (optional)</label>
-              <input
-                id="user-doc-url"
-                type="url"
-                maxlength="1000"
-                autocomplete="off"
-                placeholder="https://"
-              />
-            </div>
+      <p id="user-doc-disabled" class="whitelist-empty" hidden>
+        Adding documents is disabled by the server. Set
+        AEROLENS_ALLOW_USER_DOCS=1 and restart the API.
+      </p>
+      <form id="user-document-form" class="user-document-form" hidden novalidate>
+        <h4>Add a document</h4>
+        <label for="user-doc-title">Title</label>
+        <input
+          id="user-doc-title"
+          type="text"
+          maxlength="160"
+          autocomplete="off"
+          required
+        />
+        <div class="user-document-form__row">
+          <div>
+            <label for="user-doc-publisher">Publisher (optional)</label>
+            <input
+              id="user-doc-publisher"
+              type="text"
+              maxlength="160"
+              autocomplete="off"
+            />
           </div>
-          <label for="user-doc-file">Text or Markdown file</label>
-          <input
-            id="user-doc-file"
-            type="file"
-            accept=".txt,.md,text/plain,text/markdown"
-          />
-          <label for="user-doc-text">Or paste text</label>
-          <textarea
-            id="user-doc-text"
-            rows="6"
-            maxlength="300000"
-            placeholder="Paste the document text here."
-          ></textarea>
-          <label class="checkbox-label">
-            <input id="user-doc-consent" type="checkbox" />
-            I'm allowed to use this document
-          </label>
-          <button id="user-doc-submit" class="primary-button" type="submit">
-            Add document
-          </button>
-          <p id="user-doc-status" class="whitelist-status" role="status"></p>
-          <p id="user-doc-error" class="whitelist-error" role="alert" hidden></p>
-        </form>
-      </section>
+          <div>
+            <label for="user-doc-url">Link (optional)</label>
+            <input
+              id="user-doc-url"
+              type="url"
+              maxlength="1000"
+              autocomplete="off"
+              placeholder="https://"
+            />
+          </div>
+        </div>
+        <label for="user-doc-file">Text or Markdown file</label>
+        <input
+          id="user-doc-file"
+          type="file"
+          accept=".txt,.md,text/plain,text/markdown"
+        />
+        <label for="user-doc-text">Or paste text</label>
+        <textarea
+          id="user-doc-text"
+          rows="6"
+          maxlength="300000"
+          placeholder="Paste the document text here."
+        ></textarea>
+        <label class="checkbox-label">
+          <input id="user-doc-consent" type="checkbox" />
+          I'm allowed to use this document
+        </label>
+        <button id="user-doc-submit" class="primary-button" type="submit">
+          Add document
+        </button>
+        <p id="user-doc-status" class="whitelist-status" role="status"></p>
+        <p id="user-doc-error" class="whitelist-error" role="alert" hidden></p>
+      </form>
 
-      <section class="whitelist-section">
-        <div id="live-provider-list"></div>
-      </section>
+      <div id="source-whitelist-results" class="whitelist-results"></div>
+      <div id="user-source-list" class="whitelist-results"></div>
+      <div id="live-provider-list"></div>
     </dialog>
 
     <script type="module" src="/src/main.ts"></script>

@@ -558,6 +558,18 @@ form label {
   font-weight: 500;
 }
 
+.whitelist-dialog__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.whitelist-dialog__actions .primary-button {
+  border-left: 0;
+  border-radius: 7px;
+}
+
 .whitelist-dialog__note {
   margin: 14px 0;
   padding: 12px 14px;
@@ -708,23 +720,6 @@ form label {
 
 .whitelist-error p {
   margin: 5px 0 0;
-}
-
-.whitelist-section {
-  margin-top: 22px;
-  padding-top: 18px;
-  border-top: 1px solid var(--silver);
-}
-
-.whitelist-section > h3 {
-  margin: 0 0 12px;
-  font-family: Georgia, "Times New Roman", serif;
-  font-size: 1.3rem;
-  font-weight: 500;
-}
-
-.whitelist-section > h3 + .whitelist-results {
-  margin-top: 0;
 }
 
 .whitelist-source--user {

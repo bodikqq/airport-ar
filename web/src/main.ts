@@ -54,6 +54,7 @@ initSourceWhitelist({
   dialog: requireElement<HTMLDialogElement>("source-whitelist-dialog"),
   openButton: requireElement<HTMLButtonElement>("source-whitelist-button"),
   closeButton: requireElement<HTMLButtonElement>("source-whitelist-close"),
+  addButton: requireElement<HTMLButtonElement>("add-document-button"),
   status: requireElement<HTMLElement>("source-whitelist-status"),
   counts: requireElement<HTMLElement>("source-whitelist-counts"),
   filter: requireElement<HTMLInputElement>("source-whitelist-filter"),

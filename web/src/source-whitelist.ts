@@ -17,6 +17,7 @@ export interface SourceWhitelistElements {
   dialog: HTMLDialogElement;
   openButton: HTMLButtonElement;
   closeButton: HTMLButtonElement;
+  addButton: HTMLButtonElement;
   status: HTMLElement;
   counts: HTMLElement;
   filter: HTMLInputElement;
@@ -208,11 +209,21 @@ export function initSourceWhitelist(
       },
     );
     renderLiveProviders(elements.liveProviders, data.liveProviders, documentRef);
-    elements.userForm.hidden = !data.userDocuments.enabled;
+    if (!data.userDocuments.enabled) {
+      elements.userForm.hidden = true;
+    }
+    elements.addButton.disabled = !data.userDocuments.enabled;
+    elements.addButton.setAttribute(
+      "aria-expanded",
+      String(!elements.userForm.hidden),
+    );
+    elements.addButton.title = data.userDocuments.enabled
+      ? "Add a document"
+      : "Adding documents is disabled by the server";
     elements.userDisabled.hidden = data.userDocuments.enabled;
     elements.userDisabled.textContent = data.userDocuments.enabled
       ? ""
-      : "Adding documents is disabled by the server.";
+      : "Adding documents is disabled by the server. Set AEROLENS_ALLOW_USER_DOCS=1 and restart the API.";
     elements.userText.maxLength = data.userDocuments.maxChars;
     elements.userFile.accept = ".txt,.md,text/plain,text/markdown";
   };
@@ -247,6 +258,17 @@ export function initSourceWhitelist(
   elements.filter.addEventListener("input", render);
   elements.closeButton.addEventListener("click", () => elements.dialog.close());
   elements.dialog.addEventListener("close", () => elements.openButton.focus());
+  elements.addButton.addEventListener("click", () => {
+    if (data === undefined || !data.userDocuments.enabled) {
+      return;
+    }
+    const opening = elements.userForm.hidden;
+    elements.userForm.hidden = !opening;
+    elements.addButton.setAttribute("aria-expanded", String(opening));
+    if (opening) {
+      elements.userTitle.focus();
+    }
+  });
 
   elements.userFile.addEventListener("change", () => {
     const file = elements.userFile.files?.[0];

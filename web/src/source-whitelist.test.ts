@@ -219,6 +219,7 @@ function makeElements() {
   const dialog = documentRef.createElement("dialog");
   const openButton = documentRef.createElement("button");
   const closeButton = documentRef.createElement("button");
+  const addButton = documentRef.createElement("button");
   const status = documentRef.createElement("div");
   const counts = documentRef.createElement("div");
   const filter = documentRef.createElement("input");
@@ -226,6 +227,7 @@ function makeElements() {
   const userList = documentRef.createElement("div");
   const userDisabled = documentRef.createElement("p");
   const userForm = documentRef.createElement("form");
+  userForm.hidden = true;
   const userTitle = documentRef.createElement("input");
   const userPublisher = documentRef.createElement("input");
   const userUrl = documentRef.createElement("input");
@@ -241,6 +243,7 @@ function makeElements() {
     dialog,
     openButton,
     closeButton,
+    addButton,
     status,
     counts,
     filter,
@@ -266,6 +269,7 @@ function makeElements() {
     dialog,
     openButton,
     closeButton,
+    addButton,
     counts,
     filter,
     results,
@@ -346,7 +350,11 @@ describe("source whitelist dialog", () => {
     expect(collectText(view.userList)).toContain("Unverified");
     expect(collectText(view.liveProviders)).toContain("Live data providers");
     expect(collectText(view.liveProviders)).toContain("Disabled");
+    expect(view.userForm.hidden).toBe(true);
+    expect(view.addButton.disabled).toBe(false);
+    view.addButton.click();
     expect(view.userForm.hidden).toBe(false);
+    expect(view.addButton.attributes.get("aria-expanded")).toBe("true");
     expect(view.userDisabled.hidden).toBe(true);
 
     view.dialog.close();
@@ -386,6 +394,7 @@ describe("source whitelist dialog", () => {
     await controller.open();
 
     expect(view.userForm.hidden).toBe(true);
+    expect(view.addButton.disabled).toBe(true);
     expect(view.userDisabled.hidden).toBe(false);
     expect(collectText(view.userDisabled)).toContain("disabled by the server");
   });
@@ -400,6 +409,7 @@ describe("source whitelist dialog", () => {
     const view = makeElements();
     const controller = initSourceWhitelist(view.elements, view.documentRef);
     await controller.open();
+    view.addButton.click();
 
     view.userTitle.value = "Security notes";
     view.userText.value = "Security opens at 04:00.";
