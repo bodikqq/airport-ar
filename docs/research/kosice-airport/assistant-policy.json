@@ -1,0 +1,71 @@
+{
+  "schema_version": "research-policy-1.0",
+  "status": "proposal_not_implemented",
+  "research_date": "2026-11-29",
+  "retrieval_order": [
+    "Resolve airport, travel date, timezone, operating carrier, fare and access zone.",
+    "Consult matching unresolved_questions and conflicts before selecting facts.",
+    "Only admit retrieval_eligible facts whose supporting sources are approved.",
+    "Check evidenced valid_from/valid_until and source recheck_days against the actual query date; missing updates never become fresh through answer generation.",
+    "Retrieve only relevant fact records, not this entire bundle.",
+    "Attach source IDs and links to material claims; validate returned IDs and unsupported statements.",
+    "For live requests use a dedicated verified feed, otherwise return unknown and the official lookup link.",
+    "Emit a navigation action only after resolving an actual destination in the active measured map."
+  ],
+  "freshness": {
+    "recheck_days_location": "knowledge-base.json sources[].recheck_days",
+    "is_internal_proposal": true,
+    "expiry_does_not_prove_source_changed": true,
+    "expired_or_due_behavior": "Use explicit historical wording or abstain from current assertions until refreshed.",
+    "dynamic_flight_suggested_max_age_seconds": 60,
+    "dynamic_flight_ttl_is_product_choice_not_provider_guarantee": true,
+    "departure_dependent_hours_are_not_live_open_status": true,
+    "valid_until_is_inclusive_local_date": true
+  },
+  "live_flight_contract_proposal": {
+    "lookup_key": [
+      "airport",
+      "operating_flight_number",
+      "local_service_date",
+      "direction"
+    ],
+    "required_fields": [
+      "provider",
+      "source_url",
+      "observed_at",
+      "scheduled_at",
+      "status"
+    ],
+    "nullable_fields": [
+      "estimated_at",
+      "actual_at",
+      "gate",
+      "terminal"
+    ],
+    "null_means": "unknown; never on_time",
+    "time_format": "ISO 8601 with timezone; convert display to airport local time",
+    "note": "No feed is connected or provider coverage verified by this research."
+  },
+  "answer_shape": {
+    "short_answer": "Give the directly supported result or state the gap.",
+    "next_steps": "Actionable steps grounded in cited records.",
+    "sources": "Official title, URL, verified date; disclose partial retrieval if relevant.",
+    "uncertainty": "Explain conflicts, expired validity, pending refresh, absent live observations."
+  },
+  "prohibitions": [
+    "No exact pharmacy location without evidence.",
+    "No coordinates or walking minutes inferred from a webpage.",
+    "No unconditional compensation decisions.",
+    "No baggage rule without operating airline and fare context.",
+    "No production claims from Wizz UAT/mirror candidates.",
+    "No universal terminal opening time inferred from a café.",
+    "No full airport inventory claim from partially extracted shop/FAQ tabs.",
+    "No conversion to shared SourceMetadata by inventing publisher update timestamps."
+  ],
+  "demo_boundary": {
+    "current_map": "Existing shared fixtures are illustrative and synthetic.",
+    "research_place_mapping": "All place destination_id/map_node_id values remain null.",
+    "simulation": "Any simulated flight event or destination must carry an explicit synthetic label and its own provenance.",
+    "implementation_changed": false
+  }
+}

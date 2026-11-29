@@ -1,0 +1,1746 @@
+{
+  "schema_version": "research-places-2.0",
+  "research_date": "2026-11-29",
+  "airport": "KSC",
+  "purpose": "Semantic place & zone candidates for Airport Košice (KSC) future navigation and grounded RAG answers. These are NOT Destination objects in shared/fixtures/v1/demo-map.json.",
+  "geometry_status": "not_surveyed",
+  "total_places": 24,
+  "total_unconfirmed_gaps": 8,
+  "places": [
+    {
+      "id": "ksc-fenix",
+      "name": "Fénix Fly Caffe",
+      "name_sk": "Fénix Fly Caffe",
+      "name_uk": "Кафе Fénix Fly Caffe",
+      "category": "cafe",
+      "aliases": [
+        "кава",
+        "кафе Fénix",
+        "Fenix Fly Caffe",
+        "Fénix Fly Caffe",
+        "bistro pri odletovej hale",
+        "cafe with terrace",
+        "кав'ярня до контролю"
+      ],
+      "aliases_uk": [
+        "кава до контролю",
+        "кафе Fénix",
+        "кав'ярня біля залу вильоту",
+        "літня тераса кафе"
+      ],
+      "aliases_en": [
+        "Fenix Fly Caffe",
+        "public cafe departures",
+        "cafe outdoor terrace"
+      ],
+      "aliases_sk": [
+        "Fénix Fly Caffe",
+        "kaviareň pri odletovej hale",
+        "bistro s terasou"
+      ],
+      "purpose": "Public bistro/café serving coffee, drinks and offering a summer outdoor terrace.",
+      "terminal": "Main Terminal (T2)",
+      "floor_label": null,
+      "floor_id": null,
+      "access_zone": "landside",
+      "schengen_status": "public_landside",
+      "access_zone_note": "Public part of terminal T2; accessible without passing security.",
+      "spatial_relations": [
+        "inside terminal T2 next to the departures hall",
+        "public (landside) area",
+        "summer outdoor terrace adjacent"
+      ],
+      "landmarks": [
+        "Departures hall (public side)"
+      ],
+      "access_conditions": "Public access; no boarding pass required.",
+      "opening_hours": "Open during departure schedules (live open status unknown).",
+      "hours_type": "departure_dependent",
+      "accessibility": null,
+      "contacts": null,
+      "fact_ids": [
+        "food-fenix"
+      ],
+      "rag_ids": [
+        "ksc-cafes-zones",
+        "ksc-terminal-layout-zones",
+        "scenario-where-to-eat"
+      ],
+      "source_ids": [
+        "airport-food"
+      ],
+      "verification_status": "partial_official_extract",
+      "live_open_status": null,
+      "coordinates": null,
+      "map_node_id": null,
+      "destination_id": null,
+      "routing_enabled": false,
+      "demo_map_equivalence": "none",
+      "reason": "No surveyed indoor geometry or validated node mapping to the active demo map."
+    },
+    {
+      "id": "ksc-benze-public",
+      "name": "BENZE — Arrivals / Public Terminal",
+      "name_sk": "BENZE — príletová hala (verejná časť)",
+      "name_uk": "BENZE — зала прильоту (публічна зона)",
+      "category": "cafe",
+      "aliases": [
+        "Бензе до контролю",
+        "Benze landside",
+        "Benze verejná časť",
+        "BENZE prílety",
+        "BENZE Arrivals",
+        "кава 24/7"
+      ],
+      "aliases_uk": [
+        "Бензе до контролю",
+        "Бензе зала прильоту",
+        "кафе цілодобово Кошице"
+      ],
+      "aliases_en": [
+        "Benze public terminal",
+        "BENZE Arrivals",
+        "24/7 coffee public hall"
+      ],
+      "aliases_sk": [
+        "Benze verejná časť",
+        "BENZE prílety",
+        "nonstop kaviareň príletová hala"
+      ],
+      "purpose": "Café/bistro in public arrivals hall offering coffee, drinks and snacks.",
+      "terminal": "Main Terminal",
+      "floor_label": null,
+      "floor_id": null,
+      "access_zone": "landside",
+      "schengen_status": "public_landside",
+      "access_zone_note": "Confirmed in Arrivals Hall on gastronomy.benze.sk/benze-prilety/; public terminal per airportkosice.sk.",
+      "spatial_relations": [
+        "inside Arrivals Hall (landside / public part)",
+        "accessible before security screening and after exiting baggage claim"
+      ],
+      "landmarks": [
+        "Arrivals hall",
+        "BENZE signage"
+      ],
+      "access_conditions": "Public access; no boarding pass required.",
+      "opening_hours": "KSC shops page states open 24/7; live open-now status cannot be confirmed statically (website footer hours of city café removed).",
+      "hours_type": "published_24h",
+      "accessibility": null,
+      "contacts": {
+        "phone": "+421 948 088 660",
+        "email": "manager@benze.sk"
+      },
+      "fact_ids": [
+        "food-benze-public"
+      ],
+      "rag_ids": [
+        "ksc-cafes-zones",
+        "ksc-benze-operators-and-transfer",
+        "scenario-where-to-eat"
+      ],
+      "source_ids": [
+        "airport-food",
+        "ksc-benze-prilety"
+      ],
+      "verification_status": "verified_operator_plus_official_extract",
+      "live_open_status": null,
+      "coordinates": null,
+      "map_node_id": null,
+      "destination_id": null,
+      "routing_enabled": false,
+      "demo_map_equivalence": "none",
+      "reason": "No surveyed indoor geometry or validated node mapping to the active demo map."
+    },
+    {
+      "id": "ksc-runway",
+      "name": "Bar Runway 01-19",
+      "name_sk": "Bar Runway 01-19",
+      "name_uk": "Бар Runway 01-19 (після контролю)",
+      "category": "cafe",
+      "aliases": [
+        "Runway",
+        "Runway 01-19",
+        "кафе після контролю",
+        "кава біля A B",
+        "bar za bezpečnostnou kontrolou"
+      ],
+      "aliases_uk": [
+        "бар Runway",
+        "кафе одразу після контролю безпеки",
+        "кава біля гейтів A B"
+      ],
+      "aliases_en": [
+        "Runway 01-19 bar",
+        "bar after security",
+        "cafe near gates A and B"
+      ],
+      "aliases_sk": [
+        "Bar Runway 01-19",
+        "bar za kontrolou",
+        "občerstvenie smer brány A a B"
+      ],
+      "purpose": "Airside bar serving coffee, drinks, snacks and souvenirs.",
+      "terminal": "Main Terminal",
+      "floor_label": null,
+      "floor_id": null,
+      "access_zone": "airside",
+      "schengen_status": "airside_after_security_before_passport",
+      "access_zone_note": "Immediately on the left after security control on the way to gates A and B.",
+      "spatial_relations": [
+        "immediately on the left after Security Control checkpoint",
+        "en route to departure gates A and B",
+        "before Schengen/non-Schengen passport control"
+      ],
+      "landmarks": [
+        "Security Control exit",
+        "Direction toward Gates A & B"
+      ],
+      "access_conditions": "Airside: requires valid boarding pass and passing security control.",
+      "opening_hours": "Open aligned with flight departure schedule (live open status unknown).",
+      "hours_type": "departure_dependent",
+      "accessibility": null,
+      "contacts": null,
+      "fact_ids": [
+        "food-runway"
+      ],
+      "rag_ids": [
+        "ksc-cafes-zones",
+        "ksc-terminal-layout-zones",
+        "scenario-where-to-eat"
+      ],
+      "source_ids": [
+        "airport-food"
+      ],
+      "verification_status": "partial_official_extract",
+      "live_open_status": null,
+      "coordinates": null,
+      "map_node_id": null,
+      "destination_id": null,
+      "routing_enabled": false,
+      "demo_map_equivalence": "none",
+      "reason": "No surveyed indoor geometry or validated node mapping to the active demo map."
+    },
+    {
+      "id": "ksc-benze-d",
+      "name": "BENZE — Departures / Gate D",
+      "name_sk": "BENZE — odletová hala pri bráne D",
+      "name_uk": "BENZE — зал вильоту біля гейту D",
+      "category": "cafe",
+      "aliases": [
+        "Бензе біля D",
+        "Benze gate D",
+        "BENZE odlety",
+        "BENZE Departures",
+        "кафе гейт D"
+      ],
+      "aliases_uk": [
+        "Бензе біля гейту D",
+        "Бензе зал вильоту",
+        "кава біля виходу D"
+      ],
+      "aliases_en": [
+        "Benze Gate D",
+        "BENZE Departures",
+        "cafe next to departure gate D"
+      ],
+      "aliases_sk": [
+        "Benze brána D",
+        "BENZE odlety",
+        "kaviareň pri gate D"
+      ],
+      "purpose": "Airside café/bistro serving Italian coffee, wines, draft beer and pastries near Gate D.",
+      "terminal": "Main Terminal",
+      "floor_label": null,
+      "floor_id": null,
+      "access_zone": "airside",
+      "schengen_status": "airside_after_security_before_passport",
+      "access_zone_note": "Positioned next to departure gate D; departure-side branch also listed on gastronomy.benze.sk/benze-odlety/.",
+      "spatial_relations": [
+        "airside departures area",
+        "next to departure gate D"
+      ],
+      "landmarks": [
+        "Departure Gate D"
+      ],
+      "access_conditions": "Airside: requires valid boarding pass and passing security control.",
+      "opening_hours": "airportkosice.sk links operating times to flight departures; gastronomy.benze.sk footer lists shared company hours.",
+      "hours_type": "departure_dependent",
+      "accessibility": null,
+      "contacts": {
+        "phone": "+421 948 088 660",
+        "email": "manager@benze.sk"
+      },
+      "fact_ids": [
+        "food-benze-d"
+      ],
+      "rag_ids": [
+        "ksc-cafes-zones",
+        "ksc-benze-operators-and-transfer",
+        "scenario-where-to-eat"
+      ],
+      "source_ids": [
+        "airport-food",
+        "ksc-benze-odlety"
+      ],
+      "verification_status": "verified_operator_plus_official_extract",
+      "live_open_status": null,
+      "coordinates": null,
+      "map_node_id": null,
+      "destination_id": null,
+      "routing_enabled": false,
+      "demo_map_equivalence": "none",
+      "reason": "No surveyed indoor geometry or validated node mapping to the active demo map."
+    },
+    {
+      "id": "ksc-taxiway",
+      "name": "Bar Taxiway Alfa (Gate G — Non-Schengen)",
+      "name_sk": "Bar Taxiway Alfa (brána G — non-Schengen)",
+      "name_uk": "Бар Taxiway Alfa (гейт G — поза Шенгеном)",
+      "category": "cafe",
+      "aliases": [
+        "кава біля G",
+        "Taxiway",
+        "Taxiway Alfa",
+        "кафе non-Schengen",
+        "bar pri bráne G"
+      ],
+      "aliases_uk": [
+        "бар Taxiway Alfa",
+        "кава біля гейту G",
+        "бар після паспортного контролю"
+      ],
+      "aliases_en": [
+        "Taxiway Alfa bar",
+        "cafe gate G",
+        "non-Schengen bar"
+      ],
+      "aliases_sk": [
+        "Taxiway Alfa",
+        "bar pri gate G",
+        "non-Schengen zóna bar"
+      ],
+      "purpose": "Airside non-Schengen bar serving beverages and snacks at Gate G.",
+      "terminal": "Main Terminal",
+      "floor_label": null,
+      "floor_id": null,
+      "access_zone": "airside_non_schengen",
+      "schengen_status": "airside_non_schengen",
+      "access_zone_note": "Strictly after BOTH security control AND Schengen exit passport control.",
+      "spatial_relations": [
+        "at departure gate G",
+        "in non-Schengen section beyond passport control"
+      ],
+      "landmarks": [
+        "Non-Schengen Passport Control exit",
+        "Gate G"
+      ],
+      "access_conditions": "Non-Schengen departure boarding pass + completed security & border control.",
+      "opening_hours": "Open aligned with non-Schengen departure schedules (live open status unknown).",
+      "hours_type": "departure_dependent",
+      "accessibility": null,
+      "contacts": null,
+      "fact_ids": [
+        "food-taxiway"
+      ],
+      "rag_ids": [
+        "ksc-cafes-zones",
+        "ksc-terminal-layout-zones",
+        "scenario-where-to-eat"
+      ],
+      "source_ids": [
+        "airport-food"
+      ],
+      "verification_status": "partial_official_extract",
+      "live_open_status": null,
+      "coordinates": null,
+      "map_node_id": null,
+      "destination_id": null,
+      "routing_enabled": false,
+      "demo_map_equivalence": "none",
+      "reason": "No surveyed indoor geometry or validated node mapping to the active demo map."
+    },
+    {
+      "id": "ksc-lounge",
+      "name": "Business Lounge",
+      "name_sk": "Biznis salónik (Business Lounge)",
+      "name_uk": "Бізнес-лаунж (Business Lounge)",
+      "category": "lounge",
+      "aliases": [
+        "бізнес зал",
+        "лаунж",
+        "business salónik",
+        "Business Lounge",
+        "Priority Pass lounge KSC"
+      ],
+      "aliases_uk": [
+        "бізнес-лаунж",
+        "бізнес-зал Кошице",
+        "лаунж зона після контролю"
+      ],
+      "aliases_en": [
+        "Business Lounge",
+        "Airport Lounge KSC",
+        "Priority Pass lounge"
+      ],
+      "aliases_sk": [
+        "Business Lounge",
+        "Biznis salónik",
+        "salónik za kontrolou"
+      ],
+      "purpose": "Airside airport lounge for Business Class, Star Alliance Gold (VIE/WAW/ZRH), Priority Pass, LoungeKey, DragonPass, and €29 paid walk-ins.",
+      "terminal": "Main Terminal",
+      "floor_label": "1st Floor (airside behind Security Control Point)",
+      "floor_id": null,
+      "access_zone": "airside",
+      "schengen_status": "airside_after_security",
+      "access_zone_note": "Verified on prioritypass.com: Airside - behind the Security Control Point on the 1st Floor. Follow signs. NOT named 'Caproni Lounge' (Caproni Lounge is at Bratislava BTS).",
+      "spatial_relations": [
+        "1st Floor of Main Terminal",
+        "airside behind the Security Control Point"
+      ],
+      "landmarks": [
+        "Security Control Point",
+        "Lounge signage on 1st Floor"
+      ],
+      "access_conditions": "Entry <=2h before scheduled departure. Eligible Business Class / Star Alliance Gold / Priority Pass / LoungeKey / DragonPass / €29 walk-in (free under age 2 with parent, subject to capacity). Dress code: no sandals, shorts, or vests.",
+      "opening_hours": "Mon/Tue/Fri/Sat 03:30-15:30; Wed 08:00-15:30; Thu 03:30-05:30 & 12:00-18:00; Sun 05:30-15:30.",
+      "hours_type": "published_weekly_schedule",
+      "accessibility": null,
+      "contacts": null,
+      "fact_ids": [
+        "lounge-entry",
+        "lounge-cards",
+        "lounge-hours"
+      ],
+      "rag_ids": [
+        "ksc-business-lounge",
+        "ksc-terminal-layout-zones",
+        "scenario-find-gate-or-service"
+      ],
+      "source_ids": [
+        "airport-lounge",
+        "ksc-lounge-prioritypass"
+      ],
+      "verification_status": "verified_operator_plus_official_extract",
+      "live_open_status": null,
+      "coordinates": null,
+      "map_node_id": null,
+      "destination_id": null,
+      "routing_enabled": false,
+      "demo_map_equivalence": "none",
+      "reason": "Floor verified as 1st Floor airside, but exact doorway/corridor coordinates are not surveyed."
+    },
+    {
+      "id": "ksc-baggage-desk",
+      "name": "Baggage Claim & Lost and Found / PIR Desk",
+      "name_sk": "Výdaj batožiny / Reklamácie a straty (PIR)",
+      "name_uk": "Стійка розшуку та рекламації багажу (PIR) у залі прильоту",
+      "category": "baggage",
+      "aliases": [
+        "загублена валіза",
+        "PIR",
+        "reklamácia batožiny",
+        "lost and found",
+        "багажна служба",
+        "пошкоджений багаж"
+      ],
+      "aliases_uk": [
+        "загублена валіза",
+        "стіл PIR",
+        "багажна служба приліт",
+        "бюро знахідок KSC"
+      ],
+      "aliases_en": [
+        "Baggage claim desk",
+        "Lost and Found",
+        "PIR desk arrivals hall"
+      ],
+      "aliases_sk": [
+        "reklamácia batožiny",
+        "straty a nálezy",
+        "pult PIR v príletovej hale"
+      ],
+      "purpose": "Filing Property Irregularity Reports (PIR) for delayed, missing, or damaged checked baggage before leaving arrivals.",
+      "terminal": "Main Terminal",
+      "floor_label": null,
+      "floor_id": null,
+      "access_zone": "arrivals_baggage_reclaim",
+      "schengen_status": "arrivals_restricted_reclaim",
+      "access_zone_note": "Inside arrivals hall / baggage reclaim area — file PIR BEFORE exiting baggage claim.",
+      "spatial_relations": [
+        "inside Arrivals Hall by baggage claim area",
+        "must be visited prior to exiting into public arrivals hall"
+      ],
+      "landmarks": [
+        "Arrivals baggage belts"
+      ],
+      "access_conditions": "Arriving passengers with baggage tags / boarding pass.",
+      "opening_hours": "Not published verbatim on accessible pages (flight-arrivals aligned expected; not verified).",
+      "hours_type": "not_verified",
+      "accessibility": null,
+      "contacts": {
+        "phone": "+421 55 6832 360",
+        "mobile": "+421 918 111 750",
+        "email": "lostandfound@airportkosice.sk"
+      },
+      "fact_ids": [
+        "lost-baggage-action",
+        "lost-baggage-contact"
+      ],
+      "rag_ids": [
+        "faq-ksc-lost-damaged-baggage",
+        "scenario-bag-not-arrived",
+        "scenario-bag-damaged"
+      ],
+      "source_ids": [
+        "airport-lost",
+        "airport-contact"
+      ],
+      "verification_status": "partial_official_extract",
+      "live_open_status": null,
+      "coordinates": null,
+      "map_node_id": null,
+      "destination_id": null,
+      "routing_enabled": false,
+      "demo_map_equivalence": "none",
+      "reason": "No surveyed indoor geometry or validated node mapping to the active demo map."
+    },
+    {
+      "id": "ksc-bus-stop",
+      "name": "Public Transport Stop — Letisko (DPMK Bus 23)",
+      "name_sk": "Zastávka MHD — Letisko (Linka 23)",
+      "name_uk": "Зупинка громадського транспорту Letisko (автобус №23)",
+      "category": "transport",
+      "aliases": [
+        "автобус 23",
+        "до вокзалу",
+        "зупинка Letisko",
+        "Zastávka MHD",
+        "Public Transport Stop"
+      ],
+      "aliases_uk": [
+        "зупинка автобуса 23",
+        "міський автобус біля термінала"
+      ],
+      "aliases_en": [
+        "Public Transport Stop",
+        "Letisko bus stop",
+        "Bus 23 stop"
+      ],
+      "aliases_sk": [
+        "Zastávka MHD Letisko",
+        "autobus 23 smer stanica"
+      ],
+      "purpose": "City public transport stop serving DPMK Bus Line 23 (Letisko <-> Nám. osloboditeľov / Staničné námestie).",
+      "terminal": "Terminal Forecourt",
+      "floor_label": "Ground / Outdoor curbside",
+      "floor_id": null,
+      "access_zone": "outdoor_landside",
+      "schengen_status": "public_outdoor",
+      "access_zone_note": "Visually verified on official KSC parking map SVGs (ksc-parking-map-en/sk.svg) at the north edge of P1 directly outside Arrivals.",
+      "spatial_relations": [
+        "directly adjacent to Arrivals entrance",
+        "at northern curve of P1 forecourt"
+      ],
+      "landmarks": [
+        "Arrivals entrance",
+        "P1 loop north edge"
+      ],
+      "access_conditions": "Public outdoor stop; valid DPMK fare required BEFORE boarding (SMS 1166 or app/ticket; no driver ticket sales).",
+      "opening_hours": "Per published DPMK Line 23 timetable.",
+      "hours_type": "timetable_dependent",
+      "accessibility": null,
+      "contacts": null,
+      "fact_ids": [
+        "bus-link",
+        "bus-schedule-version"
+      ],
+      "rag_ids": [
+        "ksc-terminal-layout-zones",
+        "ksc-transport-bus23-nov2026",
+        "ksc-transport-bus23-dec2026",
+        "scenario-bus-to-station"
+      ],
+      "source_ids": [
+        "ksc-parking-map-en",
+        "ksc-parking-map-sk",
+        "airport-transport",
+        "dpmk-line23",
+        "dpmk-letisko-nov"
+      ],
+      "verification_status": "verified_official_diagram",
+      "live_open_status": null,
+      "coordinates": null,
+      "map_node_id": null,
+      "destination_id": null,
+      "routing_enabled": false,
+      "demo_map_equivalence": "none",
+      "reason": "Curbside location visually verified on official SVG diagram, but metric coordinates not surveyed."
+    },
+    {
+      "id": "ksc-bolt",
+      "name": "Bolt Ride-Hail Pickup Zone (in P1)",
+      "name_sk": "Nástupné miesto Bolt (na parkovisku P1)",
+      "name_uk": "Зона посадки Bolt (на паркінгу P1)",
+      "category": "transport",
+      "aliases": [
+        "таксі Bolt",
+        "Болт",
+        "P1 pickup",
+        "Bolt P1"
+      ],
+      "aliases_uk": [
+        "місце посадки Bolt",
+        "виклик таксі Болт біля термінала"
+      ],
+      "aliases_en": [
+        "Bolt pickup P1",
+        "ride-hailing zone"
+      ],
+      "aliases_sk": [
+        "Bolt P1",
+        "stanovište Bolt pred terminálom"
+      ],
+      "purpose": "Designated Bolt pick-up area inside the P1 parking oval directly in front of the terminal.",
+      "terminal": "Terminal Forecourt",
+      "floor_label": "Ground / Outdoor forecourt",
+      "floor_id": null,
+      "access_zone": "outdoor_landside",
+      "schengen_status": "public_outdoor",
+      "access_zone_note": "Visually verified by green Bolt logo inside P1 oval on official KSC SVG maps.",
+      "spatial_relations": [
+        "inside P1 oval directly facing Terminal facade"
+      ],
+      "landmarks": [
+        "P1 central island",
+        "Terminal main facade"
+      ],
+      "access_conditions": "Public outdoor forecourt; P1 barrier rules apply to vehicles.",
+      "opening_hours": "P1 area Open 24/7.",
+      "hours_type": "published_24h",
+      "accessibility": null,
+      "contacts": null,
+      "fact_ids": [
+        "bolt-pickup"
+      ],
+      "rag_ids": [
+        "ksc-terminal-layout-zones",
+        "ksc-transport-taxi-transfer"
+      ],
+      "source_ids": [
+        "ksc-parking-map-en",
+        "airport-transport"
+      ],
+      "verification_status": "verified_official_diagram",
+      "live_open_status": null,
+      "coordinates": null,
+      "map_node_id": null,
+      "destination_id": null,
+      "routing_enabled": false,
+      "demo_map_equivalence": "none",
+      "reason": "Forecourt placement verified visually on SVG map, metric coordinates not surveyed."
+    },
+    {
+      "id": "ksc-carhire",
+      "name": "Car Rental Desks (Sixt, Hertz, Avis, Europcar, Budget)",
+      "name_sk": "Autopožičovne v termináli (Sixt, Hertz, Avis, Europcar, Budget)",
+      "name_uk": "Стійки прокату авто (Sixt, Hertz, Avis, Europcar, Budget)",
+      "category": "car_rental",
+      "aliases": [
+        "оренда авто",
+        "прокат",
+        "autopožičovňa",
+        "Hertz",
+        "Sixt",
+        "Avis",
+        "Europcar",
+        "Budget"
+      ],
+      "aliases_uk": [
+        "прокат авто в аеропорту",
+        "оренда машини Кошице"
+      ],
+      "aliases_en": [
+        "Car rental desks",
+        "Hertz Sixt Avis Europcar Budget KSC"
+      ],
+      "aliases_sk": [
+        "Autopožičovňa letisko Košice",
+        "prepážky autopožičovní"
+      ],
+      "purpose": "Airport car rental desks for Sixt, Hertz, Avis, Europcar, and Budget.",
+      "terminal": "Main Terminal",
+      "floor_label": null,
+      "floor_id": null,
+      "access_zone": "landside",
+      "schengen_status": "public_landside",
+      "access_zone_note": "Located inside the terminal opposite the arrivals and departures halls.",
+      "spatial_relations": [
+        "inside terminal building",
+        "opposite the arrivals and departures halls"
+      ],
+      "landmarks": [
+        "Arrivals hall",
+        "Departures hall"
+      ],
+      "access_conditions": "Advance reservation recommended; individual provider hours vary (out-of-hours key drop/fees depend on company).",
+      "opening_hours": "Hertz verified Mon-Fri, Sun 07:00-15:30 (Sat not listed); other providers' live/current desk hours vary by operator and flight schedule.",
+      "hours_type": "provider_dependent",
+      "accessibility": null,
+      "contacts": {
+        "hertz": "+421 (0) 2 5720 1271 / Hertzksc50@hertz.sk",
+        "sixt": "+421 907 992 064 / Sixtkosice@sixt.sk",
+        "avis": "+421 915 080 400 / AVISksc@avis.sk",
+        "europcar": "+421 918 627 459 / europcarfrontoffice@europcar.sk",
+        "budget": "+421 918 973 821 / Budgetairportke@budget-sk.com"
+      },
+      "fact_ids": [
+        "carhire-location",
+        "carhire-contacts"
+      ],
+      "rag_ids": [
+        "ksc-car-rentals",
+        "ksc-terminal-layout-zones"
+      ],
+      "source_ids": [
+        "airport-carhire",
+        "ksc-hertz-kontakty"
+      ],
+      "verification_status": "partial_official_plus_hertz_verified",
+      "live_open_status": null,
+      "coordinates": null,
+      "map_node_id": null,
+      "destination_id": null,
+      "routing_enabled": false,
+      "demo_map_equivalence": "none",
+      "reason": "No surveyed indoor geometry or validated node mapping to the active demo map."
+    },
+    {
+      "id": "ksc-arrivals-entrance",
+      "name": "Terminal Arrivals Entrance",
+      "name_sk": "Vstup / výstup Prílety",
+      "name_uk": "Вхід / вихід «Прильоти» (Arrivals)",
+      "category": "terminal_zone",
+      "aliases": [
+        "Arrivals entrance",
+        "Prílety",
+        "Прильоти Кошице",
+        "Arrivals door"
+      ],
+      "aliases_uk": [
+        "вхід прильоти",
+        "зал прильоту вхід",
+        "вихід після отримання багажу"
+      ],
+      "aliases_en": [
+        "Arrivals entrance",
+        "Arrivals curb",
+        "Arrivals hall exterior"
+      ],
+      "aliases_sk": [
+        "Prílety",
+        "príletový vchod",
+        "východ príletovej haly"
+      ],
+      "purpose": "Curbside entrance/exit for arriving passengers connecting directly to public transport stop and P1.",
+      "terminal": "Main Terminal",
+      "floor_label": "Ground / Curbside",
+      "floor_id": null,
+      "access_zone": "landside",
+      "schengen_status": "public_landside",
+      "access_zone_note": "Visually verified on official KSC SVG map at north end of curved terminal facade.",
+      "spatial_relations": [
+        "north side of terminal curve next to TERMINAL sign",
+        "directly beside Public Transport Stop (Zastávka MHD)"
+      ],
+      "landmarks": [
+        "PUBLIC TRANSPORT STOP / ZASTÁVKA MHD",
+        "P1 oval"
+      ],
+      "access_conditions": "Public access.",
+      "opening_hours": "Terminal hours depend on flight operations (night opening hours not verified).",
+      "hours_type": "flight_schedule_dependent",
+      "accessibility": "Barrier-free terminal access claimed on official PRM page.",
+      "contacts": null,
+      "fact_ids": [],
+      "rag_ids": [
+        "ksc-terminal-layout-zones"
+      ],
+      "source_ids": [
+        "ksc-parking-map-en",
+        "ksc-parking-map-sk",
+        "prm-en"
+      ],
+      "verification_status": "verified_official_diagram",
+      "live_open_status": null,
+      "coordinates": null,
+      "map_node_id": null,
+      "destination_id": null,
+      "routing_enabled": false,
+      "demo_map_equivalence": "none",
+      "reason": "Diagram location verified, metric geometry not surveyed."
+    },
+    {
+      "id": "ksc-departures-entrance",
+      "name": "Terminal Departures Entrance & ACD Pay Stations",
+      "name_sk": "Vstup Odlety a automaty ACD",
+      "name_uk": "Вхід «Вильоти» (Departures) та паркомати ACD",
+      "category": "terminal_zone",
+      "aliases": [
+        "Departures entrance",
+        "Odlety",
+        "Вильоти Кошице",
+        "ACD machines"
+      ],
+      "aliases_uk": [
+        "вхід на виліт",
+        "двері відльоту",
+        "паркомати біля вильоту"
+      ],
+      "aliases_en": [
+        "Departures entrance",
+        "Departures door",
+        "ACD payment sidewalk"
+      ],
+      "aliases_sk": [
+        "Odlety",
+        "odletový vstup",
+        "automaty ACD pred odletmi"
+      ],
+      "purpose": "Main departures entrance along curved facade, flanked southwards by 3 ACD automatic parking pay stations.",
+      "terminal": "Main Terminal",
+      "floor_label": "Ground / Curbside",
+      "floor_id": null,
+      "access_zone": "landside",
+      "schengen_status": "public_landside",
+      "access_zone_note": "Visually verified on official KSC SVG map south of the central TERMINAL label.",
+      "spatial_relations": [
+        "south end of curved terminal facade facing P1",
+        "3 ACD automated pay stations along sidewalk heading toward P2"
+      ],
+      "landmarks": [
+        "DEPARTURES / ODLETY sign",
+        "3x ACD kiosks",
+        "P1 / P2 footpath"
+      ],
+      "access_conditions": "Public access.",
+      "opening_hours": "Flight-schedule aligned (overnight access not confirmed due to 403 on FAQ).",
+      "hours_type": "flight_schedule_dependent",
+      "accessibility": "Barrier-free terminal entrance route from P2 disabled parking bays.",
+      "contacts": null,
+      "fact_ids": [],
+      "rag_ids": [
+        "ksc-terminal-layout-zones",
+        "ksc-parking-p1-p2-p3"
+      ],
+      "source_ids": [
+        "ksc-parking-map-en",
+        "ksc-parking-map-sk",
+        "prm-en"
+      ],
+      "verification_status": "verified_official_diagram",
+      "live_open_status": null,
+      "coordinates": null,
+      "map_node_id": null,
+      "destination_id": null,
+      "routing_enabled": false,
+      "demo_map_equivalence": "none",
+      "reason": "Diagram location verified, metric geometry not surveyed."
+    },
+    {
+      "id": "ksc-checkin-hall",
+      "name": "Check-in & Bag Drop Counters",
+      "name_sk": "Check-in pulty a odovzdanie batožiny",
+      "name_uk": "Стійки реєстрації та здачі багажу (Check-in / Bag drop)",
+      "category": "checkin",
+      "aliases": [
+        "check-in",
+        "реєстрація",
+        "здати багаж",
+        "bag drop",
+        "check-in pult",
+        "check-in desk"
+      ],
+      "aliases_uk": [
+        "стійки реєстрації",
+        "де здати валізу",
+        "реєстрація на рейс Кошице"
+      ],
+      "aliases_en": [
+        "Check-in desks",
+        "bag drop counters",
+        "check-in hall"
+      ],
+      "aliases_sk": [
+        "check-in pulty",
+        "odbavenie batožiny",
+        "odletové odbavenie"
+      ],
+      "purpose": "Public departures area where checked baggage is dropped, PRM passengers report on arrival if needed, and non-digital / visa-check boarding passes are issued.",
+      "terminal": "Main Terminal",
+      "floor_label": null,
+      "floor_id": null,
+      "access_zone": "landside",
+      "schengen_status": "public_landside",
+      "access_zone_note": "Public landside departures area prior to security screening.",
+      "spatial_relations": [
+        "public Departures area inside Main Terminal",
+        "precedes Security Control Checkpoint"
+      ],
+      "landmarks": [
+        "Flight information boards",
+        "Fénix Fly Caffe (adjacent public area)",
+        "Car rental desks (opposite)"
+      ],
+      "access_conditions": "Public access; desk opening/closing cutoffs depend strictly on operating airline.",
+      "opening_hours": "Per operating airline check-in/bag-drop window before scheduled flight.",
+      "hours_type": "carrier_dependent",
+      "accessibility": "PRM passengers may report to check-in staff upon arrival.",
+      "contacts": {
+        "ticket_office_info": "+421 55 6832 232"
+      },
+      "fact_ids": [
+        "prm-free",
+        "prm-request"
+      ],
+      "rag_ids": [
+        "ksc-checkin-security-passport-gates",
+        "faq-ksc-checkin-bagdrop-boarding",
+        "scenario-where-to-checkin"
+      ],
+      "source_ids": [
+        "airport-faq",
+        "prm-en",
+        "airport-contact",
+        "ryanair-cutoff",
+        "wizz-checkin-times"
+      ],
+      "verification_status": "partial_official_extract",
+      "live_open_status": null,
+      "coordinates": null,
+      "map_node_id": null,
+      "destination_id": null,
+      "routing_enabled": false,
+      "demo_map_equivalence": "none",
+      "reason": "Interior counter numbering and exact floor geometry are not surveyed."
+    },
+    {
+      "id": "ksc-security-checkpoint",
+      "name": "Security Control Checkpoint",
+      "name_sk": "Bezpečnostná kontrola",
+      "name_uk": "Контроль авіаційної безпеки (Security control)",
+      "category": "security",
+      "aliases": [
+        "security",
+        "контроль безпеки",
+        "рамка",
+        "bezpečnostná kontrola",
+        "сканування ручної поклажі"
+      ],
+      "aliases_uk": [
+        "контроль безпеки",
+        "пункт огляду ручної поклажі",
+        "де проходити сек'юриті"
+      ],
+      "aliases_en": [
+        "Security control",
+        "security screening",
+        "security checkpoint"
+      ],
+      "aliases_sk": [
+        "bezpečnostná kontrola",
+        "kontrola príručnej batožiny"
+      ],
+      "purpose": "Mandatory EU/Slovak aviation security screening checkpoint (Zákon č. 143/1998 Z.z. § 34(2), § 36).",
+      "terminal": "Main Terminal",
+      "floor_label": null,
+      "floor_id": null,
+      "access_zone": "checkpoint",
+      "schengen_status": "landside_to_airside_boundary",
+      "access_zone_note": "Transition boundary from public landside check-in hall to airside departure gates & Business Lounge.",
+      "spatial_relations": [
+        "after check-in / public departures hall",
+        "immediately before Bar Runway 01-19 (left toward Gates A/B) and airside Business Lounge (1st floor)"
+      ],
+      "landmarks": [
+        "Check-in hall exit",
+        "Bar Runway 01-19 just past checkpoint"
+      ],
+      "access_conditions": "Valid boarding pass required; refusal to undergo screening legally excludes carriage without fare refund.",
+      "opening_hours": "Flight-schedule aligned.",
+      "hours_type": "flight_schedule_dependent",
+      "accessibility": "PRM assistance covers passage through security control.",
+      "contacts": null,
+      "fact_ids": [],
+      "rag_ids": [
+        "ksc-checkin-security-passport-gates",
+        "ksc-terminal-layout-zones",
+        "security-eu-liquids-gels",
+        "scenario-security-and-passport-control"
+      ],
+      "source_ids": [
+        "airport-security",
+        "slovlex-143-1998",
+        "ksc-lounge-prioritypass",
+        "airport-food"
+      ],
+      "verification_status": "partial_official_plus_law",
+      "live_open_status": null,
+      "coordinates": null,
+      "map_node_id": null,
+      "destination_id": null,
+      "routing_enabled": false,
+      "demo_map_equivalence": "none",
+      "reason": "Exact queue layout, lane count, and floor geometry not surveyed."
+    },
+    {
+      "id": "ksc-passport-control-non-schengen",
+      "name": "Passport Control (Non-Schengen Flights)",
+      "name_sk": "Pasová kontrola (lety mimo Schengenu)",
+      "name_uk": "Паспортний контроль (рейси поза Шенгеном)",
+      "category": "border_control",
+      "aliases": [
+        "паспортний контроль",
+        "passport control",
+        "pasová kontrola",
+        "EES",
+        "non-Schengen",
+        "кордон"
+      ],
+      "aliases_uk": [
+        "паспортний контроль",
+        "прикордонний контроль",
+        "вихід до нешенгенських гейтів"
+      ],
+      "aliases_en": [
+        "Passport control",
+        "border control",
+        "non-Schengen checkpoint"
+      ],
+      "aliases_sk": [
+        "pasová kontrola",
+        "hraničná kontrola non-Schengen"
+      ],
+      "purpose": "Border/passport control separating Schengen/general departures from non-Schengen departure zone (e.g. Gate G for UK/Ireland/Turkey/Egypt etc.).",
+      "terminal": "Main Terminal",
+      "floor_label": null,
+      "floor_id": null,
+      "access_zone": "checkpoint_non_schengen",
+      "schengen_status": "airside_to_non_schengen_boundary",
+      "access_zone_note": "Required for non-Schengen destinations (e.g., London, Liverpool, Dublin); EES increases processing time — KSC advises 3h arrival.",
+      "spatial_relations": [
+        "airside after security screening",
+        "separates general/Schengen zone (Gates A, B, D) from Gate G / Bar Taxiway Alfa"
+      ],
+      "landmarks": [
+        "Non-Schengen departure corridor",
+        "Gate G / Taxiway Alfa beyond control"
+      ],
+      "access_conditions": "Non-Schengen boarding pass + valid travel/entry documents.",
+      "opening_hours": "Aligned with non-Schengen flight schedule.",
+      "hours_type": "flight_schedule_dependent",
+      "accessibility": "PRM assistance covers passport control.",
+      "contacts": null,
+      "fact_ids": [],
+      "rag_ids": [
+        "ksc-checkin-security-passport-gates",
+        "faq-ksc-arrival-time",
+        "scenario-security-and-passport-control"
+      ],
+      "source_ids": [
+        "airport-food",
+        "airport-ees-notice",
+        "eu-noneu"
+      ],
+      "verification_status": "partial_official_extract",
+      "live_open_status": null,
+      "coordinates": null,
+      "map_node_id": null,
+      "destination_id": null,
+      "routing_enabled": false,
+      "demo_map_equivalence": "none",
+      "reason": "Interior booth coordinates and queue times are not surveyed / live-unknown."
+    },
+    {
+      "id": "ksc-gates-a-b",
+      "name": "Departure Gates A & B (Airside)",
+      "name_sk": "Odletové brány A a B",
+      "name_uk": "Гейти вильоту A та B",
+      "category": "gate",
+      "aliases": [
+        "гейти A B",
+        "gate A",
+        "gate B",
+        "brány A B"
+      ],
+      "aliases_uk": [
+        "вихід на посадку A",
+        "вихід на посадку B",
+        "гейт A B"
+      ],
+      "aliases_en": [
+        "Gates A and B",
+        "Gate A",
+        "Gate B"
+      ],
+      "aliases_sk": [
+        "Brána A",
+        "Brána B",
+        "gaty A B"
+      ],
+      "purpose": "Airside departure gates reached past Security Control turning left past Bar Runway 01-19.",
+      "terminal": "Main Terminal",
+      "floor_label": null,
+      "floor_id": null,
+      "access_zone": "airside",
+      "schengen_status": "airside_schengen_or_general",
+      "access_zone_note": "Inferred along route referenced by airportkosice.sk ('Bar Runway 01-19 on the left after security check, on the way to gates A and B').",
+      "spatial_relations": [
+        "after security control to the left",
+        "past Bar Runway 01-19"
+      ],
+      "landmarks": [
+        "Bar Runway 01-19"
+      ],
+      "access_conditions": "Valid boarding pass assigned to Gate A/B.",
+      "opening_hours": "Live gate assignment per flight display boards only.",
+      "hours_type": "flight_schedule_dependent",
+      "accessibility": null,
+      "contacts": null,
+      "fact_ids": [
+        "food-runway"
+      ],
+      "rag_ids": [
+        "ksc-terminal-layout-zones",
+        "ksc-checkin-security-passport-gates",
+        "scenario-find-gate-or-service"
+      ],
+      "source_ids": [
+        "airport-food"
+      ],
+      "verification_status": "partial_official_extract",
+      "live_open_status": null,
+      "coordinates": null,
+      "map_node_id": null,
+      "destination_id": null,
+      "routing_enabled": false,
+      "demo_map_equivalence": "none — NOT equivalent to synthetic demo-map gate-a1",
+      "reason": "Specific gate sub-numbering, live flight assignment, and coordinates are unknown/not surveyed."
+    },
+    {
+      "id": "ksc-gate-d",
+      "name": "Departure Gate D (Airside)",
+      "name_sk": "Odletová brána D",
+      "name_uk": "Гейт вильоту D",
+      "category": "gate",
+      "aliases": [
+        "гейт D",
+        "gate D",
+        "brána D"
+      ],
+      "aliases_uk": [
+        "вихід на посадку D",
+        "гейт D"
+      ],
+      "aliases_en": [
+        "Gate D",
+        "Departure Gate D"
+      ],
+      "aliases_sk": [
+        "Brána D",
+        "gate D"
+      ],
+      "purpose": "Airside departure gate adjacent to the airside BENZE café/bistro.",
+      "terminal": "Main Terminal",
+      "floor_label": null,
+      "floor_id": null,
+      "access_zone": "airside",
+      "schengen_status": "airside_schengen_or_general",
+      "access_zone_note": "Positioned beside BENZE Gate D café per airportkosice.sk food page.",
+      "spatial_relations": [
+        "airside departures hall",
+        "adjacent to BENZE Gate D"
+      ],
+      "landmarks": [
+        "BENZE Gate D"
+      ],
+      "access_conditions": "Valid boarding pass assigned to Gate D.",
+      "opening_hours": "Live gate assignment per flight display boards only.",
+      "hours_type": "flight_schedule_dependent",
+      "accessibility": null,
+      "contacts": null,
+      "fact_ids": [
+        "food-benze-d"
+      ],
+      "rag_ids": [
+        "ksc-terminal-layout-zones",
+        "ksc-checkin-security-passport-gates",
+        "scenario-find-gate-or-service"
+      ],
+      "source_ids": [
+        "airport-food"
+      ],
+      "verification_status": "partial_official_extract",
+      "live_open_status": null,
+      "coordinates": null,
+      "map_node_id": null,
+      "destination_id": null,
+      "routing_enabled": false,
+      "demo_map_equivalence": "none",
+      "reason": "No surveyed indoor geometry or validated node mapping to the active demo map."
+    },
+    {
+      "id": "ksc-gate-g-non-schengen",
+      "name": "Departure Gate G (Airside Non-Schengen)",
+      "name_sk": "Odletová brána G (non-Schengen)",
+      "name_uk": "Гейт вильоту G (поза Шенгеном)",
+      "category": "gate",
+      "aliases": [
+        "гейт G",
+        "gate G",
+        "brána G",
+        "non-Schengen gate"
+      ],
+      "aliases_uk": [
+        "гейт G",
+        "вихід G поза Шенгеном",
+        "вихід після паспортного контролю"
+      ],
+      "aliases_en": [
+        "Gate G",
+        "Non-Schengen Gate G"
+      ],
+      "aliases_sk": [
+        "Brána G",
+        "non-Schengen brána G"
+      ],
+      "purpose": "Non-Schengen departure gate beyond passport control, served by Bar Taxiway Alfa.",
+      "terminal": "Main Terminal",
+      "floor_label": null,
+      "floor_id": null,
+      "access_zone": "airside_non_schengen",
+      "schengen_status": "airside_non_schengen",
+      "access_zone_note": "Explicitly identified as beyond passport control in non-Schengen section on airportkosice.sk.",
+      "spatial_relations": [
+        "beyond Passport Control",
+        "adjacent to Bar Taxiway Alfa"
+      ],
+      "landmarks": [
+        "Bar Taxiway Alfa",
+        "Passport control exit"
+      ],
+      "access_conditions": "Non-Schengen boarding pass + passport control clearance.",
+      "opening_hours": "Live gate assignment per flight display boards only.",
+      "hours_type": "flight_schedule_dependent",
+      "accessibility": null,
+      "contacts": null,
+      "fact_ids": [
+        "food-taxiway"
+      ],
+      "rag_ids": [
+        "ksc-terminal-layout-zones",
+        "ksc-checkin-security-passport-gates",
+        "scenario-find-gate-or-service"
+      ],
+      "source_ids": [
+        "airport-food"
+      ],
+      "verification_status": "partial_official_extract",
+      "live_open_status": null,
+      "coordinates": null,
+      "map_node_id": null,
+      "destination_id": null,
+      "routing_enabled": false,
+      "demo_map_equivalence": "none",
+      "reason": "No surveyed indoor geometry or validated node mapping to the active demo map."
+    },
+    {
+      "id": "ksc-accessible-toilets",
+      "name": "Accessible PRM Toilets (Barrier-free WC)",
+      "name_sk": "Bezbariérové toalety (WC pre IMZ)",
+      "name_uk": "Доступні безбар'єрні туалети (WC)",
+      "category": "toilet",
+      "aliases": [
+        "туалет",
+        "WC",
+        "інвалідний туалет",
+        "accessible toilet",
+        "bezbariérové WC"
+      ],
+      "aliases_uk": [
+        "туалет для людей з інвалідністю",
+        "безбар'єрний туалет",
+        "WC Кошице"
+      ],
+      "aliases_en": [
+        "Accessible toilets",
+        "disabled WC",
+        "PRM restroom"
+      ],
+      "aliases_sk": [
+        "Bezbariérové WC",
+        "toalety pre ZŤP"
+      ],
+      "purpose": "Specially adapted and signed toilets for passengers with reduced mobility across the terminal.",
+      "terminal": "Main Terminal",
+      "floor_label": null,
+      "floor_id": null,
+      "access_zone": "terminal_wide",
+      "schengen_status": "landside_and_airside_unspecified",
+      "access_zone_note": "Verified on official PRM page/snippets as barrier-free and signed; exact room locations/counts are not mapped.",
+      "spatial_relations": [
+        "signed across barrier-free terminal areas"
+      ],
+      "landmarks": [
+        "International wheelchair WC signage"
+      ],
+      "access_conditions": "Standard terminal access.",
+      "opening_hours": "Aligned with terminal access.",
+      "hours_type": "flight_schedule_dependent",
+      "accessibility": "Wheelchair-accessible / specially adapted.",
+      "contacts": null,
+      "fact_ids": [],
+      "rag_ids": [
+        "prm-mobility-crutches-wheelchairs-dogs",
+        "ksc-terminal-layout-zones"
+      ],
+      "source_ids": [
+        "prm-en",
+        "prm-sk"
+      ],
+      "verification_status": "partial_official_extract",
+      "live_open_status": null,
+      "coordinates": null,
+      "map_node_id": null,
+      "destination_id": null,
+      "routing_enabled": false,
+      "demo_map_equivalence": "none — NOT equivalent to synthetic demo-map accessible-toilet",
+      "reason": "Exact booth count, airside/landside split, and coordinates not surveyed."
+    },
+    {
+      "id": "ksc-parking-p1",
+      "name": "Parking P1 (Pick-up / Drop-off Zone)",
+      "name_sk": "Parkovisko P1 (krátkodobé vyloženie / naloženie)",
+      "name_uk": "Паркінг P1 (висадка та посадка біля термінала)",
+      "category": "parking",
+      "aliases": [
+        "паркінг P1",
+        "P1",
+        "Kiss and Fly",
+        "drop-off",
+        "P1 KSC"
+      ],
+      "aliases_uk": [
+        "парковка P1",
+        "висадка біля входу",
+        "коротке паркування P1"
+      ],
+      "aliases_en": [
+        "Parking P1",
+        "Pick-up Drop-off P1",
+        "10 min free P1"
+      ],
+      "aliases_sk": [
+        "Parkovisko P1",
+        "krátkodobé státie P1"
+      ],
+      "purpose": "Forecourt pick-up/drop-off oval directly in front of terminal; first 10 minutes free (max 2 free entries/day across P1+P2), €5 per commenced 15 min thereafter.",
+      "terminal": "Terminal Forecourt",
+      "floor_label": "Outdoor surface",
+      "floor_id": null,
+      "access_zone": "outdoor_landside",
+      "schengen_status": "public_outdoor",
+      "access_zone_note": "Visually verified on ksc-parking-map-en/sk.svg: oval directly facing Arrivals/Terminal/Departures, houses Bolt pickup, exit barrier marked ACC.",
+      "spatial_relations": [
+        "directly in front of Arrivals, Terminal, and Departures doors",
+        "north of P2"
+      ],
+      "landmarks": [
+        "Terminal curved facade",
+        "Bolt pickup",
+        "P1 exit ACC barrier"
+      ],
+      "access_conditions": "Public vehicles; ACC exit card barrier shown on SVG map (note EN/SK prose conflict on exit card payment); live occupancy unknown.",
+      "opening_hours": "Open 24/7 (shown on official SVG map).",
+      "hours_type": "published_24h",
+      "accessibility": null,
+      "contacts": {
+        "email": "parking@airportkosice.sk"
+      },
+      "fact_ids": [
+        "parking-p1",
+        "parking-free-conditions",
+        "parking-payment"
+      ],
+      "rag_ids": [
+        "ksc-parking-p1-p2-p3",
+        "ksc-terminal-layout-zones"
+      ],
+      "source_ids": [
+        "ksc-parking-map-en",
+        "ksc-parking-map-sk",
+        "parking-en",
+        "parking-sk"
+      ],
+      "verification_status": "verified_official_diagram_with_prose_conflict",
+      "live_open_status": null,
+      "coordinates": null,
+      "map_node_id": null,
+      "destination_id": null,
+      "routing_enabled": false,
+      "demo_map_equivalence": "none",
+      "reason": "Outdoor diagram layout verified, no surveyed navigation graph."
+    },
+    {
+      "id": "ksc-parking-p2",
+      "name": "Parking P2 (Short-Term) & Accessible PRM Bays",
+      "name_sk": "Parkovisko P2 (krátkodobé) a ZŤP miesta",
+      "name_uk": "Паркінг P2 (короткостроковий) та місця для людей з інвалідністю",
+      "category": "parking",
+      "aliases": [
+        "паркінг P2",
+        "P2",
+        "P2 PRM",
+        "паркування для інвалідів KSC"
+      ],
+      "aliases_uk": [
+        "парковка P2",
+        "короткостроковий паркінг P2",
+        "місця для інвалідних авто P2"
+      ],
+      "aliases_en": [
+        "Parking P2",
+        "Short-term P2",
+        "PRM disabled bays P2"
+      ],
+      "aliases_sk": [
+        "Parkovisko P2",
+        "ZŤP parkovanie P2"
+      ],
+      "purpose": "Short-term parking south of P1 with 3 marked wheelchair-accessible bays near entry/ACC barrier. Tariffs contain unresolved prose vs table conflict (€3/hr vs non-linear table).",
+      "terminal": "Terminal Forecourt",
+      "floor_label": "Outdoor surface",
+      "floor_id": null,
+      "access_zone": "outdoor_landside",
+      "schengen_status": "public_outdoor",
+      "access_zone_note": "Visually verified on ksc-parking-map-en/sk.svg: directly south of P1 oval, 3 blue wheelchair icons right beside P2 ACC barrier.",
+      "spatial_relations": [
+        "south of P1",
+        "east of P3",
+        "near 3 ACD kiosks by Departures"
+      ],
+      "landmarks": [
+        "3x PRM wheelchair icons",
+        "P2 ACC barrier",
+        "3x ACD kiosks"
+      ],
+      "access_conditions": "No advance reservation; live spaces unknown; free limit conflict (5 vs 10 min) & hourly prose vs table conflict preserved.",
+      "opening_hours": "Open 24/7.",
+      "hours_type": "published_24h",
+      "accessibility": "3 designated PRM/disabled parking bays visually shown near terminal footpath.",
+      "contacts": {
+        "email": "parking@airportkosice.sk"
+      },
+      "fact_ids": [
+        "parking-p2",
+        "parking-free-conditions",
+        "parking-payment",
+        "prm-parking"
+      ],
+      "rag_ids": [
+        "ksc-parking-p1-p2-p3",
+        "ksc-terminal-layout-zones"
+      ],
+      "source_ids": [
+        "ksc-parking-map-en",
+        "ksc-parking-map-sk",
+        "parking-en",
+        "parking-sk",
+        "prm-en"
+      ],
+      "verification_status": "verified_official_diagram_with_tariff_conflict",
+      "live_open_status": null,
+      "coordinates": null,
+      "map_node_id": null,
+      "destination_id": null,
+      "routing_enabled": false,
+      "demo_map_equivalence": "none",
+      "reason": "Outdoor diagram layout verified, no surveyed navigation graph."
+    },
+    {
+      "id": "ksc-parking-p3",
+      "name": "Parking P3 (Long-Term)",
+      "name_sk": "Parkovisko P3 (dlhodobé)",
+      "name_uk": "Паркінг P3 (довгостроковий)",
+      "category": "parking",
+      "aliases": [
+        "паркінг P3",
+        "P3",
+        "long-term parking KSC",
+        "dlhodobé parkovisko P3"
+      ],
+      "aliases_uk": [
+        "довгостроковий паркінг P3",
+        "де залишити авто на тиждень KSC"
+      ],
+      "aliases_en": [
+        "Parking P3",
+        "Long-term parking P3"
+      ],
+      "aliases_sk": [
+        "Parkovisko P3",
+        "dlhodobé parkovanie KSC"
+      ],
+      "purpose": "Camera-monitored long-term parking with own turnoff and ACC-equipped entrance/exit barrier (tariff schedule excluded pending direct re-verification).",
+      "terminal": "Airport Parking Approach",
+      "floor_label": "Outdoor surface",
+      "floor_id": null,
+      "access_zone": "outdoor_landside",
+      "schengen_status": "public_outdoor",
+      "access_zone_note": "Visually verified on ksc-parking-map-en/sk.svg: separate turnoff before P1/P2 fork, own ACC entrance/exit barrier.",
+      "spatial_relations": [
+        "west of P2",
+        "accessed via 'Turnoff to P3 / Odbočka na P3' on inbound road from Košice"
+      ],
+      "landmarks": [
+        "Turnoff to P3 sign",
+        "Entrance and Exit P3 ACC barrier"
+      ],
+      "access_conditions": "No advance reservation; live space availability unknown.",
+      "opening_hours": "Open 24/7.",
+      "hours_type": "published_24h",
+      "accessibility": null,
+      "contacts": {
+        "email": "parking@airportkosice.sk"
+      },
+      "fact_ids": [],
+      "rag_ids": [
+        "ksc-parking-p1-p2-p3",
+        "ksc-terminal-layout-zones"
+      ],
+      "source_ids": [
+        "ksc-parking-map-en",
+        "ksc-parking-map-sk",
+        "parking-en",
+        "parking-sk"
+      ],
+      "verification_status": "verified_official_diagram_tariff_excluded",
+      "live_open_status": null,
+      "coordinates": null,
+      "map_node_id": null,
+      "destination_id": null,
+      "routing_enabled": false,
+      "demo_map_equivalence": "none",
+      "reason": "Outdoor diagram layout verified, no surveyed navigation graph."
+    },
+    {
+      "id": "ksc-parking-acd",
+      "name": "ACD Automated Parking Pay Stations (x3)",
+      "name_sk": "Automatické platobné stanice ACD (3x)",
+      "name_uk": "Паркомати оплати паркування ACD (3 автомати)",
+      "category": "parking",
+      "aliases": [
+        "паркомат",
+        "ACD",
+        "оплата паркування",
+        "automatická pokladňa"
+      ],
+      "aliases_uk": [
+        "автомати оплати паркування",
+        "де оплатити паркінг KSC"
+      ],
+      "aliases_en": [
+        "ACD pay stations",
+        "parking ticket machine"
+      ],
+      "aliases_sk": [
+        "automaty ACD",
+        "platobné automaty parkovisko"
+      ],
+      "purpose": "Three automated pay stations outside Departures edge for cash/card parking payment before returning to car.",
+      "terminal": "Terminal Forecourt",
+      "floor_label": "Outdoor sidewalk",
+      "floor_id": null,
+      "access_zone": "outdoor_landside",
+      "schengen_status": "public_outdoor",
+      "access_zone_note": "Visually verified: 3 orange ACD markers lined along sidewalk outside Departures / toward P2 on ksc-parking-map-en/sk.svg.",
+      "spatial_relations": [
+        "outside Departures entrance sidewalk",
+        "between P1 curve and P2 walking path"
+      ],
+      "landmarks": [
+        "Departures entrance"
+      ],
+      "access_conditions": "Public outdoor sidewalk.",
+      "opening_hours": "Open 24/7.",
+      "hours_type": "published_24h",
+      "accessibility": null,
+      "contacts": {
+        "email": "parking@airportkosice.sk"
+      },
+      "fact_ids": [],
+      "rag_ids": [
+        "ksc-terminal-layout-zones",
+        "ksc-parking-p1-p2-p3"
+      ],
+      "source_ids": [
+        "ksc-parking-map-en",
+        "ksc-parking-map-sk",
+        "parking-en"
+      ],
+      "verification_status": "verified_official_diagram",
+      "live_open_status": null,
+      "coordinates": null,
+      "map_node_id": null,
+      "destination_id": null,
+      "routing_enabled": false,
+      "demo_map_equivalence": "none",
+      "reason": "Diagram location verified, metric geometry not surveyed."
+    },
+    {
+      "id": "ksc-benze-transfer",
+      "name": "BENZE Transfer Pickup (Outside Terminal)",
+      "name_sk": "BENZE Transfer — pred terminálom letiska",
+      "name_uk": "Трансфер BENZE Transfer (перед терміналом)",
+      "category": "transport",
+      "aliases": [
+        "Benze Transfer",
+        "офіційний трансфер",
+        "таксі Benze",
+        "transfer@benze.sk"
+      ],
+      "aliases_uk": [
+        "трансфер Benze",
+        "авто з водієм KSC"
+      ],
+      "aliases_en": [
+        "BENZE Transfer",
+        "airport taxi transfer"
+      ],
+      "aliases_sk": [
+        "BENZE Transfer",
+        "letiskový transfer Košice"
+      ],
+      "purpose": "Contracted airport taxi/chauffeur transfer operator located directly in front of the Košice Airport terminal (€25 min / €30 booked / €35 night 22:00-06:00).",
+      "terminal": "Terminal Forecourt",
+      "floor_label": "Outdoor forecourt",
+      "floor_id": null,
+      "access_zone": "outdoor_landside",
+      "schengen_status": "public_outdoor",
+      "access_zone_note": "Confirmed on transfer.benze.sk: 'PRED TERMINÁLOM LETISKA KOŠICE'.",
+      "spatial_relations": [
+        "outside Terminal building forecourt"
+      ],
+      "landmarks": [
+        "Terminal front"
+      ],
+      "access_conditions": "Walk-up or reservation (+421 940 645 645 / transfer@benze.sk).",
+      "opening_hours": "Service operates day and night (night surcharge 22:00-06:00 listed).",
+      "hours_type": "on_demand_and_booking",
+      "accessibility": null,
+      "contacts": {
+        "phone": "+421 940 645 645",
+        "email": "transfer@benze.sk"
+      },
+      "fact_ids": [],
+      "rag_ids": [
+        "ksc-transport-taxi-transfer",
+        "ksc-benze-operators-and-transfer"
+      ],
+      "source_ids": [
+        "airport-transport",
+        "ksc-benze-transfer"
+      ],
+      "verification_status": "verified_operator",
+      "live_open_status": null,
+      "coordinates": null,
+      "map_node_id": null,
+      "destination_id": null,
+      "routing_enabled": false,
+      "demo_map_equivalence": "none",
+      "reason": "Outdoor pickup noted by operator, metric coordinates not surveyed."
+    }
+  ],
+  "unconfirmed_service_gaps": [
+    {
+      "id": "gap-ksc-pharmacy",
+      "service": "Pharmacy (Аптека / Lekáreň)",
+      "verification_status": "not_confirmed_on_official_sources",
+      "third_party_claims": "Some third-party portals state there is no pharmacy inside KSC.",
+      "official_evidence": "Zero official airportkosice.sk pages confirm presence, absence, zone, or hours; Shops tab & FAQ blocked (403 WAF).",
+      "assistant_rule": "Do NOT confirm or deny an on-site pharmacy, and NEVER link to synthetic demo-map node 'pharmacy'.",
+      "routing_enabled": false,
+      "coordinates": null
+    },
+    {
+      "id": "gap-ksc-wifi",
+      "service": "Public Wi-Fi (SSID, speed, time limits)",
+      "verification_status": "third_party_only_unverified",
+      "third_party_claims": "Travel blogs mention free unlimited terminal Wi-Fi; Business Lounge also commonly advertises Wi-Fi.",
+      "official_evidence": "Not confirmed on accessible official airportkosice.sk pages (403 WAF) or Priority Pass KSC structured facilities JSON.",
+      "assistant_rule": "State clearly that official KSC Wi-Fi details/SSID are unconfirmed in verified sources.",
+      "routing_enabled": false,
+      "coordinates": null
+    },
+    {
+      "id": "gap-ksc-atm",
+      "service": "ATM (Банкомат / Bankomat)",
+      "verification_status": "third_party_only_unverified",
+      "third_party_claims": "Third-party sites mention a VÚB banka ATM in arrivals.",
+      "official_evidence": "Not confirmed on accessible official airportkosice.sk pages (403 WAF).",
+      "assistant_rule": "Do NOT assert verified ATM bank or exact zone from third-party blogs alone; advise confirming with airport info desk (+421 55 6832 232).",
+      "routing_enabled": false,
+      "coordinates": null
+    },
+    {
+      "id": "gap-ksc-currency-exchange",
+      "service": "Currency Exchange (Обмін валют / Zmenáreň)",
+      "verification_status": "third_party_only_unverified",
+      "third_party_claims": "Third-party guides conflict (some claim exchange in arrivals hall; others claim none exists).",
+      "official_evidence": "Not confirmed on accessible official airportkosice.sk pages (403 WAF).",
+      "assistant_rule": "Treat as unconfirmed / conflicting in third-party listings; do not promise either presence or absence.",
+      "routing_enabled": false,
+      "coordinates": null
+    },
+    {
+      "id": "gap-ksc-luggage-storage",
+      "service": "Luggage Storage / Lockers (Камера схову / Úschovňa batožiny)",
+      "verification_status": "third_party_only_unverified",
+      "third_party_claims": "Some blogs claim no luggage storage exists at KSC terminal.",
+      "official_evidence": "Neither presence nor absence is verified on accessible official KSC pages (403 WAF).",
+      "assistant_rule": "State clearly as unconfirmed rather than claiming no luggage storage exists.",
+      "routing_enabled": false,
+      "coordinates": null
+    },
+    {
+      "id": "gap-ksc-medical-aid",
+      "service": "Medical / First-Aid Point (Медпункт / Prvá pomoc)",
+      "verification_status": "not_confirmed_on_official_sources",
+      "third_party_claims": "Travel sites say no dedicated clinic/medical room inside KSC.",
+      "official_evidence": "Location/hours of a medical room are unconfirmed; emergency ambulance in Slovakia is 155 / 112 and on-site airport staff handle emergencies.",
+      "assistant_rule": "Advise alerting airport personnel / security immediately or dialing 112 / 155 in emergencies.",
+      "routing_enabled": false,
+      "coordinates": null
+    },
+    {
+      "id": "gap-ksc-duty-free-and-shops",
+      "service": "Retail Shops & Duty Free / Travel Value",
+      "verification_status": "partial_blocked_tab_third_party_only",
+      "third_party_claims": "Blogs/directories mention post-security Duty Free / Travel Value & souvenir stands.",
+      "official_evidence": "On airportkosice.sk/en/for-passengers/shops-and-restaurants, restaurant panels were extracted earlier, while the retail/Duty Free shop tab remained inaccessible / unverified (403 WAF).",
+      "assistant_rule": "Explain that cafes/bars are verified, whereas full shop/Duty Free catalog and opening hours remain unverified.",
+      "routing_enabled": false,
+      "coordinates": null
+    },
+    {
+      "id": "gap-ksc-charging-and-family-rooms",
+      "service": "Device Charging Stations & Baby-Changing / Family Rooms",
+      "verification_status": "not_confirmed_on_official_sources",
+      "third_party_claims": "Some travel portals mention baby changing tables in toilets and lounge sockets.",
+      "official_evidence": "Official PRM pages confirm barrier-free adapted toilets and baby-item security rules, but do NOT confirm public charging hubs or dedicated baby-care room locations.",
+      "assistant_rule": "Mark exact outlet/family-room locations as unconfirmed.",
+      "routing_enabled": false,
+      "coordinates": null
+    }
+  ]
+}

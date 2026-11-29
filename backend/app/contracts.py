@@ -11,10 +11,14 @@ from referencing import Registry, Resource
 
 
 CONTRACT_VERSION = "1.0.0"
-EDGE_LENGTH_TOLERANCE_METERS = 0.05
-SCHEMA_DIR = (
-    Path(__file__).resolve().parents[2] / "shared" / "schemas" / "v1"
+CHAT_RESPONSE_CONTRACT_VERSION = "1.1.0"
+SUPPORTED_CONTRACT_VERSIONS = frozenset(
+    {CONTRACT_VERSION, CHAT_RESPONSE_CONTRACT_VERSION}
 )
+EDGE_LENGTH_TOLERANCE_METERS = 0.05
+SCHEMA_ROOT = Path(__file__).resolve().parents[2] / "shared" / "schemas"
+SCHEMA_DIR = SCHEMA_ROOT / "v1"
+SCHEMA_V11_DIR = SCHEMA_ROOT / "v1.1"
 
 
 @dataclass(frozen=True)
@@ -50,6 +54,14 @@ def _load_schemas() -> tuple[dict[str, dict[str, Any]], Registry]:
         schemas[path.name] = schema
         resources.append((schema_id, Resource.from_contents(schema)))
 
+    for path in sorted(SCHEMA_V11_DIR.glob("*.schema.json")):
+        with path.open(encoding="utf-8") as schema_file:
+            schema = json.load(schema_file)
+        schema_id = schema["$id"]
+        key = path.name.replace(".schema.json", "-v1.1.schema.json")
+        schemas[key] = schema
+        resources.append((schema_id, Resource.from_contents(schema)))
+
     return schemas, Registry().with_resources(resources)
 
 
@@ -64,6 +76,16 @@ def _schema_name(name: str) -> str:
     return name if name.endswith(".schema.json") else f"{name}.schema.json"
 
 
+def _resolve_contract_name(name: str, payload: Any) -> str:
+    if (
+        name == "chat-response"
+        and isinstance(payload, dict)
+        and payload.get("contractVersion") == CHAT_RESPONSE_CONTRACT_VERSION
+    ):
+        return "chat-response-v1.1"
+    return name
+
+
 def _json_path(parts: Iterable[str | int]) -> str:
     path = "$"
     for part in parts:
@@ -75,7 +97,8 @@ def _json_path(parts: Iterable[str | int]) -> str:
 
 
 def validate_contract(name: str, payload: Any) -> list[ContractIssue]:
-    validator = _VALIDATORS[_schema_name(name)]
+    resolved_name = _resolve_contract_name(name, payload)
+    validator = _VALIDATORS[_schema_name(resolved_name)]
     issues = [
         ContractIssue(
             path=_json_path(error.absolute_path),

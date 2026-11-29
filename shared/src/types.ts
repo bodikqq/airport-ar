@@ -1,6 +1,10 @@
 export const CONTRACT_VERSION = "1.0.0" as const;
+export const CHAT_RESPONSE_CONTRACT_VERSION = "1.1.0" as const;
 
-export type ContractVersion = typeof CONTRACT_VERSION;
+export type ContractVersion =
+  | typeof CONTRACT_VERSION
+  | typeof CHAT_RESPONSE_CONTRACT_VERSION;
+export type RetrievalStatus = "full" | "partial" | "unavailable";
 export type SourceType = "synthetic" | "official" | "computed";
 export type TrackingState = "tracked" | "limited" | "lost" | "uninitialized";
 export type DestinationCategory =
@@ -19,8 +23,11 @@ export interface SourceMetadata {
   label: string;
   url?: string;
   synthetic: boolean;
-  retrievedAt: string;
-  updatedAt: string;
+  retrievedAt: string | null;
+  updatedAt: string | null;
+  checkedDate?: string;
+  publishedDate?: string;
+  retrievalStatus?: RetrievalStatus;
   notes?: string;
 }
 

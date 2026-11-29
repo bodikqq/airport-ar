@@ -14,6 +14,8 @@ import mapSchema from "../schemas/v1/map.schema.json";
 import poseSchema from "../schemas/v1/pose.schema.json";
 import routeSchema from "../schemas/v1/route.schema.json";
 import sourceSchema from "../schemas/v1/source.schema.json";
+import chatResponseV11Schema from "../schemas/v1.1/chat-response.schema.json";
+import sourceV11Schema from "../schemas/v1.1/source.schema.json";
 
 import { findMapSemanticIssues } from "./semantic-map.js";
 import type {
@@ -35,6 +37,12 @@ import type { ContractIssue, ValidationResult } from "./validation-types.js";
 
 export * from "./types.js";
 export type { ContractIssue, ValidationResult } from "./validation-types.js";
+export * from "./core/text.js";
+export * from "./core/destination-resolver.js";
+export * from "./core/route-planner.js";
+export * from "./core/navigation-service.js";
+export * from "./core/assistant-service.js";
+export * from "./core/voice-input.js";
 
 const schemas = {
   action: actionSchema,
@@ -50,6 +58,8 @@ const schemas = {
   pose: poseSchema,
   route: routeSchema,
   source: sourceSchema,
+  sourceV11: sourceV11Schema,
+  chatResponseV11: chatResponseV11Schema,
 } as const;
 
 type ContractName = keyof typeof schemas;
@@ -119,7 +129,17 @@ function combine<T>(
 }
 
 export function validateSource(input: unknown): ValidationResult<SourceMetadata> {
-  return validateSchema("source", input);
+  const legacy = validateSchema<SourceMetadata>("source", input);
+  if (legacy.valid) {
+    return legacy;
+  }
+  return validateSchema<SourceMetadata>("sourceV11", input);
+}
+
+export function validateSourceV11(
+  input: unknown,
+): ValidationResult<SourceMetadata> {
+  return validateSchema("sourceV11", input);
 }
 
 export function validateAction(input: unknown): ValidationResult<NavigationAction> {
@@ -223,6 +243,14 @@ export function validateChatRequest(input: unknown): ValidationResult<ChatReques
 }
 
 export function validateChatResponse(input: unknown): ValidationResult<ChatResponse> {
+  if (
+    typeof input === "object" &&
+    input !== null &&
+    "contractVersion" in input &&
+    input.contractVersion === "1.1.0"
+  ) {
+    return validateSchema("chatResponseV11", input);
+  }
   return validateSchema("chatResponse", input);
 }
 

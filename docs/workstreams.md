@@ -12,15 +12,15 @@ team approval, hardware validation, provider selection, or deployment readiness.
 | Quest runtime and passthrough | IWSDK 1.1.0 spike, bounded startup loader, HTTPS bundled demo; 161 runtime/survey/anchor/location/boot tests | Issue #3: basic Quest smoke test user-reported; full validation and foundation integration pending |
 | Floor survey and map | Named Quest room scans at `/`, native Space Setup geometry, and anchor-based restore | Issue #4: software implemented; real measured map, device test and independent physical review pending; see [protocol](floor-survey.md) |
 | Calibration | Persistent anchor restore, map-relative transform, explicit manual A/B fallback and pose-validity gate in spike | Issue #5: device drift/restore evidence, independent C verification and full navigation integration pending |
-| Graph routing | Route contract and semantic checks only | Unassigned; issue #6 pending |
-| Navigation lifecycle and progress | Route state shape only | Unassigned; issue #7 pending |
+| Graph routing | Shared DOM-free Dijkstra planner over the `NavigationMap`; demo graph only, measured graph pending | Unassigned; issue #6 pending for directed/one-way semantics and reviewed geometry |
+| Navigation lifecycle and progress | Session state, set/replace/cancel/recalculate, failure preservation, stale-response guard in `shared/src/core/` | Unassigned; issue #7 device progress/arrival behavior pending |
 | XR route rendering | No implementation | Unassigned; issue #8 pending |
 | Simulated data and provenance | Synthetic fixtures and source metadata only | Unassigned; issue #9 pending |
 | FastAPI and provider spike | Mock-only API scaffold | Unassigned; issue #10 pending |
 | Grounded AI assistant and tools | Deterministic fixture lookup only | Unassigned; issue #11 pending |
 | UI and action integration | Basic non-XR request/response flow | Unassigned; issue #12 pending |
 | Full physical integration, demo, and HTTPS | Local development proxy guidance only | Unassigned; issue #13 pending |
-| Voice | No implementation | Unassigned; issue #14 pending |
+| Voice | DOM-free start/stop/cancel capture and transcription adapter plus backend EN/SK STT; XR microphone permission still device-unverified | Unassigned; issue #14 pending |
 | ETA and rerouting | No implementation | Unassigned; issue #15 pending |
 | Flight context | Seeded synthetic flight fixture only | Unassigned; issue #16 pending |
 | Full non-XR UI | Foundation page only | Unassigned; issue #17 pending |
@@ -37,15 +37,15 @@ outside the assistant and do not emit free-form route coordinates.
 | Confirm secure-context and LAN/headset access path | #3 and #13 | Local HTTPS LAN launch user-reported for xr-spike; deployment remains pending |
 | Capture floor survey data and select safe waypoints using guided walking on Quest | #4 | The demo uses Quest Space Setup. The reviewed navigation graph and its independent physical verification remain separate. |
 | Validate anchor relocalization and manual A/B calibration/checkpoint tolerance | #5 | Native WebXR implementation and 0.25 m demo threshold exist; physical restore/drift and C validation pending |
-| Implement graph routing and confirm directed reachability and one-way edge semantics | #6 | Pending; v1 connectivity is weak only |
-| Implement navigation lifecycle, progress, and arrival behavior | #7 | Pending; only route shape exists |
+| Implement graph routing and confirm directed reachability and one-way edge semantics | #6 | Demo-map shortest path exists in the shared core; directed reachability and measured graph pending |
+| Implement navigation lifecycle, progress, and arrival behavior | #7 | Set/replace/cancel/recalculate and failure preservation implemented; live progress and arrival pending |
 | Implement XR route rendering | #8 | Pending; no XR rendering exists |
 | Confirm synthetic data/provenance boundaries and replacement criteria | #9 | Pending; fixtures remain synthetic |
 | Verify FastAPI deployment and provider integration path | #10 | Pending; mock mode only |
 | Choose LLM model/provider and verify grounded assistant/tool support | #11 | Pending; mock mode only |
 | Integrate validated actions into the user interface | #12 | Pending; basic request/response flow only |
 | Confirm physical integration, demo, hosting, TLS, and same-origin `/api` proxy | #13 | Pending; no hardware or headset-ready URL claimed |
-| Choose STT/TTS provider and verify microphone permissions in XR | #14 | Pending; no voice implementation |
+| Choose STT/TTS provider and verify microphone permissions in XR | #14 | Local EN/SK STT and web voice input exist; XR permission, TTS, and device verification pending |
 | Implement ETA calculation and rerouting | #15 | Pending; no implementation |
 | Integrate live or supplied flight context | #16 | Pending; seeded synthetic flight fixture only |
 | Complete the full non-XR UI | #17 | Pending; foundation page only |

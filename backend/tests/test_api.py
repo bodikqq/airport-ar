@@ -100,7 +100,7 @@ def test_malformed_lookup_returns_structured_error() -> None:
     assert payload["error"]["details"]
 
 
-def test_mock_chat_resolves_gate_and_validates_contract() -> None:
+def test_mock_chat_answers_info_question_without_navigation() -> None:
     response = client.post(
         "/api/v1/assistant/chat",
         json={
@@ -112,14 +112,138 @@ def test_mock_chat_resolves_gate_and_validates_contract() -> None:
     payload = response.json()
     assert validate_contract("chat-response", payload) == []
     assert payload["mode"] == "mock"
+    assert payload["actions"] == []
+    assert "Gate A1" in payload["message"]
+    assert "synthetic" in payload["message"].lower()
+
+
+def test_mock_chat_stages_explicit_navigation_command() -> None:
+    response = client.post(
+        "/api/v1/assistant/chat",
+        json={
+            "contractVersion": CONTRACT_VERSION,
+            "message": "Take me to Gate A1",
+        },
+    )
+    assert response.status_code == 200
+    payload = response.json()
+    assert validate_contract("chat-response", payload) == []
     assert payload["actions"] == [
         {
             "type": "START_NAVIGATION",
             "destinationId": "gate-a1",
         }
     ]
-    assert "no route has started" in payload["message"]
+    assert "synthetic demo graph" in payload["message"].lower()
     assert all("coordinates" not in action for action in payload["actions"])
+
+
+def test_mock_chat_changes_route_to_a_new_destination() -> None:
+    response = client.post(
+        "/api/v1/assistant/chat",
+        json={
+            "contractVersion": CONTRACT_VERSION,
+            "message": "Change my route to Gate A2",
+        },
+    )
+    assert response.status_code == 200
+    payload = response.json()
+    assert payload["actions"] == [
+        {
+            "type": "START_NAVIGATION",
+            "destinationId": "gate-a2",
+        }
+    ]
+    assert "Gate A2" in payload["message"]
+
+
+def test_mock_chat_handles_slovak_commands_and_questions() -> None:
+    command = client.post(
+        "/api/v1/assistant/chat",
+        json={
+            "contractVersion": CONTRACT_VERSION,
+            "message": "Zmeň mi trasu na bránu 2",
+        },
+    )
+    assert command.status_code == 200
+    command_payload = command.json()
+    assert command_payload["actions"] == [
+        {
+            "type": "START_NAVIGATION",
+            "destinationId": "gate-a2",
+        }
+    ]
+    assert "Cieľ navigácie" in command_payload["message"]
+
+    question = client.post(
+        "/api/v1/assistant/chat",
+        json={
+            "contractVersion": CONTRACT_VERSION,
+            "message": "Kde je brána 2?",
+        },
+    )
+    assert question.status_code == 200
+    question_payload = question.json()
+    assert question_payload["actions"] == []
+    assert "Gate A2" in question_payload["message"]
+
+
+def test_mock_answers_stay_short_and_keep_key_facts_in_both_languages() -> None:
+    for message, fact in (
+        ("Where is Gate A2?", "Gate A2"),
+        ("Kde je brána 2?", "Gate A2"),
+    ):
+        response = client.post(
+            "/api/v1/assistant/chat",
+            json={
+                "contractVersion": CONTRACT_VERSION,
+                "message": message,
+            },
+        )
+        assert response.status_code == 200
+        payload = response.json()
+        assert payload["actions"] == []
+        assert fact in payload["message"]
+        lowered = payload["message"].lower()
+        assert "synthetic" in lowered or "syntet" in lowered
+        assert "help with anything else" not in lowered
+        assert "môžem ešte" not in lowered
+        sentences = [
+            sentence
+            for sentence in re.split(r"(?<=[.!?])\s+", payload["message"])
+            if sentence.strip()
+        ]
+        assert len(sentences) <= 3
+
+
+def test_mock_chat_asks_for_clarification_on_ambiguous_target() -> None:
+    response = client.post(
+        "/api/v1/assistant/chat",
+        json={
+            "contractVersion": CONTRACT_VERSION,
+            "message": "Take me to the gate",
+        },
+    )
+    assert response.status_code == 200
+    payload = response.json()
+    assert payload["actions"] == []
+    assert "Which destination" in payload["message"]
+    assert "Gate A1" in payload["message"]
+    assert "Gate A2" in payload["message"]
+
+
+def test_mock_chat_keeps_route_for_unknown_target() -> None:
+    response = client.post(
+        "/api/v1/assistant/chat",
+        json={
+            "contractVersion": CONTRACT_VERSION,
+            "message": "Change my route to Gate 9",
+        },
+    )
+    assert response.status_code == 200
+    payload = response.json()
+    assert payload["actions"] == []
+    assert "not in the demo navigation data" in payload["message"]
 
 
 def test_mock_chat_resolves_seeded_flight_gate_and_stop() -> None:
@@ -127,7 +251,7 @@ def test_mock_chat_resolves_seeded_flight_gate_and_stop() -> None:
         "/api/v1/assistant/chat",
         json={
             "contractVersion": CONTRACT_VERSION,
-            "message": "Where is my gate?",
+            "message": "Take me to my gate",
         },
     )
     assert gate.status_code == 200
@@ -149,7 +273,7 @@ def test_mock_chat_uses_supplied_known_flight_context() -> None:
         "/api/v1/assistant/chat",
         json={
             "contractVersion": CONTRACT_VERSION,
-            "message": "Where is my gate?",
+            "message": "Take me to my gate",
             "context": {"demoFlightId": "DEMO-100"},
         },
     )
@@ -167,7 +291,7 @@ def test_mock_chat_does_not_fallback_for_unknown_flight_context() -> None:
         "/api/v1/assistant/chat",
         json={
             "contractVersion": CONTRACT_VERSION,
-            "message": "Where is my gate?",
+            "message": "Take me to my gate",
             "context": {"demoFlightId": "OTHER-42"},
         },
     )
@@ -525,6 +649,33 @@ def test_live_chat_runs_multi_step_tool_calls(monkeypatch) -> None:
         for call in requests[2]["messages"][-2]["tool_calls"]
     ] == ["start_navigation"]
     assert json.loads(requests[2]["messages"][-1]["content"])["accepted"] is True
+
+
+def test_live_chat_preserves_a_detailed_answer_when_requested(monkeypatch) -> None:
+    detailed = (
+        "Check the operating carrier first. Confirm the fare family and the "
+        "ticket conditions. Then compare the baggage and check-in rules. "
+        "Finally verify the departure date, because the answer can change."
+    )
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        return completion_message(
+            {"role": "assistant", "content": detailed}
+        )
+
+    http_client = enable_live(monkeypatch, handler)
+    try:
+        response = post_chat("Please explain all the steps in detail.")
+    finally:
+        http_client.close()
+
+    assert response.status_code == 200
+    payload = response.json()
+    assert payload["message"] == detailed
+    assert payload["actions"] == []
+    assert payload["sources"]
+    assert "src-" not in payload["message"]
+    assert detailed.count(". ") >= 3
 
 
 def test_live_chat_preserves_history_per_conversation(monkeypatch) -> None:

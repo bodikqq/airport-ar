@@ -369,7 +369,7 @@ form label {
 
 .composer {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-columns: minmax(0, 1fr) 44px auto;
   border: 1px solid var(--line-strong);
   border-radius: 8px;
   background: #ffffff;
@@ -405,6 +405,23 @@ form label {
   font-weight: 750;
   cursor: pointer;
 }
+
+.voice-button {
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  cursor: pointer;
+}
+.voice-button:hover:not(:disabled), .voice-button.is-recording {
+  background: rgb(13 117 106 / 10%);
+}
+.voice-button:focus-visible { outline: 2px solid var(--teal); outline-offset: -3px; }
+.voice-button:disabled { opacity: 0.4; cursor: wait; }
+.voice-status { color: var(--ink-soft); font-size: 0.8rem; }
+.voice-status:empty { display: none; }
 
 .primary-button:hover:not(:disabled) {
   background: #095f57;
@@ -597,6 +614,42 @@ form label {
   color: var(--teal);
 }
 
+.navigation-state {
+  margin-top: 20px;
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+}
+
+.navigation-state h3 {
+  margin-bottom: 0;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.2rem;
+  font-weight: 500;
+}
+
+.navigation-body {
+  display: grid;
+  gap: 7px;
+  margin-bottom: 12px;
+  color: var(--ink-soft);
+  font-size: 0.8rem;
+  line-height: 1.5;
+}
+
+.navigation-body strong {
+  color: var(--ink);
+}
+
+.navigation-body code {
+  color: #075e55;
+  font-size: 0.75rem;
+}
+
+.navigation-error {
+  color: var(--danger);
+  font-weight: 650;
+}
+
 .error-panel {
   margin-top: 16px;
   padding: 13px 15px;
@@ -665,8 +718,9 @@ footer {
   }
 
   .composer {
-    grid-template-columns: 1fr;
+    grid-template-columns: 44px minmax(0, 1fr);
   }
+  .composer input { grid-column: 1 / -1; }
 
   .primary-button {
     min-height: 45px;

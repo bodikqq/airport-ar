@@ -12,6 +12,8 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 from pydantic import ValidationError
 from starlette.exceptions import HTTPException as StarletteHTTPException
+from starlette.concurrency import run_in_threadpool
+from .speech import MAX_AUDIO_BYTES, SpeechError, transcribe
 
 from .contracts import (
     CONTRACT_VERSION,
@@ -254,6 +256,23 @@ def airport_information(
         "generatedAt": utc_now(),
     }
     return _validated_response(payload, "airport-info")
+
+
+@app.post("/api/v1/assistant/transcribe")
+async def transcribe_audio(request: Request, language: str = "auto") -> JSONResponse:
+    payload = bytearray()
+    async for chunk in request.stream():
+        payload.extend(chunk)
+        if len(payload) > MAX_AUDIO_BYTES:
+            return _error_response(413, "INVALID_REQUEST", "Audio exceeds 5 MB.")
+    try:
+        result = await run_in_threadpool(transcribe, bytes(payload), language)
+    except SpeechError as exc:
+        return _error_response(422, "INVALID_REQUEST", str(exc))
+    except Exception:
+        logger.exception("Speech recognition failed")
+        return _error_response(503, "INTERNAL_ERROR", "Speech recognition is unavailable. Try again or type your question.")
+    return JSONResponse(result)
 
 
 @app.post("/api/v1/assistant/chat")

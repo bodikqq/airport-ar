@@ -1,0 +1,198 @@
+SOURCE_URL: https://www.dpmk.sk/cp/linka/40023/82/17/0?ver=42
+RETRIEVED_AT: 2026-11-29T00:22:39Z
+RETRIEVAL_STATUS: повний текст
+---
+Cestovný poriadok linky 23
+Cestovné poriadky platné od 1.11.2026
+Budúce cestovné poriadky platné od 1.12.2026
+Letisko
+Staničné námestie
+Opačný smer
+min |
+zastávka |
+x
+Letisko |
+x
+A.Kvasa |
+x
+Faurecia |
+x
+Priemyselný park pri letisku |
+x
+Bahýľova |
+x
+Červený rak |
+x
+Moldavská, obchodné centrá |
+x
+SOŠ automobilová |
+x
+Krajský súd |
+x
+Dom umenia |
+x
+Nám. osloboditeľov |
+x
+Senný trh |
+x
+Staničné námestie |
+Pracovné dni, školský rok |
+05 |
+07
+06 |
+07
+37
+07 |
+07
+37
+08 |
+07
+42
+09 |
+12
+42
+10 |
+12
+42
+11 |
+12
+42
+12 |
+12
+42
+13 |
+07
+37
+14 |
+07
+35 B
+15 |
+07
+37
+16 |
+06 B
+kv
+35 B
+57
+17 |
+27
+47
+18 |
+07 B
+17
+47
+19 |
+17
+47
+20 |
+27
+21 |
+07
+22 |
+07
+Prázdniny |
+05 |
+07
+06 |
+07
+37
+07 |
+07
+37
+08 |
+07
+42
+09 |
+12
+42
+10 |
+12
+42
+11 |
+12
+42
+12 |
+12
+42
+13 |
+07
+37
+14 |
+07
+35 B
+15 |
+07
+37
+16 |
+06 B
+kv
+35 B
+57
+17 |
+27
+47
+18 |
+07 B
+17
+47
+19 |
+17
+47
+20 |
+27
+21 |
+07
+22 |
+07
+Voľné dni |
+05 |
+06 |
+17 Ma
+F
+B
+07 |
+07
+08 |
+07
+09 |
+07
+10 |
+07
+11 |
+07
+12 |
+07
+13 |
+07
+14 |
+17 F
+B
+15 |
+07
+16 |
+07
+17 |
+07
+47
+18 |
+17
+19 |
+07
+20 |
+07
+21 |
+07
+22 |
+17 Ma
+F
+B
+x
+- zastávka na znamenie
+Ma
+- pokračuje na zastávku Madridská ako linka č. 10
+F
+- zachádza k areálu Faurecia
+B
+- zachádza na zastávku Bahýľova
+kv
+- zachádza na zastávku A.Kvasa

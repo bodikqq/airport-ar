@@ -1,8 +1,10 @@
-# AeroLens Contracts v1
+# AeroLens Contracts
 
 This document describes the proposed `1.0.0` contracts used by the issue #2
-foundation. They are implementation inputs, not evidence that downstream XR,
-calibration, routing, provider, or deployment features exist.
+foundation and the additive `1.1.0` chat-response/source contract used by the
+live KSC knowledge assistant. They are implementation inputs, not evidence
+that downstream XR, calibration, routing, provider, or deployment features
+exist.
 
 ## Core Conventions
 
@@ -44,12 +46,16 @@ that weak-connectivity check.
 ### Source provenance
 
 Every response or map set that depends on data must carry source metadata with
-an ID, type, label, retrieval time, update time, and synthetic flag.
+an ID, type, label, provenance dates, and synthetic flag.
 
 - `type: "official"` requires a `url` and `synthetic: false`.
 - `type: "synthetic"` requires `synthetic: true`.
 - `type: "computed"` may be synthetic or non-synthetic depending on whether it
   derives from synthetic inputs.
+- In `1.1.0`, `retrievedAt` and `updatedAt` are explicitly nullable ISO UTC
+  timestamps. A calendar date must never be padded into a fabricated timestamp.
+- Non-synthetic sources must provide at least one of `retrievedAt`,
+  `checkedDate`, or `publishedDate`.
 
 Synthetic demo geometry and flight data must remain visibly labelled.
 
@@ -69,9 +75,62 @@ Both shapes forbid additional properties. In particular, actions cannot carry
 LLM-generated coordinates, route points, or arbitrary routing hints. The client
 must resolve and validate `destinationId` against the active map before acting.
 
+`START_NAVIGATION` means "set the active target". If a route is already active,
+a successful recalculation replaces it; it must not add a second parallel
+route. `STOP_NAVIGATION` cancels the active route and clears the target. An
+information question such as "Where is Gate A2?" must not emit either action.
+Only an explicit go/take-me/change-route command may emit `START_NAVIGATION`.
+
+The assistant proposes an action; code validates and executes it. Free-form
+text in the assistant `message` is never parsed as a command. The shared
+navigation core treats the assistant action as an input, not as trusted route
+data.
+
+### Platform-neutral assistant and navigation core
+
+`shared/src/core/` contains the contract used by both the web page and the
+future XR UI:
+
+| Module | Responsibility |
+| --- | --- |
+| `assistant-service.ts` | Sends chat requests, ignores stale responses, applies only validated structured actions, and overrides an assistant success claim when the action fails. |
+| `navigation-service.ts` | Session state: current position, active destination, route, status, cancellation, recalculation, and action execution. |
+| `route-planner.ts` | Shortest path over the active `NavigationMap` graph; emits a `RouteContract` or a structured failure. |
+| `destination-resolver.ts` | Stable-ID lookup with EN/SK name and alias matching plus ambiguity reporting. |
+| `voice-input.ts` | Start, stop, and cancel microphone capture and transcription; no DOM rendering. |
+
+The modules do not import DOM elements or UI frameworks. A UI supplies
+callbacks and a transport (`sendChatRequest` for web, a WebXR adapter for the
+headset). Both text and recognized speech call the same
+`AssistantService.sendMessage` path.
+
+Required behavior in the core:
+
+- Validate the destination by stable ID against the active map.
+- Resolve EN/SK synonyms and ask for clarification when several destinations
+  match. Never choose silently.
+- Keep the previous destination and route when the target is unknown, the graph
+  has no path, or route planning throws.
+- Report a missing or invalid calibrated position explicitly; do not build a
+  route from a place name found only in RAG.
+- Replace the active route only after a successful plan, and never emit a
+  success message after a failed plan.
+- Reject a late response from an older request so it cannot overwrite a newer
+  target.
+- Keep navigation state in the service instance for the whole session.
+
+The web page uses the synthetic calibrated-position fixture as a visibly
+labelled demo position because it has no real tracking source. The XR runtime
+must replace that provider with its own calibrated pose. Routing on the demo
+graph is synthetic and is not a physically verified terminal route. See
+[headset-integration-status.md](headset-integration-status.md) for the concrete
+XR integrations that remain.
+
 ## Schemas
 
-Canonical schemas are Draft 2020-12 files under `shared/schemas/v1/`.
+Canonical v1 schemas are Draft 2020-12 files under `shared/schemas/v1/`.
+Additive chat-response and source schemas are under
+`shared/schemas/v1.1/`.
 
 | Schema | Purpose |
 | --- | --- |
@@ -88,6 +147,18 @@ Canonical schemas are Draft 2020-12 files under `shared/schemas/v1/`.
 | `flight-info.schema.json` | Demo flight response |
 | `airport-info.schema.json` | Mock airport-information response |
 | `health.schema.json` | API mode/service health |
+
+The `v1.1` set currently contains:
+
+| Schema | Purpose |
+| --- | --- |
+| `source.schema.json` | Nullable provenance timestamps plus checked/published calendar dates and retrieval status |
+| `chat-response.schema.json` | A live assistant response using v1.1 sources and the unchanged v1 action contract |
+
+The v1 schemas and fixtures remain valid and unchanged. Validators dispatch
+chat responses by `contractVersion`; `1.0.0` continues to use the v1 schema and
+`1.1.0` uses the v1.1 schema. Source validation accepts v1 sources and the
+nullable-provenance v1.1 form.
 
 TypeScript types live in `shared/src/types.ts`; validators live in
 `shared/src/index.ts` and `shared/src/semantic-map.ts`. Python models and
@@ -114,6 +185,32 @@ calibrated-position schema rather than introducing a second position shape.
 Explicit `context: null` is not equivalent to omitting `context`. For a
 complete optional position example, see
 [`shared/fixtures/v1/demo-calibrated-position.json`](../shared/fixtures/v1/demo-calibrated-position.json).
+
+### Chat response v1.1
+
+Live assistant responses return `contractVersion: "1.1.0"`. Mock responses
+continue to return `"1.0.0"` so the existing deterministic fixtures and
+consumers remain valid. The response envelope is otherwise unchanged, but
+`sources` use the v1.1 source shape:
+
+```json
+{
+  "id": "ryanair-cutoff",
+  "type": "official",
+  "label": "Ryanair check-in cut-off policy",
+  "url": "https://help.ryanair.com/...",
+  "synthetic": false,
+  "retrievedAt": "2026-11-29T00:15:47Z",
+  "updatedAt": null,
+  "checkedDate": "2026-11-29",
+  "retrievalStatus": "full"
+}
+```
+
+`retrievedAt` and `updatedAt` are required but nullable. Optional
+`checkedDate` and `publishedDate` use calendar-date form and are never
+converted to midnight UTC timestamps. Retrieval status is one of `full`,
+`partial`, or `unavailable`.
 
 ## API Endpoints
 

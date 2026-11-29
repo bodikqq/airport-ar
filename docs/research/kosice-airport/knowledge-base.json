@@ -1,0 +1,2558 @@
+{
+  "schema_version": "research-kb-1.0",
+  "research_date": "2026-11-29",
+  "language": "en",
+  "airport": "KSC",
+  "purpose": "Curated research input for AeroLens; not wired to the running assistant or shared v1 contracts.",
+  "methodology": {
+    "verification_meaning": "Source content reviewed during this research, sometimes via indexed extraction. This is not operator confirmation or real-time observation.",
+    "raw_pages_archived": false,
+    "exact_fetch_timestamp": null,
+    "source_update_dates_not_invented": true,
+    "refresh_intervals_are_proposed_internal_policy": true,
+    "valid_until_semantics": "Inclusive local calendar date only when evidenced; null means unknown, never unlimited validity.",
+    "unknown_is_not_absent": true,
+    "coordinates_not_inferred": true,
+    "all_record_summaries_are_paraphrases_except_labelled_short_quote": true
+  },
+  "sources": [
+    {
+      "id": "airport-home",
+      "publisher": "Airport Košice",
+      "title": "Official airport homepage",
+      "url": "https://www.airportkosice.sk/en",
+      "language": "en",
+      "source_type": "official_operator_information",
+      "last_verified": "2026-11-29",
+      "checked_on": "2026-11-29",
+      "published_on": null,
+      "publisher_last_checked": null,
+      "retrieval": "page_text",
+      "recheck_days": 7,
+      "approved_for_facts": true,
+      "notes": null
+    },
+    {
+      "id": "airport-about",
+      "publisher": "Airport Košice",
+      "title": "About the airport",
+      "url": "https://www.airportkosice.sk/en/about-the-airport/about-the-airport",
+      "language": "en",
+      "source_type": "official_operator_information",
+      "last_verified": "2026-11-29",
+      "checked_on": "2026-11-29",
+      "published_on": null,
+      "publisher_last_checked": null,
+      "retrieval": "page_text",
+      "recheck_days": 30,
+      "approved_for_facts": true,
+      "notes": "Route count appears older than homepage list; do not use for current route inventory."
+    },
+    {
+      "id": "airport-contact",
+      "publisher": "Airport Košice",
+      "title": "Contact",
+      "url": "https://www.airportkosice.sk/en/about-the-airport/contact",
+      "language": "en",
+      "source_type": "official_operator_information",
+      "last_verified": "2026-11-29",
+      "checked_on": "2026-11-29",
+      "published_on": null,
+      "publisher_last_checked": null,
+      "retrieval": "page_text",
+      "recheck_days": 30,
+      "approved_for_facts": true,
+      "notes": null
+    },
+    {
+      "id": "airport-food",
+      "publisher": "Airport Košice",
+      "title": "Shops and restaurants",
+      "url": "https://www.airportkosice.sk/en/for-passengers/shops-and-restaurants",
+      "language": "en",
+      "source_type": "official_operator_information",
+      "last_verified": "2026-11-29",
+      "checked_on": "2026-11-29",
+      "published_on": null,
+      "publisher_last_checked": null,
+      "retrieval": "partial_page_text",
+      "recheck_days": 7,
+      "approved_for_facts": true,
+      "notes": "Restaurant sections extracted; shop tab content not available."
+    },
+    {
+      "id": "airport-transport",
+      "publisher": "Airport Košice",
+      "title": "Transport to the airport",
+      "url": "https://www.airportkosice.sk/en/for-passengers/transport-to-the-airport",
+      "language": "en",
+      "source_type": "official_operator_information",
+      "last_verified": "2026-11-29",
+      "checked_on": "2026-11-29",
+      "published_on": null,
+      "publisher_last_checked": null,
+      "retrieval": "page_text",
+      "recheck_days": 1,
+      "approved_for_facts": true,
+      "notes": null
+    },
+    {
+      "id": "parking-en",
+      "publisher": "Airport Košice",
+      "title": "Parking — English",
+      "url": "https://www.airportkosice.sk/en/for-passengers/parking",
+      "language": "en",
+      "source_type": "official_operator_information",
+      "last_verified": "2026-11-29",
+      "checked_on": "2026-11-29",
+      "published_on": null,
+      "publisher_last_checked": null,
+      "retrieval": "page_text",
+      "recheck_days": 1,
+      "approved_for_facts": true,
+      "notes": null
+    },
+    {
+      "id": "parking-sk",
+      "publisher": "Airport Košice",
+      "title": "Parkovanie — Slovak",
+      "url": "https://www.airportkosice.sk/pre-cestujucich/parkovanie",
+      "language": "sk",
+      "source_type": "official_operator_information",
+      "last_verified": "2026-11-29",
+      "checked_on": "2026-11-29",
+      "published_on": null,
+      "publisher_last_checked": null,
+      "retrieval": "page_text",
+      "recheck_days": 1,
+      "approved_for_facts": true,
+      "notes": null
+    },
+    {
+      "id": "prm-en",
+      "publisher": "Airport Košice",
+      "title": "Assistance services — English",
+      "url": "https://www.airportkosice.sk/en/for-passengers/assistance-services",
+      "language": "en",
+      "source_type": "official_operator_information",
+      "last_verified": "2026-11-29",
+      "checked_on": "2026-11-29",
+      "published_on": null,
+      "publisher_last_checked": null,
+      "retrieval": "page_text",
+      "recheck_days": 7,
+      "approved_for_facts": true,
+      "notes": null
+    },
+    {
+      "id": "prm-sk",
+      "publisher": "Airport Košice",
+      "title": "Asistenčné služby — Slovak",
+      "url": "https://www.airportkosice.sk/pre-cestujucich/asistencne-sluzby",
+      "language": "sk",
+      "source_type": "official_operator_information",
+      "last_verified": "2026-11-29",
+      "checked_on": "2026-11-29",
+      "published_on": null,
+      "publisher_last_checked": null,
+      "retrieval": "page_text",
+      "recheck_days": 7,
+      "approved_for_facts": true,
+      "notes": null
+    },
+    {
+      "id": "airport-security",
+      "publisher": "Airport Košice",
+      "title": "Security control",
+      "url": "https://www.airportkosice.sk/en/for-passengers/security-control",
+      "language": "en",
+      "source_type": "official_operator_information",
+      "last_verified": "2026-11-29",
+      "checked_on": "2026-11-29",
+      "published_on": null,
+      "publisher_last_checked": null,
+      "retrieval": "partial_page_text",
+      "recheck_days": 7,
+      "approved_for_facts": true,
+      "notes": "Tab headings available, detailed panels missing."
+    },
+    {
+      "id": "airport-faq",
+      "publisher": "Airport Košice",
+      "title": "Frequently asked questions",
+      "url": "https://www.airportkosice.sk/en/for-passengers/frequently-asked-questions",
+      "language": "en",
+      "source_type": "official_operator_information",
+      "last_verified": "2026-11-29",
+      "checked_on": "2026-11-29",
+      "published_on": null,
+      "publisher_last_checked": null,
+      "retrieval": "questions_only",
+      "recheck_days": 7,
+      "approved_for_facts": true,
+      "notes": "Questions extracted; answers unavailable; direct browser attempt encountered anti-bot page."
+    },
+    {
+      "id": "airport-lost",
+      "publisher": "Airport Košice",
+      "title": "Lost and found / complaints",
+      "url": "https://www.airportkosice.sk/en/for-passengers/lost-and-found",
+      "language": "en",
+      "source_type": "official_operator_information",
+      "last_verified": "2026-11-29",
+      "checked_on": "2026-11-29",
+      "published_on": null,
+      "publisher_last_checked": null,
+      "retrieval": "page_text",
+      "recheck_days": 30,
+      "approved_for_facts": true,
+      "notes": null
+    },
+    {
+      "id": "airport-lounge",
+      "publisher": "Airport Košice",
+      "title": "Business lounge",
+      "url": "https://www.airportkosice.sk/en/for-passengers/business-lounge",
+      "language": "en",
+      "source_type": "official_operator_information",
+      "last_verified": "2026-11-29",
+      "checked_on": "2026-11-29",
+      "published_on": null,
+      "publisher_last_checked": null,
+      "retrieval": "page_text",
+      "recheck_days": 1,
+      "approved_for_facts": true,
+      "notes": null
+    },
+    {
+      "id": "airport-carhire",
+      "publisher": "Airport Košice",
+      "title": "Car rentals",
+      "url": "https://www.airportkosice.sk/en/for-passengers/car-rentals",
+      "language": "en",
+      "source_type": "official_operator_information",
+      "last_verified": "2026-11-29",
+      "checked_on": "2026-11-29",
+      "published_on": null,
+      "publisher_last_checked": null,
+      "retrieval": "page_text",
+      "recheck_days": 7,
+      "approved_for_facts": true,
+      "notes": null
+    },
+    {
+      "id": "airport-map",
+      "publisher": "Airport Košice",
+      "title": "Airport map (parking diagram in extracted page)",
+      "url": "https://www.airportkosice.sk/en/about-the-airport/airport-map",
+      "language": "en",
+      "source_type": "official_operator_information",
+      "last_verified": "2026-11-29",
+      "checked_on": "2026-11-29",
+      "published_on": null,
+      "publisher_last_checked": null,
+      "retrieval": "partial_page_text",
+      "recheck_days": 30,
+      "approved_for_facts": true,
+      "notes": null
+    },
+    {
+      "id": "airport-flights",
+      "publisher": "Airport Košice",
+      "title": "Flight schedule",
+      "url": "https://www.airportkosice.sk/en/for-passengers/flight-schedule",
+      "language": "en",
+      "source_type": "official_operator_information",
+      "last_verified": "2026-11-29",
+      "checked_on": "2026-11-29",
+      "published_on": null,
+      "publisher_last_checked": null,
+      "retrieval": "date_selection_ambiguous",
+      "recheck_days": 0,
+      "approved_for_facts": true,
+      "notes": "Date tabs and flight rows extracted without reliable selected-date association."
+    },
+    {
+      "id": "airport-rights",
+      "publisher": "Airport Košice",
+      "title": "Passenger rights",
+      "url": "https://www.airportkosice.sk/en/for-passengers/passenger-rights",
+      "language": "en",
+      "source_type": "official_operator_information",
+      "last_verified": "2026-11-29",
+      "checked_on": "2026-11-29",
+      "published_on": null,
+      "publisher_last_checked": null,
+      "retrieval": "partial_page_text",
+      "recheck_days": 7,
+      "approved_for_facts": true,
+      "notes": "Opening sentence is too broad to establish compensation eligibility; use EU sources."
+    },
+    {
+      "id": "dpmk-line23",
+      "publisher": "DPMK",
+      "title": "Line 23 route and timetable selector",
+      "url": "https://www.dpmk.sk/cp/linka/40023",
+      "language": "sk",
+      "source_type": "official_operator_information",
+      "last_verified": "2026-11-29",
+      "checked_on": "2026-11-29",
+      "published_on": null,
+      "publisher_last_checked": null,
+      "retrieval": "page_text",
+      "recheck_days": 1,
+      "approved_for_facts": true,
+      "notes": null
+    },
+    {
+      "id": "dpmk-airport-stop",
+      "publisher": "DPMK",
+      "title": "Line 23: Letisko → Staničné námestie",
+      "url": "https://www.dpmk.sk/cp/linka/40023/82/17/0?ver=21",
+      "language": "sk",
+      "source_type": "official_operator_information",
+      "last_verified": "2026-11-29",
+      "checked_on": "2026-11-29",
+      "published_on": null,
+      "publisher_last_checked": null,
+      "retrieval": "page_text",
+      "recheck_days": 1,
+      "approved_for_facts": true,
+      "notes": null
+    },
+    {
+      "id": "dpmk-fares",
+      "publisher": "DPMK",
+      "title": "Fares excerpt for foreign visitors",
+      "url": "https://www.dpmk.sk/cestovanie/fares-excerpt-foreign-visitors",
+      "language": "en",
+      "source_type": "official_operator_information",
+      "last_verified": "2026-11-29",
+      "checked_on": "2026-11-29",
+      "published_on": null,
+      "publisher_last_checked": null,
+      "retrieval": "page_text",
+      "recheck_days": 1,
+      "approved_for_facts": true,
+      "notes": "Baseline table does not itself account for November temporary discount; combine dated notices."
+    },
+    {
+      "id": "dpmk-discount-start",
+      "publisher": "DPMK",
+      "title": "Temporary reduced fares: purchase instructions",
+      "url": "https://www.dpmk.sk/aktuality/2026/vybrane-zakladne-listky-v-kosickej-mhd-budu-od-12-oktobra-za-polovicu",
+      "language": "sk",
+      "source_type": "official_operator_information",
+      "last_verified": "2026-11-29",
+      "checked_on": "2026-11-29",
+      "published_on": "2026-10-06",
+      "publisher_last_checked": null,
+      "retrieval": "page_text",
+      "recheck_days": 1,
+      "approved_for_facts": true,
+      "notes": null
+    },
+    {
+      "id": "dpmk-discount-extension",
+      "publisher": "DPMK",
+      "title": "Reduced fares extended through November",
+      "url": "https://www.dpmk.sk/aktuality/2026/zvyhodnene-cestovanie-v-kosickej-mhd-sa-predlzuje-do-konca-novembra",
+      "language": "sk",
+      "source_type": "official_operator_information",
+      "last_verified": "2026-11-29",
+      "checked_on": "2026-11-29",
+      "published_on": "2026-11-10",
+      "publisher_last_checked": null,
+      "retrieval": "page_text",
+      "recheck_days": 1,
+      "approved_for_facts": true,
+      "notes": null
+    },
+    {
+      "id": "dpmk-discount-end",
+      "publisher": "DPMK",
+      "title": "Reduced fares end on 30 November",
+      "url": "https://www.dpmk.sk/aktuality/2026/mimoriadne-zvyhodnenie-cestovneho-v-kosickej-mhd-sa-skonci-30-novembra",
+      "language": "sk",
+      "source_type": "official_operator_information",
+      "last_verified": "2026-11-29",
+      "checked_on": "2026-11-29",
+      "published_on": "2026-11-26",
+      "publisher_last_checked": null,
+      "retrieval": "page_text",
+      "recheck_days": 1,
+      "approved_for_facts": true,
+      "notes": null
+    },
+    {
+      "id": "eu261",
+      "publisher": "European Union / EUR-Lex",
+      "title": "Regulation (EC) No 261/2004, Articles 3, 5–9",
+      "url": "https://eur-lex.europa.eu/eli/reg/2004/261/oj/eng",
+      "language": "en",
+      "source_type": "legislation",
+      "last_verified": "2026-11-29",
+      "checked_on": "2026-11-29",
+      "published_on": "2004-02-17",
+      "publisher_last_checked": null,
+      "retrieval": "page_text",
+      "recheck_days": 7,
+      "approved_for_facts": true,
+      "notes": null
+    },
+    {
+      "id": "eu-rights",
+      "publisher": "European Commission / Your Europe",
+      "title": "Air passenger rights",
+      "url": "https://europa.eu/youreurope/citizens/travel/passenger-rights/air/index_en.htm",
+      "language": "en",
+      "source_type": "official_operator_information",
+      "last_verified": "2026-11-29",
+      "checked_on": "2026-11-29",
+      "published_on": null,
+      "publisher_last_checked": "2026-11-18",
+      "retrieval": "page_text",
+      "recheck_days": 7,
+      "approved_for_facts": true,
+      "notes": null
+    },
+    {
+      "id": "eu-luggage",
+      "publisher": "European Commission / Your Europe",
+      "title": "Luggage restrictions",
+      "url": "https://europa.eu/youreurope/citizens/travel/carry/luggage-restrictions/index_en.htm",
+      "language": "en",
+      "source_type": "official_operator_information",
+      "last_verified": "2026-11-29",
+      "checked_on": "2026-11-29",
+      "published_on": null,
+      "publisher_last_checked": "2026-06-16",
+      "retrieval": "page_text",
+      "recheck_days": 7,
+      "approved_for_facts": true,
+      "notes": null
+    },
+    {
+      "id": "eu-security-faq",
+      "publisher": "European Commission / Your Europe",
+      "title": "Airport and airline security FAQ",
+      "url": "https://europa.eu/youreurope/citizens/travel/security-and-emergencies/airport-airline-security/faq/index_en.htm",
+      "language": "en",
+      "source_type": "official_operator_information",
+      "last_verified": "2026-11-29",
+      "checked_on": "2026-11-29",
+      "published_on": null,
+      "publisher_last_checked": "2026-10-21",
+      "retrieval": "page_text",
+      "recheck_days": 7,
+      "approved_for_facts": true,
+      "notes": null
+    },
+    {
+      "id": "eu-prm-guidelines",
+      "publisher": "European Commission / EUR-Lex",
+      "title": "Interpretative guidelines on Regulation 1107/2006, section 5.4.1",
+      "url": "https://eur-lex.europa.eu/eli/C/2024/5992/oj/eng/pdf",
+      "language": "en",
+      "source_type": "official_legal_guidance",
+      "last_verified": "2026-11-29",
+      "checked_on": "2026-11-29",
+      "published_on": "2024-10-04",
+      "publisher_last_checked": null,
+      "retrieval": "indexed_pdf_text",
+      "recheck_days": 7,
+      "approved_for_facts": true,
+      "notes": null
+    },
+    {
+      "id": "ryanair-bags",
+      "publisher": "Ryanair",
+      "title": "Ryanair's Bag Policy",
+      "url": "https://help.ryanair.com/hc/en-gb/articles/12888036565521-Ryanair-s-Bag-Policy",
+      "language": "en",
+      "source_type": "official_operator_information",
+      "last_verified": "2026-11-29",
+      "checked_on": "2026-11-29",
+      "published_on": null,
+      "publisher_last_checked": null,
+      "retrieval": "page_text",
+      "recheck_days": 7,
+      "approved_for_facts": true,
+      "notes": null
+    },
+    {
+      "id": "ryanair-cutoff",
+      "publisher": "Ryanair",
+      "title": "Airport check-in and bag-drop closure change",
+      "url": "https://help.ryanair.com/hc/en-us/articles/45954440547729-When-Why-is-Ryanair-moving-airport-check-in-bag-drop-times-to-60-mins",
+      "language": "en",
+      "source_type": "official_operator_information",
+      "last_verified": "2026-11-29",
+      "checked_on": "2026-11-29",
+      "published_on": null,
+      "publisher_last_checked": null,
+      "retrieval": "page_text",
+      "recheck_days": 1,
+      "approved_for_facts": true,
+      "notes": null
+    },
+    {
+      "id": "ryanair-checkin",
+      "publisher": "Ryanair",
+      "title": "Check-In",
+      "url": "https://help.ryanair.com/hc/en-us/sections/12488859020049-Check-In",
+      "language": "en",
+      "source_type": "official_operator_information",
+      "last_verified": "2026-11-29",
+      "checked_on": "2026-11-29",
+      "published_on": null,
+      "publisher_last_checked": null,
+      "retrieval": "page_text",
+      "recheck_days": 1,
+      "approved_for_facts": true,
+      "notes": null
+    },
+    {
+      "id": "austrian-bags",
+      "publisher": "Austrian Airlines",
+      "title": "Carry-on baggage by fare",
+      "url": "https://www.austrian.com/rs/en/handgepaeck",
+      "language": "en",
+      "source_type": "official_operator_information",
+      "last_verified": "2026-11-29",
+      "checked_on": "2026-11-29",
+      "published_on": null,
+      "publisher_last_checked": null,
+      "retrieval": "page_text",
+      "recheck_days": 7,
+      "approved_for_facts": true,
+      "notes": null
+    },
+    {
+      "id": "lot-bags",
+      "publisher": "LOT Polish Airlines",
+      "title": "Baggage on short- and medium-haul flights",
+      "url": "https://www.lot.com/pl/en/journey/baggage/short-haul-baggage",
+      "language": "en",
+      "source_type": "official_operator_information",
+      "last_verified": "2026-11-29",
+      "checked_on": "2026-11-29",
+      "published_on": null,
+      "publisher_last_checked": null,
+      "retrieval": "page_text",
+      "recheck_days": 7,
+      "approved_for_facts": true,
+      "notes": null
+    },
+    {
+      "id": "swiss-bags",
+      "publisher": "SWISS",
+      "title": "Carry-on baggage by fare",
+      "url": "https://www.swiss.com/rs/en/prepare/baggage/hand-baggage.html",
+      "language": "en",
+      "source_type": "official_operator_information",
+      "last_verified": "2026-11-29",
+      "checked_on": "2026-11-29",
+      "published_on": null,
+      "publisher_last_checked": null,
+      "retrieval": "page_text",
+      "recheck_days": 7,
+      "approved_for_facts": true,
+      "notes": null
+    },
+    {
+      "id": "austrian-ksc",
+      "publisher": "Austrian Airlines",
+      "title": "Košice (KSC) – Vienna route",
+      "url": "https://www.austrian.com/lhg/at/en/o-d/cy-cy/kosice-vienna",
+      "language": "en",
+      "source_type": "official_operator_information",
+      "last_verified": "2026-11-29",
+      "checked_on": "2026-11-29",
+      "published_on": null,
+      "publisher_last_checked": null,
+      "retrieval": "indexed_page_text",
+      "recheck_days": 30,
+      "approved_for_facts": true,
+      "notes": null
+    },
+    {
+      "id": "wizz-bags-production",
+      "publisher": "Wizz Air",
+      "title": "Baggage allowance — production help centre",
+      "url": "https://wizzair.com/en-gb/help-centre/booking-information-and-services/baggage/baggage-allowance",
+      "language": "en",
+      "source_type": "official_operator_information",
+      "last_verified": null,
+      "checked_on": "2026-11-29",
+      "published_on": null,
+      "publisher_last_checked": null,
+      "retrieval": "blocked_405",
+      "recheck_days": 7,
+      "approved_for_facts": false,
+      "notes": "Production page could not be read; do not treat candidate mirrors as verified policy."
+    },
+    {
+      "id": "wizz-bags-candidate",
+      "publisher": "Wizz Air-owned host (UAT)",
+      "title": "Baggage allowance — staging candidate, not accepted for passenger answers",
+      "url": "https://static-uat-cloud.origin.wizzair.com/en-gb/help-centre/booking-information-and-services/baggage/baggage-allowance",
+      "language": "en",
+      "source_type": "official_operator_information",
+      "last_verified": "2026-11-29",
+      "checked_on": "2026-11-29",
+      "published_on": null,
+      "publisher_last_checked": null,
+      "retrieval": "indexed_staging_text",
+      "recheck_days": 7,
+      "approved_for_facts": false,
+      "notes": "Host name explicitly contains UAT; excluded from answer retrieval."
+    }
+  ],
+  "facts": [
+    {
+      "id": "airport-identity",
+      "category": "airport",
+      "title": "Airport identity",
+      "summary": "Košice airport uses KSC; its operator is Letisko Košice – Airport Košice, a.s.",
+      "source_ids": [
+        "austrian-ksc",
+        "airport-contact"
+      ],
+      "last_verified": "2026-11-29",
+      "evidence_status": "supported_by_page",
+      "retrieval_eligible": true,
+      "valid_from": null,
+      "valid_until": null,
+      "time_sensitivity": "stable",
+      "applicability": {
+        "airport": "KSC"
+      },
+      "data": {
+        "iata": "KSC",
+        "name": "Košice International Airport",
+        "operator": "Letisko Košice – Airport Košice, a.s.",
+        "postal_address": "Letisko Košice, 041 75 Košice",
+        "timezone": "Europe/Bratislava"
+      }
+    },
+    {
+      "id": "airport-location",
+      "category": "airport",
+      "title": "Location",
+      "summary": "The airport is in Barca, approximately 6 km south of central Košice.",
+      "source_ids": [
+        "airport-about"
+      ],
+      "last_verified": "2026-11-29",
+      "evidence_status": "supported_by_page",
+      "retrieval_eligible": true,
+      "valid_from": null,
+      "valid_until": null,
+      "time_sensitivity": "stable",
+      "applicability": {
+        "airport": "KSC"
+      },
+      "data": {
+        "district": "Barca",
+        "distance_to_city_centre_km_approx": 6
+      }
+    },
+    {
+      "id": "airport-road",
+      "category": "transport",
+      "title": "Road access",
+      "summary": "The airport describes access via E571 and E58, following the airport exit.",
+      "source_ids": [
+        "airport-transport"
+      ],
+      "last_verified": "2026-11-29",
+      "evidence_status": "supported_by_page",
+      "retrieval_eligible": true,
+      "valid_from": null,
+      "valid_until": null,
+      "time_sensitivity": "weekly",
+      "applicability": {
+        "airport": "KSC"
+      },
+      "data": {
+        "roads": [
+          "E571",
+          "E58"
+        ]
+      }
+    },
+    {
+      "id": "bus-link",
+      "category": "transport",
+      "title": "Airport bus",
+      "summary": "Bus 23 links Letisko with the city centre and railway/bus stations; the airport estimates about 20 minutes.",
+      "source_ids": [
+        "airport-transport",
+        "dpmk-line23"
+      ],
+      "last_verified": "2026-11-29",
+      "evidence_status": "supported_by_page",
+      "retrieval_eligible": true,
+      "valid_from": null,
+      "valid_until": null,
+      "time_sensitivity": "daily",
+      "applicability": {
+        "airport": "KSC"
+      },
+      "data": {
+        "line": "23",
+        "airport_stop": "Letisko",
+        "station_stop": "Staničné námestie",
+        "duration_minutes_approx": 20
+      }
+    },
+    {
+      "id": "bus-schedule-version",
+      "category": "transport",
+      "title": "Choose the timetable by travel date",
+      "summary": "DPMK shows timetables effective 1 November and a future version from 1 December 2026; choose direction and day type.",
+      "source_ids": [
+        "dpmk-line23",
+        "dpmk-airport-stop"
+      ],
+      "last_verified": "2026-11-29",
+      "evidence_status": "supported_by_page",
+      "retrieval_eligible": true,
+      "valid_from": "2026-11-01",
+      "valid_until": "2026-11-30",
+      "time_sensitivity": "daily",
+      "applicability": {
+        "airport": "KSC"
+      },
+      "data": {
+        "current_version_effective": "2026-11-01",
+        "next_version_effective": "2026-12-01",
+        "directions": [
+          "Letisko → Staničné námestie",
+          "Staničné námestie → Letisko"
+        ],
+        "departure_times_imported": false
+      }
+    },
+    {
+      "id": "bus-baseline-fares",
+      "category": "transport",
+      "title": "Baseline fares, before temporary discount",
+      "summary": "DPMK lists baseline adult fares by payment method; dated fare notices must be applied separately.",
+      "source_ids": [
+        "dpmk-fares"
+      ],
+      "last_verified": "2026-11-29",
+      "evidence_status": "supported_by_page",
+      "retrieval_eligible": true,
+      "valid_from": null,
+      "valid_until": null,
+      "time_sensitivity": "daily",
+      "applicability": {
+        "airport": "KSC"
+      },
+      "data": {
+        "currency": "EUR",
+        "fare_basis": "baseline_full_adult",
+        "rows": [
+          {
+            "minutes": 30,
+            "paper": 1.2,
+            "app": 1.1,
+            "city_card": 1.1
+          },
+          {
+            "minutes": 60,
+            "paper": 1.4,
+            "app": 1.3,
+            "city_card": 1.3
+          },
+          {
+            "minutes": 1440,
+            "paper": 4,
+            "app": 3.8,
+            "city_card": 3.8
+          },
+          {
+            "days": 3,
+            "paper": 8,
+            "app": 7.6,
+            "city_card": 7.6
+          }
+        ]
+      }
+    },
+    {
+      "id": "bus-temporary-fares",
+      "category": "transport",
+      "title": "Temporary discount has an end date",
+      "summary": "Selected full adult fares are reduced by 50% through 30 November 2026; SMS and already discounted fares are excluded.",
+      "source_ids": [
+        "dpmk-discount-extension",
+        "dpmk-discount-end"
+      ],
+      "last_verified": "2026-11-29",
+      "evidence_status": "supported_by_page",
+      "retrieval_eligible": true,
+      "valid_from": "2026-10-12",
+      "valid_until": "2026-11-30",
+      "time_sensitivity": "daily",
+      "applicability": {
+        "airport": "KSC"
+      },
+      "data": {
+        "discount_percent": 50,
+        "included_ticket_durations": [
+          "30 minutes",
+          "60 minutes",
+          "24 hours",
+          "3 days",
+          "30 days"
+        ],
+        "excluded": [
+          "SMS tickets",
+          "already discounted fares"
+        ],
+        "scheduled_baseline_return": "2026-12-01"
+      }
+    },
+    {
+      "id": "bus-discount-purchase",
+      "category": "transport",
+      "title": "Buying during the temporary fare measure",
+      "summary": "During the measure, full-fare passengers buy the half-price paper ticket and validate it; the electronic card handles the discount automatically.",
+      "source_ids": [
+        "dpmk-discount-start"
+      ],
+      "last_verified": "2026-11-29",
+      "evidence_status": "supported_by_page",
+      "retrieval_eligible": true,
+      "valid_from": "2026-10-12",
+      "valid_until": "2026-11-30",
+      "time_sensitivity": "daily",
+      "applicability": {
+        "airport": "KSC"
+      },
+      "data": {
+        "recheck_before_purchase": true
+      }
+    },
+    {
+      "id": "bus-ticket-purchase",
+      "category": "transport",
+      "title": "Buy before boarding",
+      "summary": "No driver sales. DPMK lists an airport ticket machine. SMS tickets require a Slovak operator number and a confirmation before boarding.",
+      "source_ids": [
+        "dpmk-fares"
+      ],
+      "last_verified": "2026-11-29",
+      "evidence_status": "supported_by_page",
+      "retrieval_eligible": true,
+      "valid_from": null,
+      "valid_until": null,
+      "time_sensitivity": "daily",
+      "applicability": {
+        "airport": "KSC"
+      },
+      "data": {
+        "driver_sales": false,
+        "airport_ticket_machine_listed": true,
+        "sms_number": "1166",
+        "sms_price_eur": 1.5,
+        "sms_validity_minutes": 60,
+        "sms_requires_slovak_operator": true
+      }
+    },
+    {
+      "id": "bolt-pickup",
+      "category": "transport",
+      "title": "Bolt pickup",
+      "summary": "The official airport transport page places Bolt pickup in P1 in front of the terminal; the app supplies the quote.",
+      "source_ids": [
+        "airport-transport"
+      ],
+      "last_verified": "2026-11-29",
+      "evidence_status": "supported_by_page",
+      "retrieval_eligible": true,
+      "valid_from": null,
+      "valid_until": null,
+      "time_sensitivity": "daily",
+      "applicability": {
+        "airport": "KSC"
+      },
+      "data": {
+        "pickup_area": "P1",
+        "fare": null
+      }
+    },
+    {
+      "id": "benze-transfer",
+      "category": "transport",
+      "title": "BENZE transfer",
+      "summary": "The airport advertises BENZE city-centre transfers at €25, or €50 for its larger vehicles; confirm the booking quote.",
+      "source_ids": [
+        "airport-transport"
+      ],
+      "last_verified": "2026-11-29",
+      "evidence_status": "supported_by_page",
+      "retrieval_eligible": true,
+      "valid_from": null,
+      "valid_until": null,
+      "time_sensitivity": "daily",
+      "applicability": {
+        "airport": "KSC"
+      },
+      "data": {
+        "currency": "EUR",
+        "advertised_city_centre_car_price": 25,
+        "advertised_city_centre_large_vehicle_price": 50,
+        "phone": "+421 940 645 645",
+        "booking_url": "https://transfer.benze.sk"
+      }
+    },
+    {
+      "id": "parking-p1",
+      "category": "parking",
+      "title": "P1 pickup tariff",
+      "summary": "P1: first 10 minutes free; then €5 per started 15 minutes; daily maximum €90.",
+      "source_ids": [
+        "parking-en",
+        "parking-sk"
+      ],
+      "last_verified": "2026-11-29",
+      "evidence_status": "supported_by_page",
+      "retrieval_eligible": true,
+      "valid_from": null,
+      "valid_until": null,
+      "time_sensitivity": "daily",
+      "applicability": {
+        "airport": "KSC"
+      },
+      "data": {
+        "currency": "EUR",
+        "free_minutes": 10,
+        "subsequent_started_interval_minutes": 15,
+        "interval_price": 5,
+        "daily_max": 90
+      }
+    },
+    {
+      "id": "parking-p2",
+      "category": "parking",
+      "title": "P2 published tariff table",
+      "summary": "P2 table lists €3/6/10/14/17/20/23 for 1–7 hours; daily maximum €25. The prose's hourly description conflicts with later table rows.",
+      "source_ids": [
+        "parking-en",
+        "parking-sk"
+      ],
+      "last_verified": "2026-11-29",
+      "evidence_status": "published_table_with_conflicting_prose",
+      "retrieval_eligible": true,
+      "valid_from": null,
+      "valid_until": null,
+      "time_sensitivity": "daily",
+      "applicability": {
+        "airport": "KSC"
+      },
+      "data": {
+        "currency": "EUR",
+        "hours_to_price": {
+          "1": 3,
+          "2": 6,
+          "3": 10,
+          "4": 14,
+          "5": 17,
+          "6": 20,
+          "7": 23
+        },
+        "daily_max": 25,
+        "avoid_flat_hourly_calculator": true
+      }
+    },
+    {
+      "id": "parking-p3",
+      "category": "parking",
+      "title": "P3 long-stay tariff",
+      "summary": "Excluded from active retrieval pending direct P3 tariff verification (conflicts with other extracted/snippet figures).",
+      "source_ids": [
+        "parking-en",
+        "parking-sk"
+      ],
+      "last_verified": "2026-11-29",
+      "evidence_status": "excluded_unconfirmed_disputed",
+      "retrieval_eligible": false,
+      "valid_from": null,
+      "valid_until": null,
+      "time_sensitivity": "daily",
+      "applicability": {
+        "airport": "KSC"
+      },
+      "data": {
+        "currency": "EUR",
+        "day_to_price": {
+          "1": 30,
+          "2": 37,
+          "3": 45,
+          "4": 52,
+          "5": 60,
+          "6": 67,
+          "7": 75,
+          "8": 80,
+          "9": 85,
+          "10": 90,
+          "11": 95,
+          "12": 100,
+          "13": 105,
+          "14": 110,
+          "15": 115,
+          "16": 120,
+          "17": 125,
+          "18": 130,
+          "19": 135,
+          "20": 145
+        },
+        "each_additional_started_day_after_day20": 20
+      }
+    },
+    {
+      "id": "parking-free-conditions",
+      "category": "parking",
+      "title": "Free period conditions",
+      "summary": "The P1/P2 free allowance is limited to two uses combined per calendar day. P2 free-period text contains a 10-versus-5-minute inconsistency.",
+      "source_ids": [
+        "parking-en",
+        "parking-sk"
+      ],
+      "last_verified": "2026-11-29",
+      "evidence_status": "published_with_conflicting_prose",
+      "retrieval_eligible": true,
+      "valid_from": null,
+      "valid_until": null,
+      "time_sensitivity": "daily",
+      "applicability": {
+        "airport": "KSC"
+      },
+      "data": {
+        "combined_free_uses_per_calendar_day": 2,
+        "applies_to": [
+          "P1",
+          "P2"
+        ],
+        "p2_requires_no_early_paystation_validation": true
+      }
+    },
+    {
+      "id": "parking-payment",
+      "category": "parking",
+      "title": "Pay stations and exit",
+      "summary": "Two pay stations stand outside the terminal; cash and cards accepted. Maximum change €20; leave within 10 minutes after paying.",
+      "source_ids": [
+        "parking-en",
+        "parking-sk"
+      ],
+      "last_verified": "2026-11-29",
+      "evidence_status": "supported_by_page",
+      "retrieval_eligible": true,
+      "valid_from": null,
+      "valid_until": null,
+      "time_sensitivity": "daily",
+      "applicability": {
+        "airport": "KSC"
+      },
+      "data": {
+        "max_change_eur": 20,
+        "exit_after_payment_minutes": 10,
+        "retain_parking_ticket": true
+      }
+    },
+    {
+      "id": "parking-reservation",
+      "category": "parking",
+      "title": "Reservations",
+      "summary": "Advance parking reservations are unavailable. Camera monitoring is listed; actual space availability is unknown.",
+      "source_ids": [
+        "parking-en"
+      ],
+      "last_verified": "2026-11-29",
+      "evidence_status": "supported_by_page",
+      "retrieval_eligible": true,
+      "valid_from": null,
+      "valid_until": null,
+      "time_sensitivity": "daily",
+      "applicability": {
+        "airport": "KSC"
+      },
+      "data": {
+        "advance_reservation": false,
+        "live_capacity": null
+      }
+    },
+    {
+      "id": "food-fenix",
+      "category": "food",
+      "title": "Fénix Fly Caffe",
+      "summary": "Fénix Fly Caffe is in public T2 beside departures; its stated hours follow departures.",
+      "source_ids": [
+        "airport-food"
+      ],
+      "last_verified": "2026-11-29",
+      "evidence_status": "supported_by_page",
+      "retrieval_eligible": true,
+      "valid_from": null,
+      "valid_until": null,
+      "time_sensitivity": "weekly",
+      "applicability": {
+        "airport": "KSC"
+      },
+      "data": {
+        "name": "Fénix Fly Caffe",
+        "zone": "landside",
+        "location_text": "T2 beside the departure hall",
+        "hours_type": "departure_dependent",
+        "fixed_hours": null
+      }
+    },
+    {
+      "id": "food-benze-public",
+      "category": "food",
+      "title": "Benze in the public terminal",
+      "summary": "The public-area Benze café/bistro is advertised as open 24 hours.",
+      "source_ids": [
+        "airport-food"
+      ],
+      "last_verified": "2026-11-29",
+      "evidence_status": "supported_by_page",
+      "retrieval_eligible": true,
+      "valid_from": null,
+      "valid_until": null,
+      "time_sensitivity": "weekly",
+      "applicability": {
+        "airport": "KSC"
+      },
+      "data": {
+        "name": "Benze",
+        "zone": "landside",
+        "hours_type": "published_24h",
+        "currently_open": null
+      }
+    },
+    {
+      "id": "food-runway",
+      "category": "food",
+      "title": "Runway 01-19",
+      "summary": "Runway 01-19 is immediately left after security towards gates A/B; its stated hours follow departures.",
+      "source_ids": [
+        "airport-food"
+      ],
+      "last_verified": "2026-11-29",
+      "evidence_status": "supported_by_page",
+      "retrieval_eligible": true,
+      "valid_from": null,
+      "valid_until": null,
+      "time_sensitivity": "weekly",
+      "applicability": {
+        "airport": "KSC"
+      },
+      "data": {
+        "name": "Runway 01-19",
+        "zone": "airside",
+        "gate_reference": [
+          "A",
+          "B"
+        ],
+        "hours_type": "departure_dependent"
+      }
+    },
+    {
+      "id": "food-benze-d",
+      "category": "food",
+      "title": "Benze by gate D",
+      "summary": "A separate Benze café is listed by departure gate D, opening during departures.",
+      "source_ids": [
+        "airport-food"
+      ],
+      "last_verified": "2026-11-29",
+      "evidence_status": "supported_by_page",
+      "retrieval_eligible": true,
+      "valid_from": null,
+      "valid_until": null,
+      "time_sensitivity": "weekly",
+      "applicability": {
+        "airport": "KSC"
+      },
+      "data": {
+        "name": "Benze",
+        "zone": "airside",
+        "gate_reference": [
+          "D"
+        ],
+        "hours_type": "departure_dependent"
+      }
+    },
+    {
+      "id": "food-taxiway",
+      "category": "food",
+      "title": "Taxiway Alfa",
+      "summary": "Taxiway Alfa is by gate G in the non-Schengen area beyond passport control; hours follow departures.",
+      "source_ids": [
+        "airport-food"
+      ],
+      "last_verified": "2026-11-29",
+      "evidence_status": "supported_by_page",
+      "retrieval_eligible": true,
+      "valid_from": null,
+      "valid_until": null,
+      "time_sensitivity": "weekly",
+      "applicability": {
+        "airport": "KSC"
+      },
+      "data": {
+        "name": "Taxiway Alfa",
+        "zone": "airside_non_schengen",
+        "gate_reference": [
+          "G"
+        ],
+        "hours_type": "departure_dependent"
+      }
+    },
+    {
+      "id": "lounge-entry",
+      "category": "lounge",
+      "title": "Lounge admission",
+      "summary": "Lounge entry starts two hours before scheduled departure. Paid access, subject to capacity, costs €29 per person for at most two hours.",
+      "source_ids": [
+        "airport-lounge"
+      ],
+      "last_verified": "2026-11-29",
+      "evidence_status": "supported_by_page",
+      "retrieval_eligible": true,
+      "valid_from": null,
+      "valid_until": null,
+      "time_sensitivity": "daily",
+      "applicability": {
+        "airport": "KSC"
+      },
+      "data": {
+        "price_eur": 29,
+        "max_visit_minutes": 120,
+        "earliest_entry_before_departure_minutes": 120,
+        "children_under_two_with_paying_parent_free": true
+      }
+    },
+    {
+      "id": "lounge-cards",
+      "category": "lounge",
+      "title": "Lounge card conditions",
+      "summary": "Business boarding passes and qualifying cards are listed. Star Alliance Gold guest eligibility is flight-specific; issuer charges may apply to lounge programmes.",
+      "source_ids": [
+        "airport-lounge"
+      ],
+      "last_verified": "2026-11-29",
+      "evidence_status": "supported_by_page",
+      "retrieval_eligible": true,
+      "valid_from": null,
+      "valid_until": null,
+      "time_sensitivity": "daily",
+      "applicability": {
+        "airport": "KSC"
+      },
+      "data": {
+        "programmes": [
+          "Priority Pass",
+          "Lounge Key",
+          "Dragon Pass"
+        ],
+        "star_alliance_gold_routes": [
+          "Vienna",
+          "Warsaw",
+          "Zürich"
+        ],
+        "star_alliance_gold_guests": 1,
+        "issuer_terms_required": true
+      }
+    },
+    {
+      "id": "lounge-hours",
+      "category": "lounge",
+      "title": "Published weekly hours",
+      "summary": "The lounge publishes a weekday-specific schedule; exceptions and current occupancy are unknown.",
+      "source_ids": [
+        "airport-lounge"
+      ],
+      "last_verified": "2026-11-29",
+      "evidence_status": "supported_by_page",
+      "retrieval_eligible": true,
+      "valid_from": null,
+      "valid_until": null,
+      "time_sensitivity": "daily",
+      "applicability": {
+        "airport": "KSC"
+      },
+      "data": {
+        "timezone": "Europe/Bratislava",
+        "weekly_hours": {
+          "monday": [
+            "03:00",
+            "23:00"
+          ],
+          "tuesday": [
+            "03:00",
+            "21:00"
+          ],
+          "wednesday": [
+            "03:00",
+            "21:00"
+          ],
+          "thursday": [
+            "03:00",
+            "23:00"
+          ],
+          "friday": [
+            "03:00",
+            "23:00"
+          ],
+          "saturday": [
+            "03:00",
+            "22:00"
+          ],
+          "sunday": [
+            "03:00",
+            "18:00"
+          ]
+        },
+        "currently_open": null
+      }
+    },
+    {
+      "id": "prm-free",
+      "category": "accessibility",
+      "title": "Free assistance",
+      "summary": "The airport lists free assistance for reduced mobility, visual or hearing impairments, with accessible toilets and wheelchairs on request.",
+      "source_ids": [
+        "prm-en",
+        "prm-sk"
+      ],
+      "last_verified": "2026-11-29",
+      "evidence_status": "supported_by_page",
+      "retrieval_eligible": true,
+      "valid_from": null,
+      "valid_until": null,
+      "time_sensitivity": "weekly",
+      "applicability": {
+        "airport": "KSC"
+      },
+      "data": {
+        "assistance_fee_eur": 0,
+        "wheelchairs_on_request": true,
+        "accessible_toilets_listed": true
+      }
+    },
+    {
+      "id": "prm-request",
+      "category": "accessibility",
+      "title": "Request assistance",
+      "summary": "Notify the airline or travel agent at least 48 hours before departure; on arrival, contact check-in staff.",
+      "source_ids": [
+        "prm-en",
+        "prm-sk"
+      ],
+      "last_verified": "2026-11-29",
+      "evidence_status": "supported_by_page",
+      "retrieval_eligible": true,
+      "valid_from": null,
+      "valid_until": null,
+      "time_sensitivity": "weekly",
+      "applicability": {
+        "airport": "KSC"
+      },
+      "data": {
+        "advance_notice_hours": 48,
+        "arrival_contact": "check-in staff"
+      }
+    },
+    {
+      "id": "prm-parking",
+      "category": "accessibility",
+      "title": "Accessible parking",
+      "summary": "Three designated disability parking places are listed close to the terminal in P2.",
+      "source_ids": [
+        "prm-en",
+        "prm-sk"
+      ],
+      "last_verified": "2026-11-29",
+      "evidence_status": "supported_by_page",
+      "retrieval_eligible": true,
+      "valid_from": null,
+      "valid_until": null,
+      "time_sensitivity": "weekly",
+      "applicability": {
+        "airport": "KSC"
+      },
+      "data": {
+        "car_park": "P2",
+        "designated_spaces": 3,
+        "current_availability": null
+      }
+    },
+    {
+      "id": "prm-late-request",
+      "category": "accessibility",
+      "title": "If assistance was not prebooked",
+      "summary": "EU guidance says the airport must make reasonable efforts even without 48-hour notice. Ask staff promptly; do not promise immediate availability.",
+      "source_ids": [
+        "eu-prm-guidelines"
+      ],
+      "last_verified": "2026-11-29",
+      "evidence_status": "supported_by_page",
+      "retrieval_eligible": true,
+      "valid_from": null,
+      "valid_until": null,
+      "time_sensitivity": "weekly",
+      "applicability": {
+        "airport": "KSC",
+        "jurisdiction": "EU"
+      },
+      "data": {
+        "prebooking_absence_is_not_automatic_refusal": true
+      }
+    },
+    {
+      "id": "lost-baggage-action",
+      "category": "baggage",
+      "title": "Missing or damaged checked bag",
+      "summary": "Report missing or damaged baggage immediately at the arrivals baggage-claim desk; obtain a PIR reference for the airline or insurer.",
+      "source_ids": [
+        "airport-lost"
+      ],
+      "last_verified": "2026-11-29",
+      "evidence_status": "supported_by_page",
+      "retrieval_eligible": true,
+      "valid_from": null,
+      "valid_until": null,
+      "time_sensitivity": "weekly",
+      "applicability": {
+        "airport": "KSC"
+      },
+      "data": {
+        "desk_location": "arrivals hall",
+        "report": "Property Irregularity Report",
+        "report_abbreviation": "PIR"
+      }
+    },
+    {
+      "id": "lost-baggage-contact",
+      "category": "contacts",
+      "title": "Baggage enquiries",
+      "summary": "The airport baggage page lists two contact numbers; ordinary information enquiries should use its published email link.",
+      "source_ids": [
+        "airport-lost",
+        "airport-contact"
+      ],
+      "last_verified": "2026-11-29",
+      "evidence_status": "supported_by_page",
+      "retrieval_eligible": true,
+      "valid_from": null,
+      "valid_until": null,
+      "time_sensitivity": "stable",
+      "applicability": {
+        "airport": "KSC"
+      },
+      "data": {
+        "phones": [
+          "+421 55 6832 360",
+          "+421 918 111 750"
+        ],
+        "email": null,
+        "email_note": "Masked in extraction; do not guess. Use the source page's email link."
+      }
+    },
+    {
+      "id": "ticket-office-contact",
+      "category": "contacts",
+      "title": "Ticket booking office",
+      "summary": "The airport lists a flight-ticket booking contact; it is not labelled a general emergency line.",
+      "source_ids": [
+        "airport-contact"
+      ],
+      "last_verified": "2026-11-29",
+      "evidence_status": "supported_by_page",
+      "retrieval_eligible": true,
+      "valid_from": null,
+      "valid_until": null,
+      "time_sensitivity": "stable",
+      "applicability": {
+        "airport": "KSC"
+      },
+      "data": {
+        "phone": "+421 55 6832 398",
+        "role": "flight-ticket booking"
+      }
+    },
+    {
+      "id": "carhire-location",
+      "category": "car_hire",
+      "title": "Rental desks",
+      "summary": "Eight rental companies are listed in the terminal opposite the arrivals and departures halls.",
+      "source_ids": [
+        "airport-carhire"
+      ],
+      "last_verified": "2026-11-29",
+      "evidence_status": "supported_by_page",
+      "retrieval_eligible": true,
+      "valid_from": null,
+      "valid_until": null,
+      "time_sensitivity": "weekly",
+      "applicability": {
+        "airport": "KSC"
+      },
+      "data": {
+        "location_text": "terminal, opposite arrivals and departures halls",
+        "hours": null
+      }
+    },
+    {
+      "id": "carhire-contacts",
+      "category": "car_hire",
+      "title": "Car hire operators",
+      "summary": "Published car hire contacts; availability and rental quotes require the operator.",
+      "source_ids": [
+        "airport-carhire"
+      ],
+      "last_verified": "2026-11-29",
+      "evidence_status": "supported_by_page",
+      "retrieval_eligible": true,
+      "valid_from": null,
+      "valid_until": null,
+      "time_sensitivity": "weekly",
+      "applicability": {
+        "airport": "KSC"
+      },
+      "data": {
+        "operators": [
+          {
+            "name": "AVIS",
+            "phones": [
+              "+421 915 080 400"
+            ]
+          },
+          {
+            "name": "Budget",
+            "phones": [
+              "+421 918 973 821"
+            ]
+          },
+          {
+            "name": "Enterprise",
+            "phones": [
+              "+421 910 880 491",
+              "+421 243 638 126"
+            ]
+          },
+          {
+            "name": "Europcar",
+            "phones": [
+              "+421 918 627 459"
+            ]
+          },
+          {
+            "name": "Hertz",
+            "phones": [
+              "+421 257 201 271"
+            ]
+          },
+          {
+            "name": "Prestige",
+            "phones": [
+              "+421 950 454 501"
+            ]
+          },
+          {
+            "name": "Sixt",
+            "phones": [
+              "+421 907 992 064"
+            ]
+          },
+          {
+            "name": "Wheego",
+            "phones": [
+              "+421 911 582 200"
+            ],
+            "source_spelling": "Wheego"
+          }
+        ]
+      }
+    },
+    {
+      "id": "security-screening",
+      "category": "security",
+      "title": "Security screening",
+      "summary": "Passengers must undergo airport security screening before boarding; detailed local tab content was unavailable.",
+      "source_ids": [
+        "airport-security"
+      ],
+      "last_verified": "2026-11-29",
+      "evidence_status": "supported_by_page",
+      "retrieval_eligible": true,
+      "valid_from": null,
+      "valid_until": null,
+      "time_sensitivity": "weekly",
+      "applicability": {
+        "airport": "KSC"
+      },
+      "data": {
+        "local_detailed_procedure_verified": false
+      }
+    },
+    {
+      "id": "security-liquids",
+      "category": "security",
+      "title": "Standard cabin liquids rule",
+      "summary": "EU guidance: containers up to 100 ml, in one transparent resealable bag up to one litre; gels and creams count as liquids.",
+      "source_ids": [
+        "eu-luggage"
+      ],
+      "last_verified": "2026-11-29",
+      "evidence_status": "supported_by_page",
+      "retrieval_eligible": true,
+      "valid_from": null,
+      "valid_until": null,
+      "time_sensitivity": "weekly",
+      "applicability": {
+        "airport": "KSC",
+        "jurisdiction": "EU"
+      },
+      "data_scope": "general_EU_guidance_local_exception_not_verified",
+      "data": {
+        "max_container_capacity_ml": 100,
+        "max_bag_capacity_l": 1,
+        "containers_capacity_not_remaining_contents": true
+      }
+    },
+    {
+      "id": "security-medicine-baby",
+      "category": "security",
+      "title": "Medicines and baby liquids",
+      "summary": "Essential liquid medicines, baby food and milk may exceed 100 ml for the journey; screening staff can request evidence of authenticity.",
+      "source_ids": [
+        "eu-security-faq"
+      ],
+      "last_verified": "2026-11-29",
+      "evidence_status": "supported_by_page",
+      "retrieval_eligible": true,
+      "valid_from": null,
+      "valid_until": null,
+      "time_sensitivity": "weekly",
+      "applicability": {
+        "airport": "KSC",
+        "jurisdiction": "EU"
+      },
+      "data": {
+        "exception_categories": [
+          "essential liquid medicines",
+          "baby food",
+          "baby milk"
+        ],
+        "medical_advice": false
+      }
+    },
+    {
+      "id": "security-dutyfree",
+      "category": "security",
+      "title": "Sealed duty-free liquids",
+      "summary": "Duty-free liquid items and receipts must remain inside the sealed security bag until the final destination; security may inspect them.",
+      "source_ids": [
+        "eu-luggage"
+      ],
+      "last_verified": "2026-11-29",
+      "evidence_status": "supported_by_page",
+      "retrieval_eligible": true,
+      "valid_from": null,
+      "valid_until": null,
+      "time_sensitivity": "weekly",
+      "applicability": {
+        "airport": "KSC",
+        "jurisdiction": "EU"
+      },
+      "data": {
+        "proof_of_purchase_required": true
+      }
+    },
+    {
+      "id": "security-dangerous",
+      "category": "security",
+      "title": "Restricted items",
+      "summary": "EU guidance prohibits weapon-like sharp items in the cabin and explosives or dangerous flammable substances in either baggage type; check item-specific rules.",
+      "source_ids": [
+        "eu-luggage"
+      ],
+      "last_verified": "2026-11-29",
+      "evidence_status": "supported_by_page",
+      "retrieval_eligible": true,
+      "valid_from": null,
+      "valid_until": null,
+      "time_sensitivity": "weekly",
+      "applicability": {
+        "airport": "KSC",
+        "jurisdiction": "EU"
+      },
+      "data": {
+        "not_an_exhaustive_list": true
+      }
+    },
+    {
+      "id": "baggage-airline-scope",
+      "category": "baggage",
+      "title": "Allowance depends on airline and fare",
+      "summary": "Cabin size and item counts are set by airlines; ask for operating airline, fare, route and booking allowance.",
+      "source_ids": [
+        "eu-luggage"
+      ],
+      "last_verified": "2026-11-29",
+      "evidence_status": "supported_by_page",
+      "retrieval_eligible": true,
+      "valid_from": null,
+      "valid_until": null,
+      "time_sensitivity": "weekly",
+      "applicability": {
+        "airport": "KSC",
+        "jurisdiction": "EU"
+      },
+      "data": {
+        "required_context": [
+          "operating_airline",
+          "fare",
+          "route",
+          "booking_allowance"
+        ]
+      }
+    },
+    {
+      "id": "eu261-scope",
+      "category": "passenger_rights",
+      "title": "EU261 scope",
+      "summary": "EU261 covers departures from EU airports, subject to its conditions; third-country arrivals require the applicable EU-carrier conditions.",
+      "source_ids": [
+        "eu261"
+      ],
+      "last_verified": "2026-11-29",
+      "evidence_status": "supported_by_page",
+      "retrieval_eligible": true,
+      "valid_from": null,
+      "valid_until": null,
+      "time_sensitivity": "weekly",
+      "applicability": {
+        "airport": "KSC",
+        "jurisdiction": "EU"
+      },
+      "data": {
+        "article": "3",
+        "personal_eligibility_requires_context": true
+      }
+    },
+    {
+      "id": "cancel-options",
+      "category": "passenger_rights",
+      "title": "Cancellation: available choices",
+      "summary": "Cancellation triggers a choice of ticket reimbursement or rerouting soonest, or later subject to seats; these alternatives are not cumulative.",
+      "source_ids": [
+        "eu261"
+      ],
+      "last_verified": "2026-11-29",
+      "evidence_status": "supported_by_page",
+      "retrieval_eligible": true,
+      "valid_from": null,
+      "valid_until": null,
+      "time_sensitivity": "weekly",
+      "applicability": {
+        "airport": "KSC",
+        "jurisdiction": "EU"
+      },
+      "data": {
+        "articles": [
+          "5",
+          "8"
+        ],
+        "options": [
+          "reimbursement",
+          "earliest rerouting",
+          "later rerouting subject to availability"
+        ],
+        "reimbursement_deadline_days": 7,
+        "refund_scope": "Unused portions; used portions and return when the journey no longer serves its original purpose, where applicable.",
+        "short_quote": "reimbursement within seven days"
+      }
+    },
+    {
+      "id": "cancel-care",
+      "category": "passenger_rights",
+      "title": "Care while waiting",
+      "summary": "While waiting for earliest rerouting/return, request meals, refreshments and communications; overnight accommodation and transfers may be required. Keep reasonable-expense receipts.",
+      "source_ids": [
+        "eu-rights"
+      ],
+      "last_verified": "2026-11-29",
+      "evidence_status": "supported_by_page",
+      "retrieval_eligible": true,
+      "valid_from": null,
+      "valid_until": null,
+      "time_sensitivity": "weekly",
+      "applicability": {
+        "airport": "KSC",
+        "jurisdiction": "EU"
+      },
+      "data": {
+        "claim_first_to": "operating airline",
+        "keep_receipts": true
+      }
+    },
+    {
+      "id": "cancel-compensation",
+      "category": "passenger_rights",
+      "title": "Compensation is conditional",
+      "summary": "€250/€400/€600 bands depend on distance and eligibility. Notice timing, offered rerouting and extraordinary circumstances can exclude or reduce compensation.",
+      "source_ids": [
+        "eu-rights",
+        "eu261"
+      ],
+      "last_verified": "2026-11-29",
+      "evidence_status": "supported_by_page",
+      "retrieval_eligible": true,
+      "valid_from": null,
+      "valid_until": null,
+      "time_sensitivity": "weekly",
+      "applicability": {
+        "airport": "KSC",
+        "jurisdiction": "EU"
+      },
+      "data": {
+        "automatic_entitlement": false,
+        "compensation_bands": [
+          {
+            "amount_eur": 250,
+            "scope": "routes up to 1500 km"
+          },
+          {
+            "amount_eur": 400,
+            "scope": "intra-EU over 1500 km; other routes over 1500 through 3500 km"
+          },
+          {
+            "amount_eur": 600,
+            "scope": "remaining routes"
+          }
+        ],
+        "notice_exception_rules": [
+          {
+            "notice_days_at_least": 14
+          },
+          {
+            "notice_days_at_least": 7,
+            "notice_days_less_than": 14,
+            "rerouting_departure_earlier_max_hours": 2,
+            "rerouting_arrival_delay_less_than_hours": 4
+          },
+          {
+            "notice_days_at_least": 0,
+            "notice_days_less_than": 7,
+            "rerouting_departure_earlier_max_hours": 1,
+            "rerouting_arrival_delay_less_than_hours": 2
+          }
+        ],
+        "not_a_complete_eligibility_calculator": true,
+        "possible_reduction_percent": 50,
+        "ask_for": [
+          "flight_date",
+          "route",
+          "operating_airline",
+          "cancellation_notice_time",
+          "alternative_arrival_time",
+          "reason"
+        ]
+      }
+    },
+    {
+      "id": "delay-care-thresholds",
+      "category": "passenger_rights",
+      "title": "Departure delay: care thresholds",
+      "summary": "EU261 care thresholds are 2/3/4 hours according to route/distance. At five hours, Article 8(1)(a) reimbursement provisions apply.",
+      "source_ids": [
+        "eu261"
+      ],
+      "last_verified": "2026-11-29",
+      "evidence_status": "supported_by_page",
+      "retrieval_eligible": true,
+      "valid_from": null,
+      "valid_until": null,
+      "time_sensitivity": "weekly",
+      "applicability": {
+        "airport": "KSC",
+        "jurisdiction": "EU"
+      },
+      "data": {
+        "article": "6",
+        "care_thresholds": [
+          {
+            "scope": "up to 1500 km",
+            "hours": 2
+          },
+          {
+            "scope": "intra-EU over 1500 km; other routes 1500–3500 km",
+            "hours": 3
+          },
+          {
+            "scope": "remaining routes",
+            "hours": 4
+          }
+        ],
+        "reimbursement_threshold_hours": 5
+      }
+    },
+    {
+      "id": "delay-arrival",
+      "category": "passenger_rights",
+      "title": "Arrival delay compensation",
+      "summary": "Arrival at final destination three or more hours late may qualify; extraordinary circumstances and route-specific reductions matter. Establish the actual arrival delay.",
+      "source_ids": [
+        "eu-rights"
+      ],
+      "last_verified": "2026-11-29",
+      "evidence_status": "supported_by_page",
+      "retrieval_eligible": true,
+      "valid_from": null,
+      "valid_until": null,
+      "time_sensitivity": "weekly",
+      "applicability": {
+        "airport": "KSC",
+        "jurisdiction": "EU"
+      },
+      "data": {
+        "departure_delay_is_not_arrival_delay": true,
+        "personal_eligibility_requires_context": true
+      }
+    },
+    {
+      "id": "rights-complaint",
+      "category": "passenger_rights",
+      "title": "Claim through the operating carrier",
+      "summary": "Complain to the operating airline first; the official EU page provides national-authority and consumer-centre escalation links.",
+      "source_ids": [
+        "eu-rights"
+      ],
+      "last_verified": "2026-11-29",
+      "evidence_status": "supported_by_page",
+      "retrieval_eligible": true,
+      "valid_from": null,
+      "valid_until": null,
+      "time_sensitivity": "weekly",
+      "applicability": {
+        "airport": "KSC",
+        "jurisdiction": "EU"
+      },
+      "data": {
+        "airport_is_not_compensation_payer": true
+      }
+    },
+    {
+      "id": "ryanair-small-bag",
+      "category": "airline_baggage",
+      "title": "Ryanair included personal bag",
+      "summary": "Ryanair lists one included under-seat personal bag measuring 40 × 30 × 20 cm.",
+      "source_ids": [
+        "ryanair-bags"
+      ],
+      "last_verified": "2026-11-29",
+      "evidence_status": "supported_by_page",
+      "retrieval_eligible": true,
+      "valid_from": null,
+      "valid_until": null,
+      "time_sensitivity": "weekly",
+      "applicability": {
+        "airport": "KSC",
+        "operating_airline": "Ryanair"
+      },
+      "data": {
+        "dimensions_cm": [
+          40,
+          30,
+          20
+        ],
+        "pieces": 1,
+        "storage": "under seat"
+      }
+    },
+    {
+      "id": "ryanair-priority",
+      "category": "airline_baggage",
+      "title": "Ryanair Priority cabin bag",
+      "summary": "Priority & 2 Cabin Bags adds a 10 kg cabin bag, 55 × 40 × 20 cm, alongside the small bag.",
+      "source_ids": [
+        "ryanair-bags"
+      ],
+      "last_verified": "2026-11-29",
+      "evidence_status": "supported_by_page",
+      "retrieval_eligible": true,
+      "valid_from": null,
+      "valid_until": null,
+      "time_sensitivity": "weekly",
+      "applicability": {
+        "airport": "KSC",
+        "operating_airline": "Ryanair"
+      },
+      "data": {
+        "extra_bag_dimensions_cm": [
+          55,
+          40,
+          20
+        ],
+        "extra_bag_max_kg": 10,
+        "requires_purchased_allowance": true
+      }
+    },
+    {
+      "id": "ryanair-bagdrop-cutoff",
+      "category": "check_in",
+      "title": "Ryanair airport cutoff",
+      "summary": "From 10 November 2026, Ryanair says airport check-in and bag drop close 60 minutes before scheduled departure.",
+      "source_ids": [
+        "ryanair-cutoff"
+      ],
+      "last_verified": "2026-11-29",
+      "evidence_status": "supported_by_page",
+      "retrieval_eligible": true,
+      "valid_from": "2026-11-10",
+      "valid_until": null,
+      "time_sensitivity": "daily",
+      "applicability": {
+        "airport": "KSC",
+        "operating_airline": "Ryanair"
+      },
+      "data": {
+        "cutoff_minutes_before_departure": 60,
+        "does_not_define_gate_closing_time": true
+      }
+    },
+    {
+      "id": "ryanair-online-cutoff",
+      "category": "check_in",
+      "title": "Ryanair online check-in",
+      "summary": "Ryanair states online check-in remains available until two hours before departure; confirm the passenger's booking instructions.",
+      "source_ids": [
+        "ryanair-checkin"
+      ],
+      "last_verified": "2026-11-29",
+      "evidence_status": "supported_by_page",
+      "retrieval_eligible": true,
+      "valid_from": null,
+      "valid_until": null,
+      "time_sensitivity": "daily",
+      "applicability": {
+        "airport": "KSC",
+        "operating_airline": "Ryanair"
+      },
+      "data": {
+        "online_cutoff_minutes_before_departure": 120
+      }
+    },
+    {
+      "id": "austrian-basic",
+      "category": "airline_baggage",
+      "title": "Austrian short/medium-haul Basic",
+      "summary": "Economy Basic includes one personal item 40 × 30 × 15 cm; status exceptions can apply.",
+      "source_ids": [
+        "austrian-bags"
+      ],
+      "last_verified": "2026-11-29",
+      "evidence_status": "supported_by_page",
+      "retrieval_eligible": true,
+      "valid_from": null,
+      "valid_until": null,
+      "time_sensitivity": "weekly",
+      "applicability": {
+        "airport": "KSC",
+        "operating_airline": "Austrian Airlines",
+        "fare": "Economy Basic",
+        "route_type": "short/medium haul"
+      },
+      "data": {
+        "personal_item_dimensions_cm": [
+          40,
+          30,
+          15
+        ],
+        "standard_cabin_suitcase_included": false,
+        "status_exceptions_require_check": true
+      }
+    },
+    {
+      "id": "austrian-other-economy",
+      "category": "airline_baggage",
+      "title": "Austrian other economy fares",
+      "summary": "Economy Light, Comfort, Comfort Green and Flex list a personal item plus one 8 kg cabin bag, 55 × 40 × 23 cm.",
+      "source_ids": [
+        "austrian-bags"
+      ],
+      "last_verified": "2026-11-29",
+      "evidence_status": "supported_by_page",
+      "retrieval_eligible": true,
+      "valid_from": null,
+      "valid_until": null,
+      "time_sensitivity": "weekly",
+      "applicability": {
+        "airport": "KSC",
+        "operating_airline": "Austrian Airlines",
+        "fares": [
+          "Economy Light",
+          "Economy Comfort",
+          "Economy Comfort Green",
+          "Economy Flex"
+        ],
+        "route_type": "short/medium haul"
+      },
+      "data": {
+        "personal_item_dimensions_cm": [
+          40,
+          30,
+          15
+        ],
+        "cabin_bag_dimensions_cm": [
+          55,
+          40,
+          23
+        ],
+        "cabin_bag_max_kg": 8
+      }
+    },
+    {
+      "id": "swiss-basic",
+      "category": "airline_baggage",
+      "title": "SWISS short/medium-haul Basic",
+      "summary": "Economy Basic includes a 40 × 30 × 15 cm personal item; check qualifying status exceptions.",
+      "source_ids": [
+        "swiss-bags"
+      ],
+      "last_verified": "2026-11-29",
+      "evidence_status": "supported_by_page",
+      "retrieval_eligible": true,
+      "valid_from": null,
+      "valid_until": null,
+      "time_sensitivity": "weekly",
+      "applicability": {
+        "airport": "KSC",
+        "operating_airline": "SWISS",
+        "fare": "Economy Basic",
+        "route_type": "short/medium haul"
+      },
+      "data": {
+        "personal_item_dimensions_cm": [
+          40,
+          30,
+          15
+        ],
+        "standard_cabin_suitcase_included": false
+      }
+    },
+    {
+      "id": "swiss-other-economy",
+      "category": "airline_baggage",
+      "title": "SWISS other economy fares",
+      "summary": "Economy Light, Comfort, Comfort Green and Flex list one personal item plus an 8 kg, 55 × 40 × 23 cm cabin bag.",
+      "source_ids": [
+        "swiss-bags"
+      ],
+      "last_verified": "2026-11-29",
+      "evidence_status": "supported_by_page",
+      "retrieval_eligible": true,
+      "valid_from": null,
+      "valid_until": null,
+      "time_sensitivity": "weekly",
+      "applicability": {
+        "airport": "KSC",
+        "operating_airline": "SWISS",
+        "fares": [
+          "Economy Light",
+          "Economy Comfort",
+          "Economy Comfort Green",
+          "Economy Flex"
+        ],
+        "route_type": "short/medium haul"
+      },
+      "data": {
+        "personal_item_dimensions_cm": [
+          40,
+          30,
+          15
+        ],
+        "cabin_bag_dimensions_cm": [
+          55,
+          40,
+          23
+        ],
+        "cabin_bag_max_kg": 8
+      }
+    },
+    {
+      "id": "lot-economy-cabin",
+      "category": "airline_baggage",
+      "title": "LOT economy cabin baggage",
+      "summary": "LOT short/medium-haul economy lists one 8 kg cabin bag, 55 × 40 × 23 cm, plus a qualifying personal item.",
+      "source_ids": [
+        "lot-bags"
+      ],
+      "last_verified": "2026-11-29",
+      "evidence_status": "supported_by_page",
+      "retrieval_eligible": true,
+      "valid_from": null,
+      "valid_until": null,
+      "time_sensitivity": "weekly",
+      "applicability": {
+        "airport": "KSC",
+        "operating_airline": "LOT Polish Airlines",
+        "class": "Economy",
+        "route_type": "short/medium haul"
+      },
+      "data": {
+        "cabin_bag_dimensions_cm": [
+          55,
+          40,
+          23
+        ],
+        "cabin_bag_max_kg": 8,
+        "personal_item_max_kg": 2,
+        "personal_bag_dimensions_cm": [
+          40,
+          35,
+          12
+        ]
+      }
+    },
+    {
+      "id": "lot-economy-checked",
+      "category": "airline_baggage",
+      "title": "LOT checked baggage by fare",
+      "summary": "LOT economy Saver lists no checked bag; Standard/Flex list one 23 kg bag. Confirm the itinerary's allowance.",
+      "source_ids": [
+        "lot-bags"
+      ],
+      "last_verified": "2026-11-29",
+      "evidence_status": "supported_by_page",
+      "retrieval_eligible": true,
+      "valid_from": null,
+      "valid_until": null,
+      "time_sensitivity": "weekly",
+      "applicability": {
+        "airport": "KSC",
+        "operating_airline": "LOT Polish Airlines",
+        "class": "Economy",
+        "route_type": "short/medium haul"
+      },
+      "data": {
+        "saver_checked_pieces": 0,
+        "standard_flex_checked_pieces": 1,
+        "standard_flex_max_kg": 23,
+        "checked_max_dimension_sum_cm": 158
+      }
+    },
+    {
+      "id": "route-inventory",
+      "category": "flights",
+      "title": "Advertised route inventory",
+      "summary": "The homepage lists routes below; it does not establish operating days, seat availability or a specific passenger's flight status.",
+      "source_ids": [
+        "airport-home"
+      ],
+      "last_verified": "2026-11-29",
+      "evidence_status": "supported_by_page",
+      "retrieval_eligible": true,
+      "valid_from": null,
+      "valid_until": null,
+      "time_sensitivity": "daily",
+      "applicability": {
+        "airport": "KSC"
+      },
+      "data": {
+        "advertised_routes": [
+          {
+            "destination": "Vienna",
+            "airline": "Austrian Airlines"
+          },
+          {
+            "destination": "Prague",
+            "airline": "Ryanair"
+          },
+          {
+            "destination": "London Stansted",
+            "airline": "Ryanair"
+          },
+          {
+            "destination": "Liverpool",
+            "airline": "Ryanair"
+          },
+          {
+            "destination": "Dublin",
+            "airline": "Ryanair"
+          },
+          {
+            "destination": "Zadar",
+            "airline": "Ryanair"
+          },
+          {
+            "destination": "Málaga",
+            "airline": "Ryanair"
+          },
+          {
+            "destination": "London Luton",
+            "airline": "Wizz Air"
+          },
+          {
+            "destination": "Bratislava",
+            "airline": "Wizz Air"
+          },
+          {
+            "destination": "Rome",
+            "airline": "Wizz Air"
+          },
+          {
+            "destination": "Warsaw",
+            "airline": "LOT Polish Airlines"
+          },
+          {
+            "destination": "Zürich",
+            "airline": "SWISS"
+          }
+        ],
+        "seasonality_not_resolved": true
+      }
+    },
+    {
+      "id": "flight-live-required",
+      "category": "flights",
+      "title": "Operational status requires a fresh lookup",
+      "summary": "The homepage exposes departure/arrival table headings, but no trustworthy live status rows were obtained in this research.",
+      "source_ids": [
+        "airport-home",
+        "airport-flights"
+      ],
+      "last_verified": "2026-11-29",
+      "evidence_status": "requires_live_lookup",
+      "retrieval_eligible": false,
+      "valid_from": null,
+      "valid_until": null,
+      "time_sensitivity": "live",
+      "applicability": {
+        "airport": "KSC"
+      },
+      "data": {
+        "live_status": null,
+        "gate": null,
+        "queue_minutes": null,
+        "observed_at": null,
+        "public_api_verified": false
+      }
+    }
+  ],
+  "conflicts": [
+    {
+      "id": "crutches-notification",
+      "fact_ids": [
+        "prm-request"
+      ],
+      "source_ids": [
+        "prm-en",
+        "prm-sk"
+      ],
+      "description": "English says crutches need not be declared; Slovak says transport must be notified in advance.",
+      "resolution": "Unresolved. Disclose the disagreement and ask the operating airline to confirm; do not assert no notification is required."
+    },
+    {
+      "id": "parking-exit-payment",
+      "fact_ids": [
+        "parking-payment"
+      ],
+      "source_ids": [
+        "parking-en",
+        "parking-sk"
+      ],
+      "description": "The English payment paragraph names P2/P3 for card payment at exits; Slovak names P1/P2.",
+      "resolution": "Use the outside pay stations as the supported common option; verify exit-specific payment on site."
+    },
+    {
+      "id": "parking-p2-text",
+      "fact_ids": [
+        "parking-p2",
+        "parking-free-conditions"
+      ],
+      "source_ids": [
+        "parking-en",
+        "parking-sk"
+      ],
+      "description": "P2 prose mixes 10 and 5 free minutes and says €3 per hour, while its multi-hour price table is non-linear.",
+      "resolution": "Show the published table with caveat. No interpolation or automated bill for arbitrary durations."
+    },
+    {
+      "id": "routes-page-age",
+      "fact_ids": [
+        "route-inventory"
+      ],
+      "source_ids": [
+        "airport-home",
+        "airport-about"
+      ],
+      "description": "About page lists nine routes; homepage lists additional destinations. Homepage also gives inconsistent Rome frequencies in different sections.",
+      "resolution": "No static frequency promises; check the dated airline booking or flight schedule."
+    },
+    {
+      "id": "dpmk-baseline-vs-measure",
+      "fact_ids": [
+        "bus-baseline-fares",
+        "bus-temporary-fares"
+      ],
+      "source_ids": [
+        "dpmk-fares",
+        "dpmk-discount-end"
+      ],
+      "description": "Baseline foreign-visitor fare table does not show the temporary measure.",
+      "resolution": "Apply the dated operator notice for the requested travel date; never silently use the baseline as today's price."
+    }
+  ],
+  "unresolved_questions": [
+    {
+      "id": "pharmacy",
+      "question": "Is there a pharmacy in the terminal?",
+      "finding": "No confirmation in reviewed airport pages. This does not prove absence.",
+      "source_ids": [
+        "airport-food",
+        "airport-map",
+        "airport-faq"
+      ],
+      "status": "not_confirmed",
+      "retrieval_eligible": false,
+      "checked_on": "2026-11-29"
+    },
+    {
+      "id": "wifi",
+      "question": "Wi-Fi availability, SSID, limits",
+      "finding": "No verified airport-specific details obtained.",
+      "source_ids": [
+        "airport-faq"
+      ],
+      "status": "not_confirmed",
+      "retrieval_eligible": false,
+      "checked_on": "2026-11-29"
+    },
+    {
+      "id": "atm-exchange",
+      "question": "ATM / exchange office locations and hours",
+      "finding": "No verified details obtained.",
+      "source_ids": [
+        "airport-map"
+      ],
+      "status": "not_confirmed",
+      "retrieval_eligible": false,
+      "checked_on": "2026-11-29"
+    },
+    {
+      "id": "luggage-storage",
+      "question": "Storage lockers and prices",
+      "finding": "No verified availability obtained.",
+      "source_ids": [
+        "airport-faq"
+      ],
+      "status": "not_confirmed",
+      "retrieval_eligible": false,
+      "checked_on": "2026-11-29"
+    },
+    {
+      "id": "terminal-hours",
+      "question": "Terminal overnight opening / sleeping",
+      "finding": "FAQ question exists; its answer was not extractable. Do not infer terminal hours from the Benze café schedule.",
+      "source_ids": [
+        "airport-faq",
+        "airport-food"
+      ],
+      "status": "not_confirmed",
+      "retrieval_eligible": false,
+      "checked_on": "2026-11-29"
+    },
+    {
+      "id": "checkin-general",
+      "question": "Universal airport arrival/check-in deadline",
+      "finding": "No verified general deadline. Use each operating airline's booking instructions.",
+      "source_ids": [
+        "airport-faq",
+        "ryanair-cutoff"
+      ],
+      "status": "not_confirmed",
+      "retrieval_eligible": false,
+      "checked_on": "2026-11-29"
+    },
+    {
+      "id": "indoor-geometry",
+      "question": "Terminal coordinates, walk times, accessible paths",
+      "finding": "Reviewed airport map page yielded a parking diagram, not surveyed indoor routing geometry.",
+      "source_ids": [
+        "airport-map"
+      ],
+      "status": "not_confirmed",
+      "retrieval_eligible": false,
+      "checked_on": "2026-11-29"
+    },
+    {
+      "id": "shops",
+      "question": "Retail / duty-free inventory and hours",
+      "finding": "Restaurant text was extracted; shop tab inventory was not verified.",
+      "source_ids": [
+        "airport-food"
+      ],
+      "status": "not_confirmed",
+      "retrieval_eligible": false,
+      "checked_on": "2026-11-29"
+    },
+    {
+      "id": "wizz-baggage",
+      "question": "Wizz current production baggage policy",
+      "finding": "Production page blocked; only indexed carrier-owned mirror/UAT candidates found. Hold candidate dimensions until production or booking verification.",
+      "source_ids": [
+        "wizz-bags-production",
+        "wizz-bags-candidate"
+      ],
+      "status": "not_confirmed",
+      "retrieval_eligible": false,
+      "checked_on": "2026-11-29"
+    },
+    {
+      "id": "travel-documents",
+      "question": "Visa / passport / entry eligibility",
+      "finding": "Requires nationality, residence, destination, transit and travel date, then official border/consular sources; not collected as universal KSC rules.",
+      "source_ids": [
+        "airport-faq"
+      ],
+      "status": "not_confirmed",
+      "retrieval_eligible": false,
+      "checked_on": "2026-11-29"
+    },
+    {
+      "id": "medical-emergency",
+      "question": "On-site first-aid room and medical-service hours",
+      "finding": "Not verified. Do not route to an invented clinic or pharmacy.",
+      "source_ids": [
+        "airport-map"
+      ],
+      "status": "not_confirmed",
+      "retrieval_eligible": false,
+      "checked_on": "2026-11-29"
+    },
+    {
+      "id": "service-live",
+      "question": "Open now, live parking spaces, security queue",
+      "finding": "No operational feed verified.",
+      "source_ids": [
+        "parking-en",
+        "airport-food",
+        "airport-security"
+      ],
+      "status": "not_confirmed",
+      "retrieval_eligible": false,
+      "checked_on": "2026-11-29"
+    }
+  ]
+}

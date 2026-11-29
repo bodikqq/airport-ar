@@ -1,0 +1,206 @@
+SOURCE_URL: https://www.dpmk.sk/cp/linka/40023/229/1/1
+RETRIEVED_AT: 2026-11-29T00:22:40Z
+RETRIEVAL_STATUS: повний текст
+---
+Cestovný poriadok linky 23
+Cestovné poriadky platné od 1.11.2026
+Budúce cestovné poriadky platné od 1.12.2026
+Staničné námestie
+Letisko
+Opačný smer
+min |
+zastávka |
+x
+Staničné námestie |
+x
+Jakabov palác |
+x
+Nám. osloboditeľov |
+x
+Krajský súd |
+x
+SOŠ automobilová |
+x
+Moldavská, obchodné centrá |
+x
+Obchodné centrum Optima |
+x
+Pereš, vodojem |
+x
+Perešská |
+x
+Červený rak |
+x
+Bahýľova |
+x
+Priemyselný park pri letisku |
+x
+Faurecia |
+x
+A.Kvasa |
+x
+Letisko |
+Pracovné dni, školský rok |
+03 |
+58
+04 |
+33 F
+05 |
+28 F
+06 |
+13
+28 F
+B
+kv
+58 F
+07 |
+28 F
+B
+58 F
+08 |
+28 F
+09 |
+03
+33
+10 |
+03
+33
+11 |
+03
+33
+12 |
+03
+33 F
+13 |
+03 F
+28 F
+14 |
+03
+33
+15 |
+03
+33
+16 |
+03
+33
+17 |
+03
+18 F
+53
+18 |
+23
+53
+19 |
+23
+53
+20 |
+28 F
+21 |
+28 F
+Prázdniny |
+03 |
+58
+04 |
+33 F
+05 |
+28 F
+06 |
+13
+28 F
+B
+kv
+58 F
+07 |
+28 F
+B
+58 F
+08 |
+28 F
+09 |
+03
+33
+10 |
+03
+33
+11 |
+03
+33
+12 |
+03
+33
+13 |
+03 F
+28 F
+14 |
+03
+33
+15 |
+03
+33
+16 |
+03
+33
+17 |
+03
+18 F
+53
+18 |
+23
+53
+19 |
+23
+53
+20 |
+28 F
+21 |
+28 F
+Voľné dni |
+03 |
+58
+04 |
+05 |
+28 F
+B
+06 |
+13
+07 |
+28
+08 |
+43
+09 |
+43
+10 |
+43
+11 |
+43
+12 |
+43
+13 |
+28 F
+B
+14 |
+43
+15 |
+13
+16 |
+13
+17 |
+18 F
+53
+18 |
+43
+19 |
+43
+20 |
+28 F
+21 |
+28 F
+B
+x
+- zastávka na znamenie
+F
+- zachádza k areálu Faurecia
+B
+- zachádza na zastávku Bahýľova
+kv
+- zachádza na zastávku A.Kvasa

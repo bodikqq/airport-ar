@@ -1,5 +1,6 @@
 .env
 .env.*
+*.env
 !.env.example
 
 node_modules/
@@ -16,6 +17,7 @@ __pycache__/
 .ruff_cache/
 
 logs/
+backend/.cache/
 *.log
 
 .idea/

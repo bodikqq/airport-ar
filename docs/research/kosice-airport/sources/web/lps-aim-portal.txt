@@ -1,0 +1,112 @@
+SOURCE_URL: https://aim.lps.sk/web/?fn=1&lng=en
+RETRIEVED_AT: 2026-11-29T02:01:15Z
+RETRIEVAL_STATUS: частковий
+---
+AIS of the Slovak Republic
+Aeronautical Information Services of the Slovak Republic
+AIS of the Slovak Republic
+AIS Products
+AIP SR
+AIC
+Digital Data Sets
+Archive of Published Products
+AIS Calendar
+Basic Terms
+Regulations
+VFRM
+UAS
+AIM
+About
+Articles Archive
+Contacts
+FAQ
+Terms of use
+GDPR
+Contact us
+MIL AIP
+SK
+Login
+Contacts
+MENU
+SK
+Home
+AIS Products
+AIP SR
+AIC
+Digital Data Sets
+Archive of Published Products
+AIS Calendar
+Basic Terms
+Regulations
+VFRM
+UAS
+MIL AIP
+AIM
+About
+Articles Archive
+Contacts
+FAQ
+Terms of use
+GDPR
+Contact us
+×
+Wrong user name or password!
+Login Name
+Password
+Cancel
+Free registration
+Forgot your password?
+Welcome on pages of the Aeronautical Information Services
+The Aeronautical Information Services of the Slovak Republic (AIS S. R.) are provided by Aeronautical Information Management Unit, which forms part of Air Traffic Services of the Slovak Republic.All AIS products are available in the electronic form only via this web page. For its use a free registration is required. For terms of use see Terms of use .
+Latest Products:
+Published
+AIS Product
+Effective
+MD5
+12 NOV 2026
+Login is required
+AIRAC AIP AMDT NR 12/26
+24 DEC 2026
+-
+12 NOV 2026
+Login is required
+AIP AMDT NR 09/26
+26 NOV 2026
+-
+12 NOV 2026
+Login is required
+eAIP SR 12/2026
+26 NOV 2026
+-
+12 NOV 2026
+Login is required
+AIC A 6/26
+12 NOV 2026
+-
+12 NOV 2026
+Login is required
+AIC C 7/26
+12 NOV 2026
+-
+Archive
+AIS Calendar
+AIS Calendar
+AIP SR
+AIP SR
+AIRAC AIP AMDT
+AIRAC AIP AMDT
+AIP AMDT
+AIP AMDT
+AIP SUP
+AIP SUP
+AIC
+AIC
+VFR Manual
+VFR Manual
+UAS
+UAS
+Contacts
+FAQ
+Terms of use
+GDPR
+2023 © LPS SR, .p. All rights reserved,  ver. 2.2.4
