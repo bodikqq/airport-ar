@@ -9,10 +9,20 @@ import { AnchorLocalizer, usableHead } from '../xr/anchor-localizer.js';
 import type { PoseSessionSnapshot, SessionPhase } from '../xr/session-state.js';
 import { RoomCapture } from './capture.js';
 import { scannedFloorContains, type RoomGeometry } from './geometry.js';
+import { planRoomRoute, type RoutePlan, type RouteResult } from './route.js';
+import { createRouteOverlay } from './route-overlay.js';
 import { readScans, storePlace, storeScan, type RoomPlace, type SavedScan } from './storage.js';
 
 function element<T extends HTMLElement>(id: string): T {
   return document.getElementById(id) as T;
+}
+
+type ChosenRoute = { place: RoomPlace; plan: RoutePlan };
+
+function routePlanError(plan: RoutePlan): string | null {
+  if (plan.status === 'no-floor') return 'Із цього скану не вдалося побудувати прохідну підлогу.';
+  if (plan.status === 'no-destination') return 'Біля мітки немає доступної відсканованої підлоги.';
+  return null;
 }
 
 export class RoomView {
@@ -23,6 +33,8 @@ export class RoomView {
   private readonly placeForm = element<HTMLFormElement>('room-place-form');
   private readonly placeName = element<HTMLInputElement>('place-name');
   private readonly addPlaceButton = element<HTMLButtonElement>('room-add-place');
+  private readonly routeControls = element('room-route-controls');
+  private readonly destinationPicker = element<HTMLSelectElement>('room-route-destination');
   private readonly status = element('room-status');
   private readonly confirmScan = element<HTMLButtonElement>('room-confirm-scan');
   private readonly rescanButton = element<HTMLButtonElement>('room-rescan');
@@ -47,6 +59,10 @@ export class RoomView {
   private manuallyScanned = false;
   private floorStatus = '';
   private nextFloorCheckAt = 0;
+  private chosenRoute: ChosenRoute | null = null;
+  private routeOverlay: ReturnType<typeof createRouteOverlay> | null = null;
+  private routeResult: RouteResult | null = null;
+  private routeStart: { cell: number; x: number; z: number } | null = null;
 
   constructor(private readonly mode: 'survey' | 'demo' = 'survey') {
     this.canvas.width = 1024;
@@ -71,6 +87,7 @@ export class RoomView {
     if (storageError) this.status.textContent = 'Деякі збережені локації не вдалося прочитати.';
 
     this.picker.addEventListener('change', () => this.selectSaved());
+    this.destinationPicker.addEventListener('change', () => this.selectDestination());
     if (this.mode === 'demo') {
       this.form.hidden = true;
       return;
@@ -105,6 +122,8 @@ export class RoomView {
       if (this.busy || !this.selected || !('geometry' in this.selected)) return;
       try {
         this.pendingPlaceName = locationName(this.placeName.value);
+        this.destinationPicker.value = '';
+        this.chosenRoute = null;
         this.status.textContent = `«${this.pendingPlaceName}» готове до розміщення. Увійдіть в AR.`;
         element<HTMLButtonElement>('enter-xr').click();
       } catch (error) { this.status.textContent = String(error); }
@@ -120,6 +139,7 @@ export class RoomView {
     this.selected = null;
     this.pendingPlaceName = null;
     this.placeForm.hidden = true;
+    this.refreshDestinations();
     this.picker.value = '';
     this.manuallyScanned = false;
     this.confirmScan.hidden = true;
@@ -150,6 +170,7 @@ export class RoomView {
     this.rescanButton.disabled = this.busy;
     this.placeName.disabled = this.busy;
     this.addPlaceButton.disabled = this.busy;
+    this.destinationPicker.disabled = this.busy;
     if (this.phase === 'active') return;
     this.room.visible = false;
     this.hud.visible = false;
@@ -170,14 +191,14 @@ export class RoomView {
     this.capture = null;
     this.currentSession = null;
     this.localizer.end();
+    this.clearRoute();
   }
 
   attach(world: World, getSnapshot: () => PoseSessionSnapshot, exit: () => void): void {
     world.createTransformEntity(this.room);
+    world.createTransformEntity(this.hud);
     const input = world.input.xr;
-    if (this.mode === 'survey') {
-      world.createTransformEntity(this.hud);
-    } else {
+    if (this.mode === 'demo') {
       for (const pointer of Object.values(input.multiPointers)) {
         pointer.toggleSubPointer('ray', false);
         pointer.toggleSubPointer('touch', false);
@@ -213,6 +234,11 @@ export class RoomView {
         this.localizer.update(frame, reference, snapshot, now);
         const placement = this.localizer.mapTransform;
         this.setPlacement(placement);
+        if (this.chosenRoute) {
+          const hint = this.updateRoute(this.chosenRoute, this.localizer.position(snapshot, now));
+          this.renderHud(hint, snapshot, now);
+          return;
+        }
         if (this.mode === 'demo') return;
         if (this.pendingPlaceName && reference && placement && 'geometry' in this.selected &&
           pads.right?.getButtonDown('xr-standard-trigger')) {
@@ -259,6 +285,7 @@ export class RoomView {
         this.refreshPicker(scan.id);
         this.rescanButton.hidden = false;
         this.placeForm.hidden = false;
+        this.refreshDestinations();
         this.status.textContent = `«${scan.name}» збережено. Можна відкрити її знову.`;
       }, this.manuallyScanned);
       this.manuallyScanned = false;
@@ -288,6 +315,7 @@ export class RoomView {
     this.manuallyScanned = false;
     this.confirmScan.hidden = true;
     this.selected = [...this.scans, ...this.legacy].find(room => room.id === this.picker.value) ?? null;
+    this.refreshDestinations();
     this.rescanButton.hidden = this.mode === 'demo' || !this.selected || !('geometry' in this.selected);
     this.placeForm.hidden = this.rescanButton.hidden;
     if (this.mode === 'demo') {
@@ -298,6 +326,65 @@ export class RoomView {
       this.status.textContent = this.selected
         ? `Обрано «${this.selected.name}». Увійдіть в AR, перебуваючи в цій кімнаті.`
         : 'Створіть нову локацію або виберіть збережену.';
+    }
+  }
+
+  private refreshDestinations(): void {
+    const places = this.selected && 'geometry' in this.selected ? this.selected.places ?? [] : [];
+    this.chosenRoute = null;
+    this.destinationPicker.replaceChildren(new Option('Без маршруту', ''));
+    for (const place of places) this.destinationPicker.add(new Option(place.name, place.id));
+    this.destinationPicker.value = '';
+    this.routeControls.hidden = places.length === 0;
+  }
+
+  private selectDestination(): void {
+    if (this.busy || !this.selected || !('geometry' in this.selected)) return;
+    const place = this.selected.places?.find(place => place.id === this.destinationPicker.value);
+    this.chosenRoute = place ? { place, plan: planRoomRoute(this.selected.geometry, place) } : null;
+    if (this.chosenRoute) {
+      this.pendingPlaceName = null;
+      const hint = routePlanError(this.chosenRoute.plan) ?? 'Увійдіть в AR, щоб почати маршрут.';
+      this.status.textContent = `Ціль — «${this.chosenRoute.place.name}». ${hint}`;
+    } else {
+      this.status.textContent = `Обрано «${this.selected.name}». Увійдіть в AR, перебуваючи в цій кімнаті.`;
+    }
+  }
+
+  private updateRoute({ place, plan }: ChosenRoute, position: { x: number; z: number } | null): string {
+    const title = `До «${place.name}»`;
+    const exit = 'A або X — вийти.';
+    if (!position) {
+      this.removeRouteOverlay();
+      this.routeStart = null;
+      const hint = this.localizer.state === 'manual-required'
+        ? 'Просторовий якір не відстежується. Переконайтеся, що ви в цій кімнаті, й озирніться.'
+        : 'Відновлюю прив’язку до кімнати…';
+      return `${hint} ${exit}`;
+    }
+    if (plan.status !== 'ready') return `${title}. ${routePlanError(plan)} ${exit}`;
+    if (this.routeResult?.status === 'arrived') return `Ви біля місця «${place.name}». ${exit}`;
+
+    const cell = plan.planner.cellAt(position);
+    const previous = this.routeStart;
+    let result = this.routeResult;
+    const nearArrival = result?.status === 'walking' && result.meters < 0.45;
+    if (!result || !previous || previous.cell !== cell ||
+      (nearArrival && Math.hypot(position.x - previous.x, position.z - previous.z) >= 0.035)) {
+      this.routeStart = { ...position, cell };
+      result = plan.planner.from(position);
+      this.routeResult = result;
+      this.removeRouteOverlay();
+      if (result.status === 'walking') {
+        this.routeOverlay = createRouteOverlay(result.points);
+        this.room.add(this.routeOverlay);
+      }
+    }
+    switch (result.status) {
+      case 'walking': return `${title} ≈ ${result.meters.toFixed(1)} м. Слідуйте за стрілками. ${exit}`;
+      case 'arrived': return `Ви біля місця «${place.name}». ${exit}`;
+      case 'outside-floor': return `${title}. Перейдіть на відкриту відскановану підлогу. ${exit}`;
+      case 'no-path': return `${title}. Із цієї позиції прохід не знайдено. ${exit}`;
     }
   }
 
@@ -316,6 +403,7 @@ export class RoomView {
       this.pendingPlaceName = null;
       this.placeName.value = '';
       this.renderPlaces(saved.scan.places ?? []);
+      this.refreshDestinations();
       return `«${name}» збережено.`;
     } catch (error) {
       return `Помилка додавання місця: ${error instanceof Error ? error.message : String(error)}`;
@@ -420,6 +508,7 @@ export class RoomView {
   }
 
   private clearRoom(): void {
+    this.clearRoute();
     for (const child of [...this.room.children]) {
       this.room.remove(child);
       if (child instanceof Mesh || child instanceof LineSegments) {
@@ -431,6 +520,20 @@ export class RoomView {
       }
     }
     this.surfaceGeometry = null;
+  }
+
+  private removeRouteOverlay(): void {
+    if (!this.routeOverlay) return;
+    this.room.remove(this.routeOverlay);
+    this.routeOverlay.geometry.dispose();
+    this.routeOverlay.material.dispose();
+    this.routeOverlay = null;
+  }
+
+  private clearRoute(): void {
+    this.removeRouteOverlay();
+    this.routeResult = null;
+    this.routeStart = null;
   }
 
   dispose(): void {

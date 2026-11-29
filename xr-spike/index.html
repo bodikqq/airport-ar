@@ -50,6 +50,14 @@
                 <button id="room-add-place" type="submit" class="secondary">Додати місце в AR</button>
               </div>
             </form>
+            <div id="room-route-controls" hidden>
+              <label for="room-route-destination">Куди прокласти маршрут</label>
+              <div class="location-row">
+                <select id="room-route-destination">
+                  <option value="">Без маршруту</option>
+                </select>
+              </div>
+            </div>
             <p id="room-status" aria-live="polite">Створіть нову локацію або виберіть збережену.</p>
             <button id="room-confirm-scan" type="button" class="secondary" hidden>Я завершив нове сканування в Quest</button>
           </section>

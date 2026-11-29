@@ -11,6 +11,12 @@ export interface RoomGeometry {
   surfaces: number;
 }
 
+export function isFloorTriangle(a: number, b: number, c: number): boolean {
+  const low = Math.min(a, b, c);
+  const high = Math.max(a, b, c);
+  return low >= -0.15 && high <= 0.15 && high - low <= 0.1;
+}
+
 export function surfaceVersions(frame: XRFrame): Map<XRPlane | XRMesh, number> {
   const versions = new Map<XRPlane | XRMesh, number>();
   try {
@@ -27,9 +33,7 @@ export function scannedFloorContains(geometry: RoomGeometry, x: number, z: numbe
   const v = geometry.vertices;
   for (let t = 0; t < geometry.indices.length; t += 3) {
     const a = geometry.indices[t] * 3, b = geometry.indices[t + 1] * 3, c = geometry.indices[t + 2] * 3;
-    const low = Math.min(v[a + 1], v[b + 1], v[c + 1]);
-    const high = Math.max(v[a + 1], v[b + 1], v[c + 1]);
-    if (low < -0.15 || high > 0.15 || high - low > 0.1) continue;
+    if (!isFloorTriangle(v[a + 1], v[b + 1], v[c + 1])) continue;
     const abx = v[b] - v[a], abz = v[b + 2] - v[a + 2];
     const acx = v[c] - v[a], acz = v[c + 2] - v[a + 2];
     const area = abx * acz - abz * acx;

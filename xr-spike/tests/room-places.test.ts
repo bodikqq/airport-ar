@@ -1,5 +1,5 @@
 import type { World } from '@iwsdk/core';
-import { Group, Matrix4, Sprite, Vector3, type Object3D } from 'three';
+import { Group, Matrix4, Mesh, Sprite, Vector3, type Object3D } from 'three';
 import { afterEach, expect, it, vi } from 'vitest';
 import { RoomView } from '../src/room/view.js';
 import { readScans, storePlace, storeScan, type SavedScan } from '../src/room/storage.js';
@@ -65,12 +65,13 @@ function mount(anchorPose: Matrix4, mode: 'survey' | 'demo' = 'survey') {
     emulatedPosition: false,
   };
   let headTracked = true;
+  const head = new Vector3(10, 1.6, 20);
   const trackedAnchors = new Set([anchor]);
   const frame = {
     session,
     trackedAnchors,
     getViewerPose: () => headTracked ? {
-      transform: rigidPose(new Matrix4().makeTranslation(10, 1.6, 20)), emulatedPosition: false,
+      transform: rigidPose(new Matrix4().setPosition(head)), emulatedPosition: false,
     } : null,
     getPose: (space: XRSpace) => space === gripSpace ? controllerPose : { transform: rigidPose(anchorPose) },
   } as unknown as XRFrame;
@@ -102,7 +103,7 @@ function mount(anchorPose: Matrix4, mode: 'survey' | 'demo' = 'survey') {
   view.attach(world as unknown as World, () => adapter.getSnapshot(), vi.fn());
   let started = false;
   return {
-    element, view, room: entities[0], entities, controllerPose, session, reference, anchor, trackedAnchors, pointer, visual,
+    element, view, room: entities[0], entities, controllerPose, session, reference, anchor, trackedAnchors, pointer, visual, head,
     dispose() { unsubscribe(); view.dispose(); runtime.dispose(); },
     tick(pressed = false, hasHeadPose = true) {
       if (!started) {
@@ -242,13 +243,68 @@ it('opens only saved rooms in demo mode and renders only the stored destination 
   await Promise.resolve();
   demo.tick(true);
   expect(demo.room.visible).toBe(true);
-  expect(demo.entities).toEqual([expect.any(Group)]);
+  expect(demo.entities).toEqual([expect.any(Group), expect.any(Sprite)]);
+  expect(demo.entities[1].visible).toBe(false);
   expect(demo.room.children).toEqual([expect.any(Sprite)]);
   expect(demo.room.children[0].name).toBe(place.id);
   expect(demo.pointer.toggleSubPointer).toHaveBeenCalledWith('ray', false);
   expect(demo.visual.toggle).toHaveBeenCalledWith(false);
   expect(readScans(storage, ORIGIN)[0].places).toEqual([place]);
   demo.dispose();
+});
+
+it('routes to a selected mark after anchoring, follows headset movement and clears the overlay on tracking loss and arrival', async () => {
+  const storage = memoryStorage();
+  vi.stubGlobal('location', { origin: ORIGIN });
+  vi.stubGlobal('localStorage', storage);
+  const place = { id: 'gate-a1', name: 'Gate A1', x: 5, y: 1, z: 1 };
+  storeScan(storage, {
+    ...scan,
+    places: [place],
+    geometry: {
+      vertices: [0, 0, 0, 6, 0, 0, 6, 0, 5, 0, 0, 5, 3, 0, 0, 3, 2.4, 0, 3, 2.4, 3.25, 3, 0, 3.25],
+      indices: [0, 1, 2, 0, 2, 3, 4, 5, 6, 4, 6, 7], surfaces: 2,
+    },
+  }, ORIGIN);
+  const anchorPose = new Matrix4().makeRotationY(Math.PI / 2).setPosition(-3, 0, 8);
+  const mounted = mount(anchorPose, 'demo');
+  const moveTo = (x: number, z: number) => mounted.head.set(x + 1, 1.6, z).applyMatrix4(anchorPose);
+  const overlay = () => mounted.room.getObjectByName('room-route');
+  const destination = mounted.element('room-route-destination');
+  expect(mounted.element('room-route-controls').hidden).toBe(false);
+  destination.value = place.id;
+  destination.dispatchEvent(new Event('change'));
+  expect(mounted.element('room-status').textContent).toContain('Gate A1');
+
+  moveTo(1, 1);
+  mounted.tick();
+  expect(destination.disabled).toBe(true);
+  expect(overlay()).toBeUndefined();
+  await Promise.resolve();
+  mounted.tick();
+  const originalRoute = overlay();
+  expect(originalRoute).toBeInstanceOf(Mesh);
+  expect(originalRoute?.parent).toBe(mounted.room);
+  expect(mounted.entities[1].visible).toBe(true);
+
+  moveTo(4, 3.75);
+  mounted.tick();
+  expect(overlay()).toBeInstanceOf(Mesh);
+  expect(overlay()).not.toBe(originalRoute);
+  mounted.tick(false, false);
+  expect(overlay()).toBeUndefined();
+  expect(mounted.room.visible).toBe(false);
+  mounted.tick();
+  expect(overlay()).toBeInstanceOf(Mesh);
+
+  moveTo(place.x, place.z);
+  mounted.tick();
+  expect(overlay()).toBeUndefined();
+  expect(mounted.room.getObjectByName(place.id)).toBeInstanceOf(Sprite);
+  mounted.session.dispatchEvent(new Event('end'));
+  expect(destination.disabled).toBe(false);
+  expect(mounted.entities[1].visible).toBe(false);
+  mounted.dispose();
 });
 
 it('keeps markers added before a stale rescan finishes and rejects writes against the replaced anchor', () => {
