@@ -24,6 +24,8 @@ import {
   validateSource,
   validateSourceV11,
   validateSourceWhitelist,
+  validateUserDocument,
+  validateUserDocumentRequest,
 } from "./index.js";
 import type { CalibratedMapPosition, NavigationMap } from "./types.js";
 
@@ -179,6 +181,20 @@ describe("source provenance v1.1", () => {
       validateSourceV11({ ...source, dataNature: "realtime" }).valid,
     ).toBe(false);
   });
+
+  it("accepts a user-provided source only with an unverified note", () => {
+    const userSource = {
+      ...source,
+      type: "user_provided" as const,
+      label: "Notes added by the passenger",
+      url: undefined,
+      checkedDate: "2026-11-29",
+      notes: "Added by the user; not verified by the project.",
+    };
+    expect(validateSourceV11(userSource).valid).toBe(true);
+    const { notes: _notes, ...withoutNote } = userSource;
+    expect(validateSourceV11(withoutNote).valid).toBe(false);
+  });
 });
 
 describe("source whitelist v1.1", () => {
@@ -189,6 +205,8 @@ describe("source whitelist v1.1", () => {
     expect(result.value?.counts.approved).toBe(2);
     expect(result.value?.counts.excluded).toBe(1);
     expect(result.value?.liveProviders[0].enabled).toBe(false);
+    expect(result.value?.userDocuments.enabled).toBe(false);
+    expect(result.value?.userAddedDocuments).toEqual([]);
   });
 
   it("rejects an unknown retrieval status and leaked archive path", () => {
@@ -203,6 +221,41 @@ describe("source whitelist v1.1", () => {
     };
     leaked.sources[0].archive_path = "docs/research/private.pdf";
     expect(validateSourceWhitelist(leaked).valid).toBe(false);
+  });
+});
+
+describe("user document v1.1", () => {
+  const document = {
+    id: "user-abc123def456",
+    title: "Passenger notes",
+    publisher: null,
+    url: null,
+    language: "en",
+    addedAt: "2026-11-29T09:00:00Z",
+    chunkCount: 2,
+    verified: false as const,
+  };
+
+  it("accepts a summary and a bounded add request", () => {
+    expect(validateUserDocument(document).valid).toBe(true);
+    expect(
+      validateUserDocumentRequest({
+        title: "Passenger notes",
+        text: "A short note.",
+      }).valid,
+    ).toBe(true);
+  });
+
+  it("rejects a verified summary and oversized request", () => {
+    expect(
+      validateUserDocument({ ...document, verified: true }).valid,
+    ).toBe(false);
+    expect(
+      validateUserDocumentRequest({
+        title: "Too large",
+        text: "x".repeat(300001),
+      }).valid,
+    ).toBe(false);
   });
 });
 

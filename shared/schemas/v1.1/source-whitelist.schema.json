@@ -8,7 +8,9 @@
     "generatedAt",
     "counts",
     "sources",
-    "liveProviders"
+    "liveProviders",
+    "userDocuments",
+    "userAddedDocuments"
   ],
   "properties": {
     "contractVersion": {
@@ -176,6 +178,34 @@
           }
         },
         "additionalProperties": false
+      }
+    },
+    "userDocuments": {
+      "type": "object",
+      "required": [
+        "enabled",
+        "maxDocuments",
+        "maxChars"
+      ],
+      "properties": {
+        "enabled": {
+          "type": "boolean"
+        },
+        "maxDocuments": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "maxChars": {
+          "type": "integer",
+          "minimum": 1
+        }
+      },
+      "additionalProperties": false
+    },
+    "userAddedDocuments": {
+      "type": "array",
+      "items": {
+        "$ref": "./user-document.schema.json"
       }
     }
   },

@@ -44,5 +44,11 @@
       "lastSuccessfulFetchAt": null,
       "enabled": false
     }
-  ]
+  ],
+  "userDocuments": {
+    "enabled": false,
+    "maxDocuments": 20,
+    "maxChars": 300000
+  },
+  "userAddedDocuments": []
 }

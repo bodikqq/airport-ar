@@ -5,7 +5,11 @@ export type ContractVersion =
   | typeof CONTRACT_VERSION
   | typeof CHAT_RESPONSE_CONTRACT_VERSION;
 export type RetrievalStatus = "full" | "partial" | "unavailable";
-export type SourceType = "synthetic" | "official" | "computed";
+export type SourceType =
+  | "synthetic"
+  | "official"
+  | "computed"
+  | "user_provided";
 export type DataNature = "live" | "synthetic" | "static";
 export type FlightDirection = "arrivals" | "departures";
 export type LiveFlightBoardStatus = "ok" | "empty" | "unavailable";
@@ -269,6 +273,31 @@ export interface LiveDataProvider {
   enabled: boolean;
 }
 
+export interface UserDocumentSummary {
+  id: string;
+  title: string;
+  publisher: string | null;
+  url: string | null;
+  language: string | null;
+  addedAt: string;
+  chunkCount: number;
+  verified: false;
+}
+
+export interface UserDocumentRequest {
+  title: string;
+  publisher?: string;
+  url?: string;
+  language?: string;
+  text: string;
+}
+
+export interface UserDocumentSettings {
+  enabled: boolean;
+  maxDocuments: number;
+  maxChars: number;
+}
+
 export interface SourceWhitelistCounts {
   totalInRegistry: number;
   approved: number;
@@ -282,6 +311,8 @@ export interface SourceWhitelistResponse {
   counts: SourceWhitelistCounts;
   sources: WhitelistSource[];
   liveProviders: LiveDataProvider[];
+  userDocuments: UserDocumentSettings;
+  userAddedDocuments: UserDocumentSummary[];
 }
 
 export interface LiveFlightRecord {
