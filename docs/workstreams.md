@@ -9,9 +9,9 @@ team approval, hardware validation, provider selection, or deployment readiness.
 | Area | Current deliverable | Downstream owner/status |
 | --- | --- | --- |
 | Foundation | Shared contracts, web/API skeleton, fixtures, docs, checks | Issue #2; review pending |
-| Quest runtime and passthrough | Runtime-neutral adapter interface only | Unassigned; issue #3 pending |
-| Floor survey and map | Illustrative fixture graph only | Unassigned; issue #4 pending |
-| Calibration | Calibrated-position contract and fixture only | Unassigned; issue #5 pending |
+| Quest runtime and passthrough | IWSDK 1.1.0 spike, bounded startup loader, HTTPS bundled demo; 161 runtime/survey/anchor/location/boot tests | Issue #3: basic Quest smoke test user-reported; full validation and foundation integration pending |
+| Floor survey and map | Named Quest room scans at `/`, native Space Setup geometry, and anchor-based restore | Issue #4: software implemented; real measured map, device test and independent physical review pending; see [protocol](floor-survey.md) |
+| Calibration | Persistent anchor restore, map-relative transform, explicit manual A/B fallback and pose-validity gate in spike | Issue #5: device drift/restore evidence, independent C verification and full navigation integration pending |
 | Graph routing | Route contract and semantic checks only | Unassigned; issue #6 pending |
 | Navigation lifecycle and progress | Route state shape only | Unassigned; issue #7 pending |
 | XR route rendering | No implementation | Unassigned; issue #8 pending |
@@ -33,10 +33,10 @@ outside the assistant and do not emit free-form route coordinates.
 
 | Decision | Tracking issue | Status |
 | --- | --- | --- |
-| Confirm IWSDK/WebXR runtime pin and Quest browser behavior | #3 | Pending; no device verification recorded |
-| Confirm secure-context and LAN/headset access path | #3 and #13 | Pending; plain HTTP localhost is desktop-only |
-| Capture floor survey data and select safe waypoints; preferred approach is guided walking with waypoint marking on Quest | #4 | Pending; not implemented, and a hand-drawn map is not required |
-| Choose and validate calibration transform/checkpoint tolerance | #5 | Pending; fixture is not a measured calibration |
+| Confirm IWSDK/WebXR runtime pin and Quest browser behavior | #3 | IWSDK 1.1.0 pinned; basic Quest AR/passthrough/marker test user-reported; exact Browser/OS versions and remaining checks pending |
+| Confirm secure-context and LAN/headset access path | #3 and #13 | Local HTTPS LAN launch user-reported for xr-spike; deployment remains pending |
+| Capture floor survey data and select safe waypoints using guided walking on Quest | #4 | The demo uses Quest Space Setup. The reviewed navigation graph and its independent physical verification remain separate. |
+| Validate anchor relocalization and manual A/B calibration/checkpoint tolerance | #5 | Native WebXR implementation and 0.25 m demo threshold exist; physical restore/drift and C validation pending |
 | Implement graph routing and confirm directed reachability and one-way edge semantics | #6 | Pending; v1 connectivity is weak only |
 | Implement navigation lifecycle, progress, and arrival behavior | #7 | Pending; only route shape exists |
 | Implement XR route rendering | #8 | Pending; no XR rendering exists |
@@ -60,7 +60,8 @@ outside the assistant and do not emit free-form route coordinates.
 - Floor surveying and map creation (#4) and calibration (#5) can begin
   independently, but must not relabel illustrative fixture geometry as
   measured. The preferred survey approach is guided walking with waypoint
-  marking on Quest; that workflow is not yet implemented.
+  marking on Quest; that workflow is implemented in the spike, with physical
+  validation and reviewed geometry still pending.
 - Provider work can begin independently, but credentials remain backend-only
   and must not enter the browser bundle or repository.
 

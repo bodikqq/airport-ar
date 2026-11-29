@@ -1,9 +1,10 @@
 # AeroLens
 
 AeroLens is a web-first airport assistant foundation for the TELIT Hackathon
-"Ask the Airport" challenge. This repository currently implements issue #2:
-the runnable web/API skeleton, versioned shared contracts, deterministic mock
-assistant, illustrative fixtures, and local verification commands.
+"Ask the Airport" challenge. The repository includes the issue #2 web/API
+foundation, shared contracts and mock assistant, plus a standalone Quest runtime,
+guided floor survey and persistent-anchor relocalization. Physical survey and
+anchor accuracy validation remain pending.
 
 The fixture map is synthetic and illustrative. It is not a measured floor plan
 and must not be used for physical navigation.
@@ -41,8 +42,55 @@ python3 -m venv .venv
 
 Copy `.env.example` to a local `.env` only when you need to change local
 settings. The example contains empty backend-only placeholders, not usable
-credentials. Never expose provider credentials through `VITE_*` variables.
-No `.env` file is required for the default mock mode.
+credentials. Never expose provider credentials through `VITE_*` variables; the
+Vite dev server only reads `AEROLENS_API_PROXY_TARGET` at build/serve time and
+none of these values reach the browser bundle.
+
+No `.env` file is required. `AEROLENS_MODE=mock` is the zero-credential
+default: the API answers from the deterministic mock assistant and never calls
+an LLM.
+
+### Live mode
+
+To call a real LLM, create a local `.env` (never committed) at the repository
+root and set:
+
+| Variable | Purpose |
+| --- | --- |
+| `AEROLENS_MODE=live` | Switches the backend to the live provider. |
+| `AEROLENS_LLM_PROVIDER` | `perun` (default), `openai`, or `openai-compatible`. |
+| `AEROLENS_LLM_BASE_URL` | OpenAI-compatible base URL, e.g. `https://api.telit-hackathon2026.com/v1`. |
+| `AEROLENS_LLM_MODEL` | Model name, e.g. `deepseek-v4.1-flash`. |
+| `AEROLENS_LLM_API_KEY` | Provider key. Falls back to `PERUN_API_KEY` when unset. |
+| `AEROLENS_LLM_TIMEOUT_SECONDS` | Per-request provider timeout, default `20`. |
+| `AEROLENS_CORS_ORIGINS` | Comma-separated extra CORS origins. Empty adds no CORS middleware; the Vite dev proxy keeps browser calls same-origin. |
+
+Restart Uvicorn after changing `.env`. Verify with
+`GET /api/v1/health`, whose `mode` field must read `live`. A missing key makes
+live chat fail with a structured `503`; the deterministic mock path is
+untouched.
+
+POSIX shell:
+
+```sh
+AEROLENS_MODE=live \
+AEROLENS_LLM_PROVIDER=perun \
+AEROLENS_LLM_BASE_URL=https://api.telit-hackathon2026.com/v1 \
+AEROLENS_LLM_MODEL=deepseek-v4.1-flash \
+AEROLENS_LLM_API_KEY=... \
+npm run dev:api
+```
+
+PowerShell:
+
+```powershell
+$env:AEROLENS_MODE = "live"
+$env:AEROLENS_LLM_PROVIDER = "perun"
+$env:AEROLENS_LLM_BASE_URL = "https://api.telit-hackathon2026.com/v1"
+$env:AEROLENS_LLM_MODEL = "deepseek-v4.1-flash"
+$env:AEROLENS_LLM_API_KEY = "..."
+npm run dev:api
+```
 
 ## Run
 
@@ -75,6 +123,40 @@ verified HTTPS path from the #3 Quest runtime/passthrough work and an HTTPS
 deployment with a same-origin reverse proxy to `/api` from #13. No ready-made
 tunnel or headset URL is claimed here.
 
+## Quest 3 Runtime Spike
+
+The isolated [xr-spike](xr-spike/README.md) pins IWSDK 1.1.0 and provides an
+HTTPS scene with a floor marker, pose/session adapter, recovery UI, and microphone
+permission check. It has its own package and lockfile:
+
+```sh
+npm ci
+cd xr-spike
+npm ci
+npm run demo
+```
+
+Open the printed HTTPS Network URL in Meta Quest Browser. Basic AR entry,
+passthrough, marker visibility, and stability during head turns were confirmed
+by the user on 2026-11-28. Exact device versions, diagnostic values, measured
+drift, and the remaining device checks are tracked in
+[docs/quest3-runtime-validation.md](docs/quest3-runtime-validation.md).
+
+The room demo at `https://<LAN_IP>:8081/` captures geometry from Quest Space Setup
+and saves named locations with persistent anchors. Select an existing location
+and enter AR to restore its saved geometry. Runtime diagnostics are available
+at `/?runtime=1`. See the [Quest room scanning instructions](docs/floor-survey.md).
+
+The xr-spike HTTPS dev server (`npm run dev` in `xr-spike`) proxies same-origin
+`/api` to FastAPI, mirroring `web/vite.config.ts`. The target comes from
+`AEROLENS_API_PROXY_TARGET` (loaded from the repository-root env, default
+`http://127.0.0.1:8000`) and stays in the server config only. This lets a Quest
+headset or any HTTPS browser on the LAN exercise API/chat calls from an HTTPS
+origin instead of a blocked plain-HTTP request. Start FastAPI first, then open
+the printed HTTPS Network URL and request `/api/v1/health`.
+
+Integration with the foundation web client remains separate.
+
 ## Checks
 
 JavaScript and public-build checks:
@@ -87,6 +169,8 @@ That command runs shared/web TypeScript checks, Vitest, the Vite build, and the
 public-output scanner. The scanner fails if `web/dist` is missing or contains
 specific private configuration or credential markers. It does not use the
 network.
+
+For the isolated Quest spike, run `npm --prefix xr-spike run check`.
 
 Backend tests:
 
@@ -105,13 +189,14 @@ Health:
 Invoke-RestMethod http://127.0.0.1:8000/api/v1/health
 ```
 
-Mock chat:
+Mock chat (PowerShell):
 
 ```powershell
 $body = @{
   contractVersion = "1.0.0"
   message = "Where is Gate A1?"
-} | ConvertTo-Json
+  context = @{ conversationId = "demo-web-0001" }
+} | ConvertTo-Json -Depth 4
 
 Invoke-RestMethod `
   -Method Post `
@@ -119,6 +204,24 @@ Invoke-RestMethod `
   -ContentType "application/json" `
   -Body $body
 ```
+
+The same request in `curl` (works for both `mock` and `live` modes):
+
+```sh
+curl -s http://127.0.0.1:8000/api/v1/assistant/chat \
+  -H 'Content-Type: application/json' \
+  -d '{
+    "contractVersion": "1.0.0",
+    "message": "And what gate does the next flight leave from?",
+    "context": { "conversationId": "demo-web-0001" }
+  }'
+```
+
+`context.conversationId` must match `^[a-z0-9][a-z0-9._-]{1,63}$` and is
+optional. Reuse one id across turns so a live provider keeps prior turns; the
+web client generates a fresh `web-…` id per page load. In live mode the
+response `mode` is `live`; the mock assistant ignores the id but still accepts
+it.
 
 The assistant is intentionally small and deterministic. It resolves demo
 destination aliases, `STOP_NAVIGATION`, and the seeded `DEMO-100` flight when no
@@ -173,7 +276,8 @@ Before parallel implementation starts:
    Quest.
 4. Replace illustrative geometry only after the #4 floor survey/map and #5
    calibration work has measured, reviewed data. The preferred mapping approach
-   is guided walking with waypoint marking on Quest; it is not implemented, and
-   a hand-drawn map is not required.
+   is the implemented guided walking mode with waypoint marking on Quest;
+   physical device validation and a measured map are pending. An annotated SVG
+   is generated from captured points; a hand-drawn map is not required.
 5. Confirm #13 deployment and HTTPS reverse-proxy details before advertising a
    headset URL.

@@ -54,6 +54,26 @@ function setApiStatus(message: string, state: "ok" | "fixture" | "error"): void 
   dataStatus?.setAttribute("data-state", state);
 }
 
+function createConversationId(): string {
+  const randomUuid = globalThis.crypto?.randomUUID;
+  if (typeof randomUuid === "function") {
+    return `web-${randomUuid.call(globalThis.crypto).toLowerCase().slice(0, 12)}`;
+  }
+  return `web-${Math.random().toString(36).slice(2, 14).padEnd(12, "0")}`;
+}
+
+// One conversation per page load keeps multi-turn assistant context stable.
+const conversationId = createConversationId();
+
+// Reported by /health; drives the status badge wording without naming providers.
+let backendMode: "mock" | "live" | undefined;
+
+function connectedStatusText(): string {
+  return backendMode === "live"
+    ? "Local API connected (live mode)"
+    : "Local API connected";
+}
+
 function renderMap(map: NavigationMap): void {
   activeMap = map;
   destinationCount.textContent = `${map.destinations.length} places`;
@@ -124,7 +144,10 @@ function setLoading(isLoading: boolean): void {
     requestState.replaceChildren();
     const loading = document.createElement("span");
     loading.className = "loading-state";
-    loading.textContent = "Waiting for the mock API";
+    loading.textContent =
+      backendMode === "live"
+        ? "Waiting for the live API"
+        : "Waiting for the mock API";
     requestState.append(loading);
   }
 }
@@ -150,7 +173,11 @@ function renderResponse(
   notice?: string,
 ): void {
   responseOrigin.textContent =
-    origin === "api" ? "Mock API response" : "Bundled fixture fallback";
+    origin === "api"
+      ? response.mode === "live"
+        ? "Live API response"
+        : "Mock API response"
+      : "Bundled fixture fallback";
   responseMode.textContent = origin === "api" ? response.mode : "fixture";
   responseMessage.textContent =
     notice === undefined ? response.message : `${notice} ${response.message}`;
@@ -262,10 +289,11 @@ async function initialize(): Promise<void> {
   setApiStatus("Loading map from local API", "fixture");
 
   try {
-    await getHealth();
+    const health = await getHealth();
+    backendMode = health.mode;
     const remoteMap = await getMap();
     renderMap(remoteMap);
-    setApiStatus("Local API connected", "ok");
+    setApiStatus(connectedStatusText(), "ok");
   } catch {
     setApiStatus("API offline; showing bundled fixtures", "error");
   }
@@ -282,9 +310,9 @@ chatForm.addEventListener("submit", async (event) => {
 
   setLoading(true);
   try {
-    const response = await sendChat(message);
+    const response = await sendChat(message, undefined, { conversationId });
     renderResponse(response, "api");
-    setApiStatus("Local API connected", "ok");
+    setApiStatus(connectedStatusText(), "ok");
   } catch (error) {
     if (error instanceof ApiClientError && error.kind === "network") {
       const fallback = validateChatResponse(bundledChatFixture);

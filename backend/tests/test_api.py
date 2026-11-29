@@ -5,13 +5,27 @@ import json
 from pathlib import Path
 import re
 
+import httpx
+import pytest
 from fastapi.testclient import TestClient
 
+import app.main as main_module
 from app.contracts import CONTRACT_VERSION, validate_contract
+from app.llm_provider import clear_conversation_history
 from app.main import app
 
 
 client = TestClient(app)
+TEST_API_KEY = "sk-test-secret-1234567890"
+
+
+@pytest.fixture(autouse=True)
+def reset_conversation_history() -> None:
+    clear_conversation_history()
+    yield
+    clear_conversation_history()
+
+
 FIXTURES = Path(__file__).resolve().parents[2] / "shared" / "fixtures" / "v1"
 
 
@@ -367,3 +381,393 @@ def test_public_responses_do_not_contain_secret_material() -> None:
     assert "apikey" not in lowered
     assert "authorization" not in lowered
     assert re.search(r"\bsk-[A-Za-z0-9_-]{8,}", serialized) is None
+
+
+def completion_message(message: dict) -> httpx.Response:
+    return httpx.Response(
+        200,
+        json={"choices": [{"index": 0, "message": message}]},
+    )
+
+
+def tool_call_message(*calls: tuple[str, dict]) -> dict:
+    return {
+        "role": "assistant",
+        "content": None,
+        "tool_calls": [
+            {
+                "id": f"call_{index}",
+                "type": "function",
+                "function": {
+                    "name": name,
+                    "arguments": json.dumps(arguments),
+                },
+            }
+            for index, (name, arguments) in enumerate(calls, start=1)
+        ],
+    }
+
+
+def post_chat(
+    message: str,
+    context: dict | None = None,
+) -> httpx.Response:
+    body: dict = {
+        "contractVersion": CONTRACT_VERSION,
+        "message": message,
+    }
+    if context is not None:
+        body["context"] = context
+    return client.post("/api/v1/assistant/chat", json=body)
+
+
+def enable_live(monkeypatch, handler) -> httpx.Client:
+    http_client = httpx.Client(transport=httpx.MockTransport(handler))
+    original = main_module.live_chat_response
+
+    def live_with_transport(**kwargs):
+        return original(**kwargs, http_client=http_client)
+
+    monkeypatch.setenv("AEROLENS_LLM_API_KEY", TEST_API_KEY)
+    monkeypatch.setenv("AEROLENS_LLM_PROVIDER", "perun")
+    monkeypatch.setenv("AEROLENS_LLM_MAX_TOOL_ITERATIONS", "8")
+    monkeypatch.setattr(main_module, "MODE", "live")
+    monkeypatch.setattr(main_module, "live_chat_response", live_with_transport)
+    return http_client
+
+
+def assert_structured_error(
+    response: httpx.Response,
+    status_code: int,
+) -> dict:
+    assert response.status_code == status_code
+    payload = response.json()
+    assert validate_contract("error", payload) == []
+    assert payload["error"]["code"] == "INTERNAL_ERROR"
+    assert response.headers["content-type"].startswith("application/json")
+    lowered = response.text.lower()
+    assert TEST_API_KEY not in response.text
+    assert "authorization" not in lowered
+    assert "traceback" not in lowered
+    return payload
+
+
+def test_live_health_reports_live_mode(monkeypatch) -> None:
+    monkeypatch.setattr(main_module, "MODE", "live")
+
+    response = client.get("/api/v1/health")
+
+    assert response.status_code == 200
+    payload = response.json()
+    assert validate_contract("health", payload) == []
+    assert payload["mode"] == "live"
+
+
+def test_live_chat_runs_multi_step_tool_calls(monkeypatch) -> None:
+    requests: list[dict] = []
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        requests.append(json.loads(request.content))
+        if len(requests) == 1:
+            return completion_message(
+                tool_call_message(
+                    ("find_destination", {"query": "Gate A1"})
+                )
+            )
+        if len(requests) == 2:
+            return completion_message(
+                tool_call_message(
+                    ("start_navigation", {"destination_id": "gate-a1"})
+                )
+            )
+        return completion_message(
+            {
+                "role": "assistant",
+                "content": (
+                    "Gate A1 is on the demo map; the navigation request is "
+                    "ready for client-side validation."
+                ),
+            }
+        )
+
+    http_client = enable_live(monkeypatch, handler)
+    try:
+        response = post_chat("Where is Gate A1?")
+    finally:
+        http_client.close()
+
+    assert response.status_code == 200
+    payload = response.json()
+    assert validate_contract("chat-response", payload) == []
+    assert payload["mode"] == "live"
+    assert payload["actions"] == [
+        {"type": "START_NAVIGATION", "destinationId": "gate-a1"}
+    ]
+    source_ids = [source["id"] for source in payload["sources"]]
+    assert source_ids
+    assert len(source_ids) == len(set(source_ids))
+    assert all(source["synthetic"] is True for source in payload["sources"])
+
+    assert len(requests) == 3
+    assert requests[0]["messages"][-1] == {
+        "role": "user",
+        "content": "Where is Gate A1?",
+    }
+    assert [
+        message["role"] for message in requests[1]["messages"][-2:]
+    ] == ["assistant", "tool"]
+    assert [
+        call["function"]["name"]
+        for call in requests[1]["messages"][-2]["tool_calls"]
+    ] == ["find_destination"]
+    assert [
+        call["function"]["name"]
+        for call in requests[2]["messages"][-2]["tool_calls"]
+    ] == ["start_navigation"]
+    assert json.loads(requests[2]["messages"][-1]["content"])["accepted"] is True
+
+
+def test_live_chat_preserves_history_per_conversation(monkeypatch) -> None:
+    requests: list[dict] = []
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        requests.append(json.loads(request.content))
+        return completion_message(
+            {
+                "role": "assistant",
+                "content": f"live reply {len(requests)}",
+            }
+        )
+
+    http_client = enable_live(monkeypatch, handler)
+    try:
+        first = post_chat(
+            "Where is Gate A1?",
+            {"conversationId": "conv-history"},
+        )
+        second = post_chat(
+            "Take me to the pharmacy",
+            {"conversationId": "conv-history"},
+        )
+        no_context = post_chat("Take me to the pharmacy")
+        other = post_chat(
+            "Take me to the pharmacy",
+            {"conversationId": "conv-other"},
+        )
+    finally:
+        http_client.close()
+
+    assert first.status_code == 200
+    assert second.status_code == 200
+    assert no_context.status_code == 200
+    assert other.status_code == 200
+
+    second_contents = [
+        message.get("content") for message in requests[1]["messages"]
+    ]
+    assert "Where is Gate A1?" in second_contents
+    assert "live reply 1" in second_contents
+    assert requests[1]["messages"][-1] == {
+        "role": "user",
+        "content": "Take me to the pharmacy",
+    }
+
+    for unrelated in (requests[2], requests[3]):
+        contents = [message.get("content") for message in unrelated["messages"]]
+        assert "Where is Gate A1?" not in contents
+        assert "live reply 1" not in contents
+
+
+def test_live_chat_never_emits_navigation_for_unknown_destination(
+    monkeypatch,
+) -> None:
+    requests: list[dict] = []
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        requests.append(json.loads(request.content))
+        if len(requests) == 1:
+            return completion_message(
+                tool_call_message(
+                    ("start_navigation", {"destination_id": "gate-zzz"})
+                )
+            )
+        return completion_message(
+            {
+                "role": "assistant",
+                "content": (
+                    "That destination is not on the demo map, so no "
+                    "navigation action was prepared."
+                ),
+            }
+        )
+
+    http_client = enable_live(monkeypatch, handler)
+    try:
+        response = post_chat("Take me to gate zzz")
+    finally:
+        http_client.close()
+
+    assert response.status_code == 200
+    payload = response.json()
+    assert validate_contract("chat-response", payload) == []
+    assert payload["actions"] == []
+    tool_result = json.loads(requests[1]["messages"][-1]["content"])
+    assert tool_result["accepted"] is False
+
+
+def test_live_chat_ignores_unvalidated_action_coordinates(monkeypatch) -> None:
+    requests: list[dict] = []
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        requests.append(json.loads(request.content))
+        if len(requests) == 1:
+            return completion_message(
+                tool_call_message(
+                    (
+                        "start_navigation",
+                        {
+                            "destination_id": "gate-a1",
+                            "coordinates": [{"x": 0, "z": 0}],
+                        },
+                    )
+                )
+            )
+        return completion_message(
+            {
+                "role": "assistant",
+                "content": "The navigation request is ready for validation.",
+            }
+        )
+
+    http_client = enable_live(monkeypatch, handler)
+    try:
+        response = post_chat("Where is Gate A1?")
+    finally:
+        http_client.close()
+
+    assert response.status_code == 200
+    payload = response.json()
+    assert validate_contract("chat-response", payload) == []
+    assert payload["actions"] == [
+        {"type": "START_NAVIGATION", "destinationId": "gate-a1"}
+    ]
+    assert validate_contract("action", payload["actions"][0]) == []
+
+
+def test_live_chat_missing_credentials_returns_structured_503(
+    monkeypatch,
+) -> None:
+    monkeypatch.delenv("AEROLENS_LLM_API_KEY", raising=False)
+    monkeypatch.delenv("PERUN_API_KEY", raising=False)
+    monkeypatch.setattr(main_module, "MODE", "live")
+
+    response = post_chat("Where is Gate A1?")
+
+    assert_structured_error(response, 503)
+    lowered = response.text.lower()
+    for forbidden in (
+        "aerolens_llm_api_key",
+        "perun_api_key",
+        "api_key",
+        "authorization",
+    ):
+        assert forbidden not in lowered
+
+
+def test_live_chat_timeout_returns_structured_504(monkeypatch) -> None:
+    def handler(request: httpx.Request) -> httpx.Response:
+        raise httpx.ReadTimeout("upstream timed out")
+
+    http_client = enable_live(monkeypatch, handler)
+    try:
+        response = post_chat("Where is Gate A1?")
+    finally:
+        http_client.close()
+
+    assert_structured_error(response, 504)
+
+
+@pytest.mark.parametrize(
+    ("upstream_status", "expected_status"),
+    [(500, 502), (429, 503)],
+)
+def test_live_chat_upstream_errors_return_structured_errors(
+    monkeypatch,
+    upstream_status: int,
+    expected_status: int,
+) -> None:
+    def handler(request: httpx.Request) -> httpx.Response:
+        return httpx.Response(
+            upstream_status,
+            json={"error": "upstream failure"},
+        )
+
+    http_client = enable_live(monkeypatch, handler)
+    try:
+        response = post_chat("Where is Gate A1?")
+    finally:
+        http_client.close()
+
+    assert_structured_error(response, expected_status)
+
+
+@pytest.mark.parametrize(
+    "make_response",
+    [
+        lambda: httpx.Response(200, content=b"not-json"),
+        lambda: httpx.Response(200, json={"choices": []}),
+    ],
+    ids=["invalid-json", "no-choices"],
+)
+def test_live_chat_malformed_upstream_fails_safely(
+    monkeypatch,
+    make_response,
+) -> None:
+    def handler(request: httpx.Request) -> httpx.Response:
+        return make_response()
+
+    http_client = enable_live(monkeypatch, handler)
+    try:
+        response = post_chat("Where is Gate A1?")
+    finally:
+        http_client.close()
+
+    assert_structured_error(response, 502)
+
+
+def test_live_public_responses_do_not_expose_api_key(monkeypatch) -> None:
+    calls = {"count": 0}
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        calls["count"] += 1
+        if calls["count"] == 1:
+            return completion_message(
+                {
+                    "role": "assistant",
+                    "content": (
+                        "Gate A1 is ready for client-side validation."
+                    ),
+                }
+            )
+        return httpx.Response(500, json={"error": "upstream failure"})
+
+    http_client = enable_live(monkeypatch, handler)
+    try:
+        responses = [
+            client.get("/api/v1/health"),
+            post_chat("Where is Gate A1?"),
+            post_chat("Where is Gate A1?"),
+        ]
+    finally:
+        http_client.close()
+
+    assert responses[0].json()["mode"] == "live"
+    assert responses[1].status_code == 200
+    assert responses[2].status_code == 502
+    for response in responses:
+        lowered = response.text.lower()
+        assert TEST_API_KEY not in response.text
+        assert "sk-" not in lowered
+        assert "authorization" not in lowered
+        assert "api_key" not in lowered
+        assert "apikey" not in lowered

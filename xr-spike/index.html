@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="uk" data-mode="survey" data-boot-state="loading">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#07111d" />
+    <link rel="stylesheet" href="/src/styles.css" />
+    <link rel="icon" href="data:," />
+    <title>AeroLens · Локації</title>
+  </head>
+  <body>
+    <div id="scene-container" aria-hidden="true"></div>
+    <main class="hud" aria-labelledby="main-title">
+      <section class="panel">
+        <header class="brand-row">
+          <div>
+            <p class="eyebrow">AeroLens · Quest 3</p>
+            <h1 id="main-title">Локації</h1>
+          </div>
+          <span id="phase-badge" class="badge badge--checking">Ініціалізація</span>
+        </header>
+        <nav class="mode-links" aria-label="Режими XR">
+          <a href="/">Мої локації</a>
+          <a href="/?demo=1">AR-демо</a>
+          <a href="/?runtime=1">Діагностика XR</a>
+        </nav>
+
+        <section id="survey-controls">
+          <section class="location-card" aria-label="Мої локації">
+            <h2>Збережені локації</h2>
+            <label for="location-select">Оберіть кімнату</label>
+            <div class="location-row">
+              <select id="location-select"><option value="">Оберіть збережену локацію</option></select>
+              <button id="room-rescan" type="button" class="secondary" hidden>Пересканувати</button>
+            </div>
+            <form id="room-new-form">
+              <label for="location-name">Назва нової локації</label>
+              <div class="location-row">
+                <input id="location-name" type="text" maxlength="80" placeholder="Наприклад, Вітальня" autocomplete="off" required />
+                <button id="survey-new" type="submit" class="primary">Нова локація</button>
+              </div>
+            </form>
+            <form id="room-place-form" hidden>
+              <label for="place-name">Назва місця в кімнаті</label>
+              <div class="location-row">
+                <input id="place-name" type="text" maxlength="80" placeholder="Наприклад, Gate A1" autocomplete="off" required />
+                <button id="room-add-place" type="submit" class="secondary">Додати місце в AR</button>
+              </div>
+            </form>
+            <div id="room-route-controls" hidden>
+              <label for="room-route-destination">Куди прокласти маршрут</label>
+              <div class="location-row">
+                <select id="room-route-destination">
+                  <option value="">Без маршруту</option>
+                </select>
+              </div>
+            </div>
+            <p id="room-status" aria-live="polite">Створіть нову локацію або виберіть збережену.</p>
+            <button id="room-confirm-scan" type="button" class="secondary" hidden>Я завершив нове сканування в Quest</button>
+          </section>
+          <p class="survey-only">У новій локації огляньте кімнату й виконайте підказки Quest. <strong>A справа або X зліва</strong> зберігає скан і завершує AR.</p>
+        </section>
+
+        <div id="status-card" class="status-card" aria-live="polite">
+          <h2 id="status-title">Готую IWSDK-сцену</h2>
+          <p id="status-message">
+            Перевіряю secure context, WebXR та доступність immersive AR.
+          </p>
+          <p id="status-action" class="action-hint"></p>
+        </div>
+
+        <div class="actions">
+          <button id="enter-xr" class="primary" type="button" disabled>
+            Увійти в AR
+          </button>
+          <button id="exit-xr" class="secondary" type="button" disabled>
+            Завершити AR
+          </button>
+        </div>
+        <button id="boot-retry" class="secondary" type="button" hidden>Перезавантажити</button>
+
+        <dl class="metrics" aria-label="Стан XR">
+          <div><dt>HTTPS</dt><dd id="metric-secure">—</dd></div>
+          <div><dt>WebXR AR</dt><dd id="metric-support">—</dd></div>
+          <div><dt>Reference</dt><dd id="metric-reference">—</dd></div>
+          <div><dt>Tracking</dt><dd id="metric-tracking">—</dd></div>
+          <div><dt>Blend</dt><dd id="metric-blend">—</dd></div>
+          <div><dt>Controllers</dt><dd id="metric-controllers">—</dd></div>
+        </dl>
+
+        <section class="pose-card" aria-label="Поточна pose">
+          <div class="section-heading">
+            <h2>Pose adapter</h2>
+            <span id="pose-validity" class="mini-badge">немає сесії</span>
+          </div>
+          <code id="pose-readout">head: —</code>
+          <p id="marker-readout" class="marker-readout">marker: не розміщено</p>
+        </section>
+
+        <section class="microphone-card" aria-label="Перевірка мікрофона">
+          <div>
+            <h2>Мікрофон</h2>
+            <p id="microphone-status">
+              Дозвіл не запитується до натискання кнопки.
+            </p>
+          </div>
+          <button id="test-microphone" class="secondary" type="button" disabled>
+            Перевірити
+          </button>
+        </section>
+
+        <p class="footnote">
+          Діагностика трекінгу, passthrough та XR-сесії.
+        </p>
+      </section>
+    </main>
+    <div id="boot-error" class="boot-error" hidden role="alert"></div>
+    <script>
+      // Runs without module downloads so even a failed entry chunk has a visible
+      // recovery path. Reloading preserves the saved locations and anchor handles.
+      (() => {
+        const fail = (message) => {
+          document.documentElement.dataset.bootState = 'failed';
+          document.getElementById('phase-badge').textContent = 'Помилка запуску';
+          document.getElementById('status-title').textContent = 'Не вдалося запустити AR';
+          document.getElementById('status-message').textContent = message;
+          document.getElementById('status-action').textContent = 'Перезавантажте сторінку. Збережені локації залишаться.';
+          const error = document.getElementById('boot-error');
+          error.textContent = message; error.hidden = false;
+          document.getElementById('boot-retry').hidden = false;
+          document.getElementById('enter-xr').disabled = true;
+        };
+        document.getElementById('boot-retry').addEventListener('click', () => location.reload());
+        window.addEventListener('aerolens:boot-error', (event) => fail(event.detail));
+        window.addEventListener('error', (event) => {
+          if (document.documentElement.dataset.bootState !== 'loading') return;
+          if (event.message) fail(event.message);
+          else if (event.target && event.target.tagName === 'SCRIPT') fail('Не вдалося завантажити код застосунку.');
+        }, true);
+        setTimeout(() => {
+          if (document.documentElement.dataset.bootLoader !== 'started') fail('Стартовий модуль не завантажився за 15 с.');
+        }, 15000);
+      })();
+    </script>
+    <script type="module" src="/src/bootstrap.ts"></script>
+  </body>
+</html>

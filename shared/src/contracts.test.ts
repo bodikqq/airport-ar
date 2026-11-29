@@ -14,6 +14,7 @@ import {
   validateChatResponse,
   validateDestinationLookup,
   validateFlightInfo,
+  validateHealth,
   validateMap,
   validatePose,
   validateRoute,
@@ -234,5 +235,22 @@ describe("map semantic validation", () => {
     expect(
       result.issues.some((issue) => issue.code === "EDGE_LENGTH_MISMATCH"),
     ).toBe(true);
+  });
+});
+
+describe("health response", () => {
+  function healthWithMode(mode: string) {
+    return {
+      contractVersion: "1.0.0",
+      status: "ok",
+      mode,
+      service: "aerolens-api",
+    };
+  }
+
+  it("accepts mock and live modes and rejects unknown modes", () => {
+    expect(validateHealth(healthWithMode("mock")).valid).toBe(true);
+    expect(validateHealth(healthWithMode("live")).valid).toBe(true);
+    expect(validateHealth(healthWithMode("unknown")).valid).toBe(false);
   });
 });
