@@ -27,6 +27,7 @@ import {
   sendChatRequest,
 } from "./api/client";
 import "./styles.css";
+import { initSourceWhitelist } from "./source-whitelist";
 import { VoiceInput as WebVoiceInput } from "./voice";
 
 const chatForm = requireElement<HTMLFormElement>("chat-form");
@@ -51,6 +52,17 @@ const navigationStatus = requireElement<HTMLSpanElement>("navigation-status");
 const navigationBody = requireElement<HTMLDivElement>("navigation-body");
 const cancelRouteButton =
   requireElement<HTMLButtonElement>("cancel-route-button");
+
+initSourceWhitelist({
+  dialog: requireElement<HTMLDialogElement>("source-whitelist-dialog"),
+  openButton: requireElement<HTMLButtonElement>("source-whitelist-button"),
+  closeButton: requireElement<HTMLButtonElement>("source-whitelist-close"),
+  status: requireElement<HTMLElement>("source-whitelist-status"),
+  counts: requireElement<HTMLElement>("source-whitelist-counts"),
+  filter: requireElement<HTMLInputElement>("source-whitelist-filter"),
+  groupBy: requireElement<HTMLSelectElement>("source-whitelist-group"),
+  results: requireElement<HTMLElement>("source-whitelist-results"),
+});
 
 const localMapResult = validateMap(bundledMapFixture);
 if (!localMapResult.valid || localMapResult.value === undefined) {

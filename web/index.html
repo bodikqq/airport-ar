@@ -140,7 +140,17 @@
                 <div id="response-action"></div>
               </div>
               <div class="response__block">
-                <h4>Sources</h4>
+                <div class="response__block-heading">
+                  <h4>Sources</h4>
+                  <button
+                    id="source-whitelist-button"
+                    class="text-button"
+                    type="button"
+                    aria-haspopup="dialog"
+                  >
+                    Source whitelist
+                  </button>
+                </div>
                 <ul class="source-list" id="response-sources"></ul>
               </div>
             </article>
@@ -172,6 +182,54 @@
         <span>Demo routing only; no real tracking or physical navigation</span>
       </footer>
     </div>
+
+    <dialog
+      id="source-whitelist-dialog"
+      class="whitelist-dialog"
+      aria-labelledby="source-whitelist-title"
+    >
+      <div class="whitelist-dialog__header">
+        <div>
+          <p class="eyebrow">Transparency</p>
+          <h2 id="source-whitelist-title">Source whitelist</h2>
+        </div>
+        <button
+          id="source-whitelist-close"
+          class="text-button"
+          type="button"
+          aria-label="Close source whitelist"
+        >
+          Close
+        </button>
+      </div>
+      <p class="whitelist-dialog__note">
+        Only these sources can back factual answers; items marked
+        partial/unavailable were not fully retrieved.
+      </p>
+      <div
+        id="source-whitelist-status"
+        class="whitelist-status"
+        role="status"
+        aria-live="polite"
+        hidden
+      ></div>
+      <div id="source-whitelist-counts" class="whitelist-counts"></div>
+      <div class="whitelist-controls">
+        <label for="source-whitelist-filter">Filter sources</label>
+        <input
+          id="source-whitelist-filter"
+          type="search"
+          autocomplete="off"
+          placeholder="Title, publisher, or ID"
+        />
+        <label for="source-whitelist-group">Group by</label>
+        <select id="source-whitelist-group">
+          <option value="publisher">Publisher</option>
+          <option value="sourceType">Source type</option>
+        </select>
+      </div>
+      <div id="source-whitelist-results" class="whitelist-results"></div>
+    </dialog>
 
     <script type="module" src="/src/main.ts"></script>
   </body>
