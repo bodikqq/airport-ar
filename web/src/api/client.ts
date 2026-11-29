@@ -6,6 +6,8 @@ import {
   validateFlightInfo,
   validateHealth,
   validateMap,
+  validateSourceWhitelist,
+  validateUserDocument,
 } from "@aerolens/shared";
 import type {
   CalibratedMapPosition,
@@ -16,6 +18,9 @@ import type {
   FlightInfoResponse,
   HealthResponse,
   NavigationMap,
+  SourceWhitelistResponse,
+  UserDocumentRequest,
+  UserDocumentSummary,
   ValidationResult,
 } from "@aerolens/shared";
 
@@ -151,6 +156,48 @@ export async function getHealth(): Promise<HealthResponse> {
 
 export async function getMap(): Promise<NavigationMap> {
   return expectValid(validateMap(await fetchJson("/map")), "Map response");
+}
+
+export async function getSourceWhitelist(): Promise<SourceWhitelistResponse> {
+  return expectValid(
+    validateSourceWhitelist(await fetchJson("/sources/whitelist")),
+    "Source whitelist response",
+  );
+}
+
+export async function addUserDocument(
+  request: UserDocumentRequest,
+): Promise<UserDocumentSummary> {
+  return expectValid(
+    validateUserDocument(
+      await fetchJson("/sources/user-documents", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json",
+        },
+        body: JSON.stringify(request),
+      }),
+    ),
+    "User document response",
+  );
+}
+
+export async function deleteUserDocument(
+  documentId: string,
+): Promise<UserDocumentSummary> {
+  return expectValid(
+    validateUserDocument(
+      await fetchJson(
+        `/sources/user-documents/${encodeURIComponent(documentId)}`,
+        {
+          method: "DELETE",
+          headers: { Accept: "application/json" },
+        },
+      ),
+    ),
+    "User document response",
+  );
 }
 
 export async function lookupDestinations(

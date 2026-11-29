@@ -26,7 +26,7 @@ class PoseValidity(StrictModel):
 
 class SourceMetadata(StrictModel):
     id: str
-    type: Literal["synthetic", "official", "computed"]
+    type: Literal["synthetic", "official", "computed", "user_provided"]
     label: str
     url: str | None = None
     synthetic: bool

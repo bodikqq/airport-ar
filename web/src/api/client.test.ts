@@ -1,6 +1,7 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 
-import { getHealth } from "./client";
+import sourceWhitelistFixture from "../../../shared/fixtures/v1.1/source-whitelist.json";
+import { getHealth, getSourceWhitelist } from "./client";
 
 afterEach(() => {
   vi.useRealTimers();
@@ -55,6 +56,22 @@ describe("API client error classification", () => {
       await expect(getHealth()).rejects.toMatchObject({ kind: "validation" });
     },
   );
+
+  it("requests and validates the source whitelist endpoint", async () => {
+    const fetchMock = vi
+      .fn()
+      .mockResolvedValue(Response.json(sourceWhitelistFixture));
+    vi.stubGlobal("fetch", fetchMock);
+
+    const whitelist = await getSourceWhitelist();
+
+    expect(fetchMock).toHaveBeenCalledWith(
+      "/api/v1/sources/whitelist",
+      expect.objectContaining({ signal: expect.anything() }),
+    );
+    expect(whitelist.counts.approved).toBe(2);
+    expect(whitelist.sources[0].id).toBe("airport-home");
+  });
 
   it("turns a stalled request into a network error", async () => {
     vi.useFakeTimers();

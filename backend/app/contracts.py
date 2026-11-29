@@ -77,6 +77,13 @@ def _schema_name(name: str) -> str:
 
 
 def _resolve_contract_name(name: str, payload: Any) -> str:
+    if name in {
+        "source-whitelist",
+        "live-flight-board",
+        "user-document",
+        "user-document-request",
+    }:
+        return f"{name}-v1.1"
     if (
         name == "chat-response"
         and isinstance(payload, dict)

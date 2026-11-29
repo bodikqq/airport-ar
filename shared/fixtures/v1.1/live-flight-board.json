@@ -1,0 +1,50 @@
+{
+  "contractVersion": "1.1.0",
+  "direction": "arrivals",
+  "airport": {
+    "iata": "KSC",
+    "icao": "LZKZ",
+    "name": "Košice Airport"
+  },
+  "status": "ok",
+  "stale": false,
+  "provider": {
+    "id": "example-flights",
+    "name": "Example provider",
+    "url": "https://example.test/flights",
+    "freeTierNote": "Representative fixture only; no provider is configured."
+  },
+  "retrievedAt": "2026-11-29T08:00:00Z",
+  "generatedAt": "2026-11-29T08:00:01Z",
+  "timezone": "Europe/Bratislava",
+  "reason": null,
+  "flights": [
+    {
+      "flightNumber": "FR1234",
+      "airline": "Ryanair",
+      "status": "scheduled",
+      "scheduledAt": "2026-11-29T09:30:00Z",
+      "scheduledAtLocal": "2026-11-29T10:30:00+01:00",
+      "estimatedAt": null,
+      "estimatedAtLocal": null,
+      "actualAt": null,
+      "actualAtLocal": null,
+      "gate": null,
+      "terminal": null,
+      "origin": "Dublin",
+      "destination": "Košice"
+    }
+  ],
+  "source": {
+    "id": "flight-example-flights",
+    "type": "official",
+    "label": "Example provider",
+    "url": "https://example.test/flights",
+    "synthetic": false,
+    "retrievedAt": "2026-11-29T08:00:00Z",
+    "updatedAt": null,
+    "retrievalStatus": "full",
+    "dataNature": "live",
+    "provider": "Example provider"
+  }
+}

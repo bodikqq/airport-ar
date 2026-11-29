@@ -7,6 +7,8 @@ import flightFixture from "../fixtures/v1/demo-flight.json";
 import mapFixture from "../fixtures/v1/demo-map.json";
 import poseFixture from "../fixtures/v1/demo-pose.json";
 import routeFixture from "../fixtures/v1/demo-route.json";
+import liveFlightBoardFixture from "../fixtures/v1.1/live-flight-board.json";
+import sourceWhitelistFixture from "../fixtures/v1.1/source-whitelist.json";
 import {
   validateAction,
   validateCalibratedPosition,
@@ -15,11 +17,15 @@ import {
   validateDestinationLookup,
   validateFlightInfo,
   validateHealth,
+  validateLiveFlightBoard,
   validateMap,
   validatePose,
   validateRoute,
   validateSource,
   validateSourceV11,
+  validateSourceWhitelist,
+  validateUserDocument,
+  validateUserDocumentRequest,
 } from "./index.js";
 import type { CalibratedMapPosition, NavigationMap } from "./types.js";
 
@@ -161,6 +167,121 @@ describe("source provenance v1.1", () => {
     ).toBe(false);
     const { url: _url, ...missingUrl } = source;
     expect(validateSourceV11(missingUrl).valid).toBe(false);
+  });
+
+  it("accepts the additive live data nature and provider fields", () => {
+    expect(
+      validateSourceV11({
+        ...source,
+        dataNature: "live",
+        provider: "Example provider",
+      }).valid,
+    ).toBe(true);
+    expect(
+      validateSourceV11({ ...source, dataNature: "realtime" }).valid,
+    ).toBe(false);
+  });
+
+  it("accepts a user-provided source only with an unverified note", () => {
+    const userSource = {
+      ...source,
+      type: "user_provided" as const,
+      label: "Notes added by the passenger",
+      url: undefined,
+      checkedDate: "2026-11-29",
+      notes: "Added by the user; not verified by the project.",
+    };
+    expect(validateSourceV11(userSource).valid).toBe(true);
+    const { notes: _notes, ...withoutNote } = userSource;
+    expect(validateSourceV11(withoutNote).valid).toBe(false);
+  });
+});
+
+describe("source whitelist v1.1", () => {
+  it("accepts the representative whitelist fixture", () => {
+    const result = validateSourceWhitelist(sourceWhitelistFixture);
+
+    expect(result.valid).toBe(true);
+    expect(result.value?.counts.approved).toBe(2);
+    expect(result.value?.counts.excluded).toBe(1);
+    expect(result.value?.liveProviders[0].enabled).toBe(false);
+    expect(result.value?.userDocuments.enabled).toBe(false);
+    expect(result.value?.userAddedDocuments).toEqual([]);
+  });
+
+  it("rejects an unknown retrieval status and leaked archive path", () => {
+    const candidate = clone(sourceWhitelistFixture) as unknown as {
+      sources: Array<Record<string, unknown>>;
+    };
+    candidate.sources[0].retrievalStatus = "complete";
+    expect(validateSourceWhitelist(candidate).valid).toBe(false);
+
+    const leaked = clone(sourceWhitelistFixture) as unknown as {
+      sources: Array<Record<string, unknown>>;
+    };
+    leaked.sources[0].archive_path = "docs/research/private.pdf";
+    expect(validateSourceWhitelist(leaked).valid).toBe(false);
+  });
+});
+
+describe("user document v1.1", () => {
+  const document = {
+    id: "user-abc123def456",
+    title: "Passenger notes",
+    publisher: null,
+    url: null,
+    language: "en",
+    addedAt: "2026-11-29T09:00:00Z",
+    chunkCount: 2,
+    verified: false as const,
+  };
+
+  it("accepts a summary and a bounded add request", () => {
+    expect(validateUserDocument(document).valid).toBe(true);
+    expect(
+      validateUserDocumentRequest({
+        title: "Passenger notes",
+        text: "A short note.",
+      }).valid,
+    ).toBe(true);
+  });
+
+  it("rejects a verified summary and oversized request", () => {
+    expect(
+      validateUserDocument({ ...document, verified: true }).valid,
+    ).toBe(false);
+    expect(
+      validateUserDocumentRequest({
+        title: "Too large",
+        text: "x".repeat(300001),
+      }).valid,
+    ).toBe(false);
+  });
+});
+
+describe("live flight board v1.1", () => {
+  it("accepts nullable optional fields and a live source", () => {
+    const result = validateLiveFlightBoard(liveFlightBoardFixture);
+
+    expect(result.valid).toBe(true);
+    expect(result.value?.flights[0].gate).toBeNull();
+    expect(result.value?.source.dataNature).toBe("live");
+  });
+
+  it("rejects a v1 synthetic flight shape and non-live source marker", () => {
+    const candidate = clone(liveFlightBoardFixture) as unknown as {
+      flights: Array<Record<string, unknown>>;
+    };
+    candidate.flights[0].gateDestinationId = "gate-a1";
+    expect(validateLiveFlightBoard(candidate).valid).toBe(false);
+
+    const wrongNature = clone(liveFlightBoardFixture) as unknown as {
+      source: Record<string, unknown>;
+    };
+    wrongNature.source.dataNature = "static";
+    expect(validateLiveFlightBoard(wrongNature).valid).toBe(false);
+    wrongNature.source.dataNature = "realtime";
+    expect(validateLiveFlightBoard(wrongNature).valid).toBe(false);
   });
 });
 

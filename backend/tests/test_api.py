@@ -651,6 +651,56 @@ def test_live_chat_runs_multi_step_tool_calls(monkeypatch) -> None:
     assert json.loads(requests[2]["messages"][-1]["content"])["accepted"] is True
 
 
+def test_live_chat_flight_tool_returns_unavailable_without_inventing_status(
+    monkeypatch,
+) -> None:
+    requests: list[dict] = []
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        requests.append(json.loads(request.content))
+        if len(requests) == 1:
+            return completion_message(
+                tool_call_message(
+                    ("get_airport_flights", {"direction": "arrivals"})
+                )
+            )
+        return completion_message(
+            {
+                "role": "assistant",
+                "content": (
+                    "Live flight data is unavailable. Check the airline or "
+                    "Košice Airport for the current board."
+                ),
+            }
+        )
+
+    http_client = enable_live(monkeypatch, handler)
+    try:
+        response = post_chat("Is my flight delayed?")
+    finally:
+        http_client.close()
+
+    assert response.status_code == 200
+    payload = response.json()
+    assert validate_contract("chat-response", payload) == []
+    assert "unavailable" in payload["message"].lower()
+    assert "delayed" not in payload["message"].lower()
+
+    tool_result = json.loads(requests[1]["messages"][-1]["content"])
+    assert tool_result["status"] == "unavailable"
+    assert tool_result["flights"] == []
+    assert tool_result["provider"]["id"] == "live-flight-disabled"
+
+    flight_sources = [
+        source
+        for source in payload["sources"]
+        if source["id"] == "flight-live-flight-disabled"
+    ]
+    assert flight_sources
+    assert flight_sources[0]["dataNature"] == "live"
+    assert flight_sources[0]["retrievalStatus"] == "unavailable"
+
+
 def test_live_chat_preserves_a_detailed_answer_when_requested(monkeypatch) -> None:
     detailed = (
         "Check the operating carrier first. Confirm the fare family and the "

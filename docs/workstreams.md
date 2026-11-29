@@ -16,14 +16,14 @@ team approval, hardware validation, provider selection, or deployment readiness.
 | Navigation lifecycle and progress | Session state, set/replace/cancel/recalculate, failure preservation, stale-response guard in `shared/src/core/` | Unassigned; issue #7 device progress/arrival behavior pending |
 | XR route rendering | No implementation | Unassigned; issue #8 pending |
 | Simulated data and provenance | Synthetic fixtures and source metadata only | Unassigned; issue #9 pending |
-| FastAPI and provider spike | Mock-only API scaffold | Unassigned; issue #10 pending |
-| Grounded AI assistant and tools | Deterministic fixture lookup only | Unassigned; issue #11 pending |
-| UI and action integration | Basic non-XR request/response flow | Unassigned; issue #12 pending |
+| FastAPI and provider spike | Mock API scaffold, approved-source whitelist, and optional user-document add/delete endpoints | Unassigned; issue #10 pending |
+| Grounded AI assistant and tools | Curated RAG, optional user-document layer, and a provider-neutral live-flight tool; live provider disabled | Unassigned; issue #11 pending |
+| UI and action integration | Non-XR request/response flow, source dialog, and optional user-document form | Unassigned; issue #12 pending |
 | Full physical integration, demo, and HTTPS | Local development proxy guidance only | Unassigned; issue #13 pending |
 | Voice | DOM-free start/stop/cancel capture and transcription adapter plus backend EN/SK STT; XR microphone permission still device-unverified | Unassigned; issue #14 pending |
 | ETA and rerouting | No implementation | Unassigned; issue #15 pending |
-| Flight context | Seeded synthetic flight fixture only | Unassigned; issue #16 pending |
-| Full non-XR UI | Foundation page only | Unassigned; issue #17 pending |
+| Flight context | Seeded synthetic DEMO-100 plus disabled live-flight interface | Unassigned; issue #16 pending |
+| Full non-XR UI | Košice-themed assistant, demo map, source dialog, and optional user-document flow | Unassigned; issue #17 review pending |
 
 The future XR adapter must consume the same validated `NavigationAction` shape
 as the standard web page. XR pose, calibration, routing, and rendering stay
@@ -41,14 +41,22 @@ outside the assistant and do not emit free-form route coordinates.
 | Implement navigation lifecycle, progress, and arrival behavior | #7 | Set/replace/cancel/recalculate and failure preservation implemented; live progress and arrival pending |
 | Implement XR route rendering | #8 | Pending; no XR rendering exists |
 | Confirm synthetic data/provenance boundaries and replacement criteria | #9 | Pending; fixtures remain synthetic |
-| Verify FastAPI deployment and provider integration path | #10 | Pending; mock mode only |
-| Choose LLM model/provider and verify grounded assistant/tool support | #11 | Pending; mock mode only |
-| Integrate validated actions into the user interface | #12 | Pending; basic request/response flow only |
+| Verify FastAPI deployment and provider integration path | #10 | Source whitelist and optional user-document endpoints implemented; live flight provider disabled pending verification |
+| Choose LLM model/provider and verify grounded assistant/tool support | #11 | Curated RAG, user-document overlay, and tool path implemented; live flight provider remains disabled |
+| Integrate validated actions into the user interface | #12 | Non-XR request/response, source dialog, and optional user-document flow implemented; review pending |
 | Confirm physical integration, demo, hosting, TLS, and same-origin `/api` proxy | #13 | Pending; no hardware or headset-ready URL claimed |
 | Choose STT/TTS provider and verify microphone permissions in XR | #14 | Local EN/SK STT and web voice input exist; XR permission, TTS, and device verification pending |
 | Implement ETA calculation and rerouting | #15 | Pending; no implementation |
-| Integrate live or supplied flight context | #16 | Pending; seeded synthetic flight fixture only |
-| Complete the full non-XR UI | #17 | Pending; foundation page only |
+| Integrate live or supplied flight context | #16 | Provider-neutral interface and unavailable fallback implemented; no free KSC provider verified, so live data is disabled |
+| Complete the full non-XR UI | #17 | Košice-themed assistant page, source dialog, and optional user-document form implemented; review and device-independent visual checks pending |
+
+## Flight Provider Verification
+
+The free MyAirports, Aviationstack, and AirLabs checks did not return usable
+KSC timetable data without an API key. The evidence and free-tier notes are in
+[flight-provider-verification.md](flight-provider-verification.md). No provider
+is selected and `get_airport_flights` remains disabled by default; callers get a
+contract-valid `unavailable` result instead of an invented status.
 
 ## Dependency Shape
 

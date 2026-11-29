@@ -1,0 +1,38 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://aerolens.local/schemas/v1.1/user-document-request.schema.json",
+  "title": "User-provided document request v1.1",
+  "type": "object",
+  "required": [
+    "title",
+    "text"
+  ],
+  "properties": {
+    "title": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 160
+    },
+    "publisher": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 160
+    },
+    "url": {
+      "type": "string",
+      "maxLength": 1000,
+      "pattern": "^https?://"
+    },
+    "language": {
+      "type": "string",
+      "minLength": 2,
+      "maxLength": 16
+    },
+    "text": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 300000
+    }
+  },
+  "additionalProperties": false
+}

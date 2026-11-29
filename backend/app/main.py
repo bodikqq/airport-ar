@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from contextlib import asynccontextmanager
+import hmac
 import json
 import logging
 import os
@@ -31,12 +33,33 @@ from .data import (
 from .llm_provider import LiveProviderError, live_chat_response
 from .mock_assistant import lookup_destinations, mock_chat_response, utc_now
 from .models import ChatRequest
+from .rag_index import (
+    UserDocumentError,
+    add_user_document,
+    delete_user_document,
+    get_default_knowledge_index,
+    user_documents_enabled,
+)
+from .sources import build_source_whitelist
 
 
 logger = logging.getLogger("aerolens.api")
 MODE = os.getenv("AEROLENS_MODE", "mock").strip().lower() or "mock"
 if MODE not in {"mock", "live"}:
     raise RuntimeError("AEROLENS_MODE must be 'mock' or 'live'.")
+
+
+@asynccontextmanager
+async def _lifespan(_app: FastAPI):
+    if user_documents_enabled():
+        try:
+            await run_in_threadpool(get_default_knowledge_index)
+        except Exception:
+            logger.exception(
+                "User-document index layer could not be warmed at startup"
+            )
+    yield
+
 
 app = FastAPI(
     title="AeroLens API",
@@ -46,6 +69,7 @@ app = FastAPI(
         "in mock mode and live assistant responses via the configured LLM "
         "provider in live mode."
     ),
+    lifespan=_lifespan,
 )
 
 _cors_origins = [
@@ -57,11 +81,18 @@ if _cors_origins:
     app.add_middleware(
         CORSMiddleware,
         allow_origins=_cors_origins,
-        allow_methods=["GET", "POST", "OPTIONS"],
-        allow_headers=["Content-Type", "Accept", "Authorization"],
+        allow_methods=["GET", "POST", "DELETE", "OPTIONS"],
+        allow_headers=[
+            "Content-Type",
+            "Accept",
+            "Authorization",
+            "X-AeroLens-Admin-Token",
+        ],
     )
 
 MAX_CHAT_BODY_BYTES = 64 * 1024
+MAX_USER_DOCUMENT_BODY_BYTES = 420 * 1024
+USER_DOCUMENT_ADMIN_HEADER = "x-aerolens-admin-token"
 
 
 def _request_id() -> str:
@@ -117,9 +148,13 @@ def _error_response(
     )
 
 
-def _validated_response(payload: dict[str, Any], contract_name: str) -> JSONResponse:
+def _validated_response(
+    payload: dict[str, Any],
+    contract_name: str,
+    status_code: int = 200,
+) -> JSONResponse:
     require_valid_contract(contract_name, payload)
-    return JSONResponse(content=payload)
+    return JSONResponse(content=payload, status_code=status_code)
 
 
 def _reject_non_finite_json_constant(value: str) -> None:
@@ -205,6 +240,142 @@ def health() -> JSONResponse:
 @app.get("/api/v1/map")
 def map_data() -> JSONResponse:
     return _validated_response(DEMO_MAP, "map")
+
+
+@app.get("/api/v1/sources/whitelist")
+def source_whitelist() -> JSONResponse:
+    return _validated_response(
+        build_source_whitelist(),
+        "source-whitelist",
+    )
+
+
+def _admin_token_from_request(request: Request) -> str:
+    direct = request.headers.get(USER_DOCUMENT_ADMIN_HEADER)
+    if direct:
+        return direct.strip()
+    authorization = request.headers.get("authorization", "")
+    if authorization.lower().startswith("bearer "):
+        return authorization[7:].strip()
+    return ""
+
+
+def _user_document_guard(request: Request) -> JSONResponse | None:
+    if not user_documents_enabled():
+        return _error_response(
+            404,
+            "INVALID_REQUEST",
+            "User-provided documents are not enabled on this server.",
+        )
+    required_token = os.getenv("AEROLENS_ADMIN_TOKEN", "").strip()
+    if required_token and not hmac.compare_digest(
+        _admin_token_from_request(request),
+        required_token,
+    ):
+        return _error_response(
+            403,
+            "INVALID_REQUEST",
+            "A valid administrator token is required for this operation.",
+        )
+    return None
+
+
+async def _read_user_document_payload(
+    request: Request,
+) -> dict[str, Any] | JSONResponse:
+    raw_body = await request.body()
+    if len(raw_body) > MAX_USER_DOCUMENT_BODY_BYTES:
+        return _error_response(
+            413,
+            "INVALID_REQUEST",
+            "The document request body is too large.",
+        )
+    try:
+        payload = json.loads(
+            raw_body.decode("utf-8"),
+            parse_constant=_reject_non_finite_json_constant,
+        )
+    except (UnicodeDecodeError, ValueError):
+        return _error_response(
+            422,
+            "INVALID_REQUEST",
+            "The document request body must be valid JSON.",
+        )
+    if not isinstance(payload, dict):
+        return _error_response(
+            422,
+            "INVALID_REQUEST",
+            "The document request body must be a JSON object.",
+        )
+    issues = validate_contract("user-document-request", payload)
+    if issues:
+        return _error_response(
+            422,
+            "INVALID_REQUEST",
+            "The document request did not match the published contract.",
+            details=_details(issues),
+        )
+    return payload
+
+
+@app.post("/api/v1/sources/user-documents")
+async def create_user_document(request: Request) -> JSONResponse:
+    guard = _user_document_guard(request)
+    if guard is not None:
+        return guard
+    payload = await _read_user_document_payload(request)
+    if isinstance(payload, JSONResponse):
+        return payload
+    try:
+        summary = await run_in_threadpool(add_user_document, payload)
+    except UserDocumentError as exc:
+        return _error_response(
+            422,
+            "INVALID_REQUEST",
+            exc.message,
+            details=[{"field": exc.field, "message": exc.message}],
+        )
+    except Exception:
+        logger.exception("User document indexing failed")
+        return _error_response(
+            503,
+            "INTERNAL_ERROR",
+            "The document could not be indexed. Try again.",
+        )
+    return _validated_response(summary, "user-document", status_code=201)
+
+
+@app.delete("/api/v1/sources/user-documents/{document_id}")
+async def remove_user_document(document_id: str, request: Request) -> JSONResponse:
+    guard = _user_document_guard(request)
+    if guard is not None:
+        return guard
+    if (
+        len(document_id) > 64
+        or not document_id.startswith("user-")
+        or not document_id[5:].replace("-", "").isalnum()
+    ):
+        return _error_response(
+            404,
+            "INVALID_REQUEST",
+            "The requested user document does not exist.",
+        )
+    try:
+        summary = await run_in_threadpool(delete_user_document, document_id)
+    except KeyError:
+        return _error_response(
+            404,
+            "INVALID_REQUEST",
+            "The requested user document does not exist.",
+        )
+    except Exception:
+        logger.exception("User document deletion failed")
+        return _error_response(
+            503,
+            "INTERNAL_ERROR",
+            "The document could not be removed. Try again.",
+        )
+    return _validated_response(summary, "user-document")
 
 
 @app.get("/api/v1/destinations/lookup")

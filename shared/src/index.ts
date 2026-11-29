@@ -15,7 +15,11 @@ import poseSchema from "../schemas/v1/pose.schema.json";
 import routeSchema from "../schemas/v1/route.schema.json";
 import sourceSchema from "../schemas/v1/source.schema.json";
 import chatResponseV11Schema from "../schemas/v1.1/chat-response.schema.json";
+import liveFlightBoardSchema from "../schemas/v1.1/live-flight-board.schema.json";
+import sourceWhitelistSchema from "../schemas/v1.1/source-whitelist.schema.json";
 import sourceV11Schema from "../schemas/v1.1/source.schema.json";
+import userDocumentSchema from "../schemas/v1.1/user-document.schema.json";
+import userDocumentRequestSchema from "../schemas/v1.1/user-document-request.schema.json";
 
 import { findMapSemanticIssues } from "./semantic-map.js";
 import type {
@@ -27,11 +31,15 @@ import type {
   DestinationLookupResponse,
   FlightInfoResponse,
   HealthResponse,
+  LiveFlightBoardResponse,
   NavigationAction,
   NavigationMap,
   Pose,
   RouteContract,
   SourceMetadata,
+  SourceWhitelistResponse,
+  UserDocumentRequest,
+  UserDocumentSummary,
 } from "./types.js";
 import type { ContractIssue, ValidationResult } from "./validation-types.js";
 
@@ -59,6 +67,10 @@ const schemas = {
   route: routeSchema,
   source: sourceSchema,
   sourceV11: sourceV11Schema,
+  sourceWhitelist: sourceWhitelistSchema,
+  userDocument: userDocumentSchema,
+  userDocumentRequest: userDocumentRequestSchema,
+  liveFlightBoard: liveFlightBoardSchema,
   chatResponseV11: chatResponseV11Schema,
 } as const;
 
@@ -276,6 +288,30 @@ export function validateAirportInfo(
   input: unknown,
 ): ValidationResult<AirportInfoResponse> {
   return validateSchema("airportInfo", input);
+}
+
+export function validateSourceWhitelist(
+  input: unknown,
+): ValidationResult<SourceWhitelistResponse> {
+  return validateSchema("sourceWhitelist", input);
+}
+
+export function validateUserDocument(
+  input: unknown,
+): ValidationResult<UserDocumentSummary> {
+  return validateSchema("userDocument", input);
+}
+
+export function validateUserDocumentRequest(
+  input: unknown,
+): ValidationResult<UserDocumentRequest> {
+  return validateSchema("userDocumentRequest", input);
+}
+
+export function validateLiveFlightBoard(
+  input: unknown,
+): ValidationResult<LiveFlightBoardResponse> {
+  return validateSchema("liveFlightBoard", input);
 }
 
 export function validateHealth(input: unknown): ValidationResult<HealthResponse> {

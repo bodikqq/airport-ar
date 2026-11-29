@@ -18,6 +18,7 @@ __pycache__/
 
 logs/
 backend/.cache/
+backend/data/user_sources/
 *.log
 
 .idea/

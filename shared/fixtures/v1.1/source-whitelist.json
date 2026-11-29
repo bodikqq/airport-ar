@@ -1,0 +1,54 @@
+{
+  "contractVersion": "1.1.0",
+  "generatedAt": "2026-11-29T08:00:00Z",
+  "counts": {
+    "totalInRegistry": 3,
+    "approved": 2,
+    "excluded": 1,
+    "retrievalStatus": {
+      "full": 1,
+      "partial": 1,
+      "unavailable": 1
+    }
+  },
+  "sources": [
+    {
+      "id": "airport-home",
+      "publisher": "Airport Košice",
+      "title": "Official airport homepage",
+      "url": "https://www.airportkosice.sk/en",
+      "language": "en",
+      "sourceType": "official_operator_information",
+      "retrievalStatus": "partial",
+      "checkedDate": "2026-11-29",
+      "archived": false
+    },
+    {
+      "id": "eu-citizen",
+      "publisher": "European Commission",
+      "title": "Travel documents for EU nationals",
+      "url": "https://european-union.europa.eu/",
+      "language": "en",
+      "sourceType": "official_legal_guidance",
+      "retrievalStatus": "full",
+      "checkedDate": "2026-11-29T00:18:57Z",
+      "archived": true
+    }
+  ],
+  "liveProviders": [
+    {
+      "id": "live-flight-disabled",
+      "name": "Live flight data",
+      "url": "https://www.airportkosice.sk/en/flights",
+      "freeTierNote": "No free KSC flight provider has been verified; live flight data is disabled.",
+      "lastSuccessfulFetchAt": null,
+      "enabled": false
+    }
+  ],
+  "userDocuments": {
+    "enabled": false,
+    "maxDocuments": 20,
+    "maxChars": 300000
+  },
+  "userAddedDocuments": []
+}

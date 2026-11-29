@@ -21,7 +21,8 @@
       "enum": [
         "synthetic",
         "official",
-        "computed"
+        "computed",
+        "user_provided"
       ]
     },
     "label": {
@@ -62,6 +63,19 @@
         "partial",
         "unavailable"
       ]
+    },
+    "dataNature": {
+      "type": "string",
+      "enum": [
+        "live",
+        "synthetic",
+        "static"
+      ]
+    },
+    "provider": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 80
     },
     "synthetic": {
       "type": "boolean"
@@ -113,6 +127,33 @@
         "properties": {
           "synthetic": {
             "const": true
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "type": {
+            "const": "user_provided"
+          }
+        },
+        "required": [
+          "type"
+        ]
+      },
+      "then": {
+        "required": [
+          "notes"
+        ],
+        "properties": {
+          "synthetic": {
+            "const": false
+          },
+          "notes": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 500
           }
         }
       }

@@ -11,6 +11,8 @@ import re
 import threading
 import unicodedata
 from typing import Any, Literal, Protocol, Sequence
+from urllib.parse import urlparse
+from uuid import uuid4
 from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
 import numpy as np
@@ -29,6 +31,12 @@ QUERY_PREFIX = "query: "
 INDEX_FORMAT_VERSION = "1"
 DEFAULT_TOP_K = 5
 MAX_CHUNK_CHARACTERS = 1400
+MAX_USER_DOCUMENTS = 20
+MAX_USER_DOCUMENT_CHARS = 300_000
+MAX_USER_TITLE_CHARS = 160
+DEFAULT_USER_SOURCES_DIR = DEFAULT_INDEX_DIR / "user_sources"
+USER_DOC_ID_PATTERN = re.compile(r"^user-[a-z0-9][a-z0-9-]{7,55}$")
+USER_CONTROL_CHARS_PATTERN = re.compile(r"[\x00-\x08\x0b\x0c\x0e-\x1f\x7f]")
 
 TOKEN_PATTERN = re.compile(r"[^\W_]+", re.UNICODE)
 DATE_PATTERN = re.compile(r"^\d{4}-\d{2}-\d{2}$")
@@ -309,6 +317,10 @@ class KnowledgeChunk:
     keywords: list[str]
     places_aliases: list[str] = field(default_factory=list)
     dates: dict[str, str | None] = field(default_factory=dict)
+    origin: Literal["curated", "user"] = "curated"
+    user_document_id: str | None = None
+    user_added_at: str | None = None
+    verified: bool = True
 
     @classmethod
     def from_dict(cls, payload: dict[str, Any]) -> KnowledgeChunk:
@@ -324,6 +336,337 @@ class KnowledgeChunk:
             f"{self.title}\nKeywords: {keywords}\n"
             f"Places: {aliases}\n{self.text}"
         ).strip()
+
+
+@dataclass(frozen=True)
+class UserDocument:
+    id: str
+    title: str
+    publisher: str | None
+    url: str | None
+    language: str | None
+    text: str
+    added_at: str
+    chunk_count: int
+
+    def summary(self) -> dict[str, Any]:
+        return {
+            "id": self.id,
+            "title": self.title,
+            "publisher": self.publisher,
+            "url": self.url,
+            "language": self.language,
+            "addedAt": self.added_at,
+            "chunkCount": self.chunk_count,
+            "verified": False,
+        }
+
+    def as_record(self) -> dict[str, Any]:
+        return {
+            **self.summary(),
+            "text": self.text,
+        }
+
+    @classmethod
+    def from_record(cls, payload: dict[str, Any]) -> UserDocument:
+        identifier = payload.get("id")
+        title = payload.get("title")
+        text = payload.get("text")
+        added_at = payload.get("addedAt")
+        if (
+            not isinstance(identifier, str)
+            or USER_DOC_ID_PATTERN.fullmatch(identifier) is None
+            or not isinstance(title, str)
+            or not title.strip()
+            or not isinstance(text, str)
+            or not text.strip()
+            or not isinstance(added_at, str)
+            or not added_at.strip()
+        ):
+            raise ValueError("Invalid user document record.")
+        publisher = payload.get("publisher")
+        url = payload.get("url")
+        language = payload.get("language")
+        if publisher is not None and not isinstance(publisher, str):
+            raise ValueError("Invalid user document publisher.")
+        if url is not None and not isinstance(url, str):
+            raise ValueError("Invalid user document URL.")
+        if language is not None and not isinstance(language, str):
+            raise ValueError("Invalid user document language.")
+        chunks = _split_text(_sanitize_text(text), MAX_CHUNK_CHARACTERS)
+        if not chunks:
+            raise ValueError("User document has no indexable text.")
+        return cls(
+            id=identifier,
+            title=title.strip()[:MAX_USER_TITLE_CHARS],
+            publisher=(publisher or "").strip() or None,
+            url=(url or "").strip() or None,
+            language=(language or "").strip() or None,
+            text=text,
+            added_at=added_at.strip(),
+            chunk_count=len(chunks),
+        )
+
+
+class UserDocumentError(ValueError):
+    def __init__(self, field: str, message: str) -> None:
+        self.field = field
+        self.message = message
+        super().__init__(message)
+
+
+def user_documents_enabled() -> bool:
+    return os.getenv("AEROLENS_ALLOW_USER_DOCS", "").strip().lower() in {
+        "1",
+        "true",
+        "yes",
+        "on",
+    }
+
+
+def user_sources_dir() -> Path:
+    configured = os.getenv("AEROLENS_USER_SOURCES_DIR", "").strip()
+    return Path(configured) if configured else DEFAULT_USER_SOURCES_DIR
+
+
+def _validate_optional_string(
+    value: Any,
+    field: str,
+    max_length: int,
+) -> str | None:
+    if value is None:
+        return None
+    if not isinstance(value, str):
+        raise UserDocumentError(field, f"{field} must be a string.")
+    stripped = value.strip()
+    if not stripped:
+        return None
+    if len(stripped) > max_length:
+        raise UserDocumentError(
+            field,
+            f"{field} must be at most {max_length} characters.",
+        )
+    if USER_CONTROL_CHARS_PATTERN.search(stripped):
+        raise UserDocumentError(field, f"{field} contains control characters.")
+    return stripped
+
+
+def validate_user_document_payload(
+    payload: dict[str, Any],
+) -> dict[str, Any]:
+    title = _validate_optional_string(
+        payload.get("title"),
+        "title",
+        MAX_USER_TITLE_CHARS,
+    )
+    if title is None:
+        raise UserDocumentError("title", "A title is required.")
+    text = payload.get("text")
+    if not isinstance(text, str) or not text.strip():
+        raise UserDocumentError("text", "Document text is required.")
+    if len(text) > MAX_USER_DOCUMENT_CHARS:
+        raise UserDocumentError(
+            "text",
+            f"Document text must be at most {MAX_USER_DOCUMENT_CHARS} characters.",
+        )
+    if USER_CONTROL_CHARS_PATTERN.search(text):
+        raise UserDocumentError(
+            "text",
+            "Document text contains binary or control characters.",
+        )
+    publisher = _validate_optional_string(payload.get("publisher"), "publisher", 160)
+    language = _validate_optional_string(payload.get("language"), "language", 16)
+    if language is not None and len(language) < 2:
+        raise UserDocumentError(
+            "language",
+            "language must be at least 2 characters.",
+        )
+    url = _validate_optional_string(payload.get("url"), "url", 1000)
+    if url is not None:
+        parsed = urlparse(url)
+        if parsed.scheme not in {"http", "https"} or not parsed.netloc:
+            raise UserDocumentError("url", "URL must be an http(s) address.")
+    sanitized = _sanitize_text(text)
+    if not sanitized.strip():
+        raise UserDocumentError("text", "Document text has no usable content.")
+    if len(_split_text(sanitized, MAX_CHUNK_CHARACTERS)) == 0:
+        raise UserDocumentError("text", "Document text has no usable content.")
+    return {
+        "title": title,
+        "publisher": publisher,
+        "url": url,
+        "language": language,
+        "text": text,
+    }
+
+
+_USER_STORE_LOCK = threading.Lock()
+
+
+def _user_document_paths(directory: Path) -> list[Path]:
+    if not directory.is_dir():
+        return []
+    return sorted(
+        path
+        for path in directory.glob("*.json")
+        if path.is_file() and USER_DOC_ID_PATTERN.fullmatch(path.stem)
+    )
+
+
+def list_user_documents(directory: Path | None = None) -> list[UserDocument]:
+    resolved = directory or user_sources_dir()
+    documents: list[UserDocument] = []
+    for path in _user_document_paths(resolved):
+        try:
+            payload = _load_json(path)
+            if not isinstance(payload, dict):
+                continue
+            documents.append(UserDocument.from_record(payload))
+        except (OSError, ValueError, TypeError):
+            continue
+    return sorted(documents, key=lambda document: (document.added_at, document.id))
+
+
+def save_user_document(
+    payload: dict[str, Any],
+    directory: Path | None = None,
+) -> UserDocument:
+    resolved = directory or user_sources_dir()
+    normalized = validate_user_document_payload(payload)
+    with _USER_STORE_LOCK:
+        documents = list_user_documents(resolved)
+        if len(documents) >= MAX_USER_DOCUMENTS:
+            raise UserDocumentError(
+                "text",
+                f"At most {MAX_USER_DOCUMENTS} user documents are allowed.",
+            )
+        identifier = f"user-{uuid4().hex[:12]}"
+        added_at = (
+            datetime.now(UTC)
+            .replace(microsecond=0)
+            .isoformat()
+            .replace("+00:00", "Z")
+        )
+        chunks = _split_text(
+            _sanitize_text(normalized["text"]),
+            MAX_CHUNK_CHARACTERS,
+        )
+        document = UserDocument(
+            id=identifier,
+            title=normalized["title"],
+            publisher=normalized["publisher"],
+            url=normalized["url"],
+            language=normalized["language"],
+            text=normalized["text"],
+            added_at=added_at,
+            chunk_count=len(chunks),
+        )
+        resolved.mkdir(parents=True, exist_ok=True)
+        target = resolved / f"{identifier}.json"
+        temporary = resolved / f"{identifier}.json.tmp"
+        temporary.write_text(
+            json.dumps(document.as_record(), ensure_ascii=False, indent=2)
+            + "\n",
+            encoding="utf-8",
+        )
+        os.replace(temporary, target)
+        return document
+
+
+def remove_user_document(
+    document_id: str,
+    directory: Path | None = None,
+) -> UserDocument:
+    if USER_DOC_ID_PATTERN.fullmatch(document_id) is None:
+        raise KeyError(document_id)
+    resolved = directory or user_sources_dir()
+    with _USER_STORE_LOCK:
+        target = resolved / f"{document_id}.json"
+        if not target.is_file():
+            raise KeyError(document_id)
+        payload = _load_json(target)
+        if not isinstance(payload, dict):
+            raise KeyError(document_id)
+        document = UserDocument.from_record(payload)
+        target.unlink()
+        return document
+
+
+def user_chunks_for_document(document: UserDocument) -> list[KnowledgeChunk]:
+    parts = _split_text(_sanitize_text(document.text), MAX_CHUNK_CHARACTERS)
+    chunks: list[KnowledgeChunk] = []
+    for index, text_part in enumerate(parts, start=1):
+        chunks.append(
+            KnowledgeChunk(
+                id=f"{document.id}#{index}",
+                origin_fragment_id=document.id,
+                title=document.title,
+                text=text_part,
+                category="user_document",
+                language=document.language or "unknown",
+                applicability={},
+                source_ids=[document.id],
+                valid_from=None,
+                valid_until=None,
+                retrieval_status="full",
+                content_nature="user_provided",
+                uncertainty_notes=(
+                    "Added by the user in this session; not verified by the project."
+                ),
+                mvp_priority=False,
+                keywords=[],
+                places_aliases=[],
+                dates={
+                    "retrievedAt": None,
+                    "updatedAt": None,
+                    "publishedDate": None,
+                    "validFrom": None,
+                    "validUntil": None,
+                },
+                origin="user",
+                user_document_id=document.id,
+                user_added_at=document.added_at,
+                verified=False,
+            )
+        )
+    return chunks
+
+
+def load_user_chunks(directory: Path | None = None) -> list[KnowledgeChunk]:
+    return [
+        chunk
+        for document in list_user_documents(directory)
+        for chunk in user_chunks_for_document(document)
+    ]
+
+
+def user_source_metadata(document_id: str) -> dict[str, Any] | None:
+    document = next(
+        (
+            candidate
+            for candidate in list_user_documents()
+            if candidate.id == document_id
+        ),
+        None,
+    )
+    if document is None:
+        return None
+    item: dict[str, Any] = {
+        "id": document.id,
+        "type": "user_provided",
+        "label": document.title,
+        "synthetic": False,
+        "retrievedAt": None,
+        "updatedAt": None,
+        "checkedDate": document.added_at[:10],
+        "retrievalStatus": "full",
+        "notes": (
+            "Added by the user in this session; not verified by the project."
+        ),
+    }
+    if document.url is not None:
+        item["url"] = document.url
+    return item
 
 
 @dataclass(frozen=True)
@@ -345,6 +688,10 @@ class KnowledgeSearchHit:
             "dates": self.chunk.dates,
             "uncertainty_notes": self.chunk.uncertainty_notes,
             "content": self.chunk.text,
+            "origin": self.chunk.origin,
+            "userProvided": self.chunk.origin == "user",
+            "verified": self.chunk.verified,
+            "addedAt": self.chunk.user_added_at,
         }
 
 
@@ -451,6 +798,22 @@ def _tokenize(text: str) -> list[str]:
         if folded != token:
             tokens.append(token)
     return tokens
+
+
+def _documents_overlap(left: KnowledgeChunk, right: KnowledgeChunk) -> bool:
+    left_title = _lexical_text(left.title)
+    right_title = _lexical_text(right.title)
+    if left_title and left_title == right_title:
+        return True
+    left_tokens = set(_tokenize(left.text))
+    right_tokens = set(_tokenize(right.text))
+    if not left_tokens or not right_tokens:
+        return False
+    return (
+        len(left_tokens & right_tokens)
+        / min(len(left_tokens), len(right_tokens))
+        >= 0.82
+    )
 
 
 def _truncate(value: Any, limit: int) -> str | None:
@@ -894,13 +1257,19 @@ class KnowledgeBaseIndex:
         index_dir: Path,
         include_transit: bool,
     ) -> None:
-        self.chunks = list(chunks)
-        self.embeddings = _normalise_matrix(embeddings)
+        self.curated_chunks = list(chunks)
+        self.curated_embeddings = _normalise_matrix(embeddings)
         self.embedder = embedder
         self.corpus_hash = corpus_hash
         self.index_dir = index_dir
         self.include_transit = include_transit
-        self._bm25 = _BM25Scorer(self.chunks)
+        self.user_chunks: list[KnowledgeChunk] = []
+        self.user_embeddings = np.empty(
+            (0, embedder.dimension),
+            dtype=np.float32,
+        )
+        self._mutation_lock = threading.Lock()
+        self._reload_user_layer()
 
     @property
     def index_path(self) -> Path:
@@ -1055,6 +1424,97 @@ class KnowledgeBaseIndex:
             handle.write("\n")
         os.replace(temp_index, index_path)
         os.replace(temp_metadata, metadata_path)
+
+    def _rebuild_combined(self) -> None:
+        self.chunks = [*self.curated_chunks, *self.user_chunks]
+        if self.user_chunks:
+            self.embeddings = _normalise_matrix(
+                np.vstack(
+                    [self.curated_embeddings, self.user_embeddings]
+                )
+            )
+        else:
+            self.embeddings = self.curated_embeddings
+        self._bm25 = _BM25Scorer(self.chunks)
+
+    def _reload_user_layer(self) -> None:
+        with self._mutation_lock:
+            chunks = load_user_chunks() if user_documents_enabled() else []
+            if chunks:
+                embeddings = self.embedder.embed_documents(
+                    [chunk.indexable_text() for chunk in chunks]
+                )
+            else:
+                embeddings = np.empty(
+                    (0, self.embedder.dimension),
+                    dtype=np.float32,
+                )
+            self.user_chunks = chunks
+            self.user_embeddings = _normalise_matrix(embeddings)
+            self._rebuild_combined()
+
+    def add_user_document(self, payload: dict[str, Any]) -> dict[str, Any]:
+        document = save_user_document(payload)
+        chunks = user_chunks_for_document(document)
+        try:
+            embeddings = self.embedder.embed_documents(
+                [chunk.indexable_text() for chunk in chunks]
+            )
+        except Exception:
+            remove_user_document(document.id)
+            raise
+        with self._mutation_lock:
+            self.user_chunks.extend(chunks)
+            self.user_embeddings = _normalise_matrix(
+                np.vstack([self.user_embeddings, embeddings])
+            )
+            self._rebuild_combined()
+        return document.summary()
+
+    def delete_user_document(self, document_id: str) -> dict[str, Any]:
+        document = remove_user_document(document_id)
+        with self._mutation_lock:
+            kept = [
+                (chunk, embedding)
+                for chunk, embedding in zip(
+                    self.user_chunks,
+                    self.user_embeddings,
+                    strict=False,
+                )
+                if chunk.user_document_id != document_id
+            ]
+            self.user_chunks = [chunk for chunk, _ in kept]
+            if kept:
+                self.user_embeddings = _normalise_matrix(
+                    np.vstack([embedding for _, embedding in kept])
+                )
+            else:
+                self.user_embeddings = np.empty(
+                    (0, self.embedder.dimension),
+                    dtype=np.float32,
+                )
+            self._rebuild_combined()
+        return document.summary()
+
+    def _resolve_user_conflicts(
+        self,
+        hits: list[KnowledgeSearchHit],
+    ) -> tuple[list[KnowledgeSearchHit], list[str]]:
+        kept: list[KnowledgeSearchHit] = []
+        conflicts: list[str] = []
+        for hit in hits:
+            if hit.chunk.origin == "user" and any(
+                _documents_overlap(hit.chunk, curated_chunk)
+                for curated_chunk in self.curated_chunks
+            ):
+                conflicts.append(
+                    "A document added by you closely matched a verified "
+                    "curated source. The verified curated source was used "
+                    "instead; the added document is not treated as official."
+                )
+                continue
+            kept.append(hit)
+        return kept, conflicts
 
     def _eligible_indices(
         self,
@@ -1241,7 +1701,7 @@ class KnowledgeBaseIndex:
             if index in semantic_rank:
                 fused_score += 2.0 / (60 + semantic_rank[index])
             if index in lexical_rank:
-                fused_score += 0.8 / (60 + lexical_rank[index])
+                fused_score += 2.0 / (60 + lexical_rank[index])
             fused_score += exact_boost
             fused_score += _topic_boost(self.chunks[index], concepts)
             if self.chunks[index].mvp_priority:
@@ -1281,11 +1741,41 @@ class KnowledgeBaseIndex:
             current = deduped.get(origin_id)
             if current is None or hit.fused_score > current.fused_score:
                 deduped[origin_id] = hit
-        hits = sorted(
+        ranked_hits = sorted(
             deduped.values(),
             key=lambda candidate: candidate.fused_score,
             reverse=True,
-        )[: max(1, min(10, top_k))]
+        )
+        result_limit = max(1, min(10, top_k))
+        hits = ranked_hits[:result_limit]
+        # Reciprocal-rank fusion can bury a strong lexical match when the
+        # embedding score is noisy, especially for a newly added document.
+        # Keep the best hit from each layer when it clearly matches.
+        for origin in ("curated", "user"):
+            best = next(
+                (
+                    candidate
+                    for candidate in ranked_hits
+                    if candidate.chunk.origin == origin
+                ),
+                None,
+            )
+            if best is None or any(hit is best for hit in hits):
+                continue
+            if not (
+                best.lexical_score >= 4.5
+                or best.semantic_score >= 0.81
+            ):
+                continue
+            if len(hits) >= result_limit:
+                hits = [*hits[: result_limit - 1], best]
+                hits.sort(
+                    key=lambda candidate: candidate.fused_score,
+                    reverse=True,
+                )
+            else:
+                hits.append(best)
+        hits, user_conflicts = self._resolve_user_conflicts(hits)
 
         needs_clarification, clarification_reason = (
             self._needs_carrier_clarification(query, resolved_carrier)
@@ -1305,6 +1795,7 @@ class KnowledgeBaseIndex:
             if hit.chunk.uncertainty_notes
             and "conflict" in hit.chunk.content_nature
         ][:5]
+        conflicts.extend(user_conflicts)
         return KnowledgeSearchOutcome(
             status="match",
             hits=hits,
@@ -1339,6 +1830,14 @@ def get_default_knowledge_index() -> KnowledgeBaseIndex:
 def reset_default_knowledge_index() -> None:
     global _DEFAULT_INDEX
     _DEFAULT_INDEX = None
+
+
+def add_user_document(payload: dict[str, Any]) -> dict[str, Any]:
+    return get_default_knowledge_index().add_user_document(payload)
+
+
+def delete_user_document(document_id: str) -> dict[str, Any]:
+    return get_default_knowledge_index().delete_user_document(document_id)
 
 
 def search_knowledge(
