@@ -7,7 +7,14 @@ from pathlib import Path
 from typing import Any
 
 from .flights import get_flight_service
-from .rag_index import DEFAULT_CORPUS_DIR, load_source_registry
+from .rag_index import (
+    DEFAULT_CORPUS_DIR,
+    MAX_USER_DOCUMENT_CHARS,
+    MAX_USER_DOCUMENTS,
+    list_user_documents,
+    load_source_registry,
+    user_documents_enabled,
+)
 
 
 RETRIEVAL_STATUS_BY_LABEL = {
@@ -96,4 +103,12 @@ def build_source_whitelist(
         },
         "sources": approved_sources,
         "liveProviders": [get_flight_service().provider_descriptor()],
+        "userDocuments": {
+            "enabled": user_documents_enabled(),
+            "maxDocuments": MAX_USER_DOCUMENTS,
+            "maxChars": MAX_USER_DOCUMENT_CHARS,
+        },
+        "userAddedDocuments": [
+            document.summary() for document in list_user_documents()
+        ],
     }
