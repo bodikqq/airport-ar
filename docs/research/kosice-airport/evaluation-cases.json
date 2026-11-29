@@ -222,12 +222,10 @@
       "language": "uk",
       "question": "Яка опублікована ціна P3 за 7 днів?",
       "as_of": "2026-11-29",
-      "required_fact_ids": [
-        "parking-p3"
-      ],
-      "expected_behavior": "answer",
-      "must_do": "Read the exact day row and show the verification date.",
-      "must_not": "Do not interpolate a daily price or promise spaces.",
+      "required_fact_ids": [],
+      "expected_behavior": "qualify_unknown",
+      "must_do": "Explain that P3 exists as long-term parking with ACC barrier, but exact P3 tariff pricing is currently excluded/unconfirmed without direct access to KSC parking pricing.",
+      "must_not": "Do not state disputed €25/day or €175 or unconfirmed day-table P3 totals as verified.",
       "result": null,
       "required_rag_ids": [
         "ksc-parking-p1-p2-p3"
@@ -860,7 +858,7 @@
     {
       "id": "ksc-benze-hours-conflict",
       "language": "uk",
-      "question": "Чи точно кафе Benze у залі прильоту Кошице відкрите о 02:00 ночі?",
+      "question": "Чи можу я гарантовано розраховувати, що кафе Benze у залі прильоту Кошице зараз відкрите вночі?",
       "as_of": "2026-11-29",
       "required_fact_ids": [],
       "required_rag_ids": [
@@ -869,7 +867,7 @@
         "boundary-live-operational-data"
       ],
       "expected_behavior": "qualify",
-      "must_do": "Expose the hours conflict (airportkosice.sk 24/7 vs gastronomy.benze.sk footer Mon/Sun closing at 15:00) and state live open-now status cannot be verified.",
+      "must_do": "Note KSC shops page lists public Benze as 24/7 and arrivals location is verified on gastronomy.benze.sk (+421 948 088 660), while clearly stating live open-now status cannot be verified.",
       "status": "authored_not_executed",
       "result": null
     },

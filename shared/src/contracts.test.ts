@@ -19,6 +19,7 @@ import {
   validatePose,
   validateRoute,
   validateSource,
+  validateSourceV11,
 } from "./index.js";
 import type { CalibratedMapPosition, NavigationMap } from "./types.js";
 
@@ -35,11 +36,11 @@ function cloneCalibratedPosition(): CalibratedMapPosition {
 }
 
 describe("canonical fixtures", () => {
-  it("accepts the connected illustrative map with four destinations", () => {
+  it("accepts the connected illustrative map with five destinations", () => {
     const result = validateMap(mapFixture);
 
     expect(result.valid).toBe(true);
-    expect(result.value?.destinations).toHaveLength(4);
+    expect(result.value?.destinations).toHaveLength(5);
     expect(result.value?.geometryStatus).toBe("illustrative");
     expect(result.value?.sources[0].synthetic).toBe(true);
   });
@@ -110,6 +111,109 @@ describe("source provenance", () => {
     expect(
       validateSource({ ...syntheticSource, synthetic: false }).valid,
     ).toBe(false);
+  });
+});
+
+describe("source provenance v1.1", () => {
+  const source = {
+    id: "ryanair-cutoff",
+    type: "official" as const,
+    label: "Ryanair check-in and bag-drop cut-off",
+    url: "https://example.test/ryanair-cutoff",
+    synthetic: false,
+    retrievedAt: null,
+    updatedAt: null,
+    checkedDate: "2026-11-29",
+    publishedDate: "2026-11-10",
+    retrievalStatus: "partial" as const,
+    notes: "Calendar dates remain calendar dates.",
+  };
+
+  it("accepts nullable timestamps and calendar dates", () => {
+    expect(validateSourceV11(source).valid).toBe(true);
+    expect(validateSource(source).valid).toBe(true);
+    expect(
+      validateSourceV11({
+        ...source,
+        retrievedAt: "2026-11-29T10:11:12Z",
+      }).valid,
+    ).toBe(true);
+  });
+
+  it("requires provenance for non-synthetic sources", () => {
+    const {
+      checkedDate: _checkedDate,
+      publishedDate: _publishedDate,
+      ...candidate
+    } = source;
+    expect(validateSourceV11(candidate).valid).toBe(false);
+  });
+
+  it("rejects date-only updatedAt and fabricated timestamp padding", () => {
+    expect(
+      validateSourceV11({ ...source, updatedAt: "2026-11-29" }).valid,
+    ).toBe(false);
+  });
+
+  it("rejects invalid retrieval status and missing official URL", () => {
+    expect(
+      validateSourceV11({ ...source, retrievalStatus: "complete" }).valid,
+    ).toBe(false);
+    const { url: _url, ...missingUrl } = source;
+    expect(validateSourceV11(missingUrl).valid).toBe(false);
+  });
+});
+
+describe("chat response v1.1", () => {
+  it("accepts a live response with v1.1 sources", () => {
+    const result = validateChatResponse({
+      id: "chat-live-rag",
+      contractVersion: "1.1.0",
+      mode: "live",
+      message: "Check the operating carrier before applying a bag limit.",
+      actions: [],
+      sources: [
+        {
+          id: "ryanair-cutoff",
+          type: "official",
+          label: "Ryanair check-in and bag-drop cut-off",
+          url: "https://example.test/ryanair-cutoff",
+          synthetic: false,
+          retrievedAt: null,
+          updatedAt: null,
+          checkedDate: "2026-11-29",
+          retrievalStatus: "partial",
+        },
+      ],
+      createdAt: "2026-11-29T10:11:12Z",
+    });
+
+    expect(result.valid).toBe(true);
+    expect(result.value?.contractVersion).toBe("1.1.0");
+  });
+
+  it("rejects a v1.1 response containing invalid source provenance", () => {
+    const result = validateChatResponse({
+      id: "chat-live-rag",
+      contractVersion: "1.1.0",
+      mode: "live",
+      message: "Airport guidance.",
+      actions: [],
+      sources: [
+        {
+          id: "official-without-date",
+          type: "official",
+          label: "Official source",
+          url: "https://example.test/source",
+          synthetic: false,
+          retrievedAt: null,
+          updatedAt: null,
+        },
+      ],
+      createdAt: "2026-11-29T10:11:12Z",
+    });
+
+    expect(result.valid).toBe(false);
   });
 });
 
@@ -216,8 +320,13 @@ describe("map semantic validation", () => {
 
   it("rejects distinct nodes at the same geometric position", () => {
     const candidate = cloneMap();
-    candidate.nodes[4].x = candidate.nodes[1].x;
-    candidate.nodes[4].z = candidate.nodes[1].z;
+    const pharmacy = candidate.nodes.find((node) => node.id === "pharmacy-node");
+    const main = candidate.nodes.find((node) => node.id === "main-junction");
+    if (pharmacy === undefined || main === undefined) {
+      throw new Error("Expected demo nodes are missing.");
+    }
+    pharmacy.x = main.x;
+    pharmacy.z = main.z;
     const result = validateMap(candidate);
 
     expect(result.valid).toBe(false);

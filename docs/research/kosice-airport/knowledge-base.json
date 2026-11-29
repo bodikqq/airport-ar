@@ -974,14 +974,14 @@
       "id": "parking-p3",
       "category": "parking",
       "title": "P3 long-stay tariff",
-      "summary": "P3 publishes a day-based tariff; use the listed rows rather than interpolate.",
+      "summary": "Excluded from active retrieval pending direct P3 tariff verification (conflicts with other extracted/snippet figures).",
       "source_ids": [
         "parking-en",
         "parking-sk"
       ],
       "last_verified": "2026-11-29",
-      "evidence_status": "supported_by_page",
-      "retrieval_eligible": true,
+      "evidence_status": "excluded_unconfirmed_disputed",
+      "retrieval_eligible": false,
       "valid_from": null,
       "valid_until": null,
       "time_sensitivity": "daily",
@@ -1828,14 +1828,35 @@
       "data": {
         "automatic_entitlement": false,
         "compensation_bands": [
-          {"amount_eur": 250, "scope": "routes up to 1500 km"},
-          {"amount_eur": 400, "scope": "intra-EU over 1500 km; other routes over 1500 through 3500 km"},
-          {"amount_eur": 600, "scope": "remaining routes"}
+          {
+            "amount_eur": 250,
+            "scope": "routes up to 1500 km"
+          },
+          {
+            "amount_eur": 400,
+            "scope": "intra-EU over 1500 km; other routes over 1500 through 3500 km"
+          },
+          {
+            "amount_eur": 600,
+            "scope": "remaining routes"
+          }
         ],
         "notice_exception_rules": [
-          {"notice_days_at_least": 14},
-          {"notice_days_at_least": 7, "notice_days_less_than": 14, "rerouting_departure_earlier_max_hours": 2, "rerouting_arrival_delay_less_than_hours": 4},
-          {"notice_days_at_least": 0, "notice_days_less_than": 7, "rerouting_departure_earlier_max_hours": 1, "rerouting_arrival_delay_less_than_hours": 2}
+          {
+            "notice_days_at_least": 14
+          },
+          {
+            "notice_days_at_least": 7,
+            "notice_days_less_than": 14,
+            "rerouting_departure_earlier_max_hours": 2,
+            "rerouting_arrival_delay_less_than_hours": 4
+          },
+          {
+            "notice_days_at_least": 0,
+            "notice_days_less_than": 7,
+            "rerouting_departure_earlier_max_hours": 1,
+            "rerouting_arrival_delay_less_than_hours": 2
+          }
         ],
         "not_a_complete_eligibility_calculator": true,
         "possible_reduction_percent": 50,

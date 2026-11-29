@@ -123,8 +123,8 @@
         "BENZE signage"
       ],
       "access_conditions": "Public access; no boarding pass required.",
-      "opening_hours": "CONFLICT: airportkosice.sk states open 24/7, whereas gastronomy.benze.sk shared footer lists Mon 08:00-15:00, Tue-Thu 08:00-22:00, Fri 08:00-23:00, Sat 08:30-23:00, Sun 08:30-15:00 (same as city branch).",
-      "hours_type": "conflicting_published_hours",
+      "opening_hours": "KSC shops page states open 24/7; live open-now status cannot be confirmed statically (website footer hours of city café removed).",
+      "hours_type": "published_24h",
       "accessibility": null,
       "contacts": {
         "phone": "+421 948 088 660",
@@ -142,7 +142,7 @@
         "airport-food",
         "ksc-benze-prilety"
       ],
-      "verification_status": "verified_operator_with_hours_conflict",
+      "verification_status": "verified_operator_plus_official_extract",
       "live_open_status": null,
       "coordinates": null,
       "map_node_id": null,
@@ -1491,7 +1491,7 @@
         "Parkovisko P3",
         "dlhodobé parkovanie KSC"
       ],
-      "purpose": "Camera-monitored long-term parking with own turnoff and ACC-equipped entrance/exit barrier (€25 first/each started day).",
+      "purpose": "Camera-monitored long-term parking with own turnoff and ACC-equipped entrance/exit barrier (tariff schedule excluded pending direct re-verification).",
       "terminal": "Airport Parking Approach",
       "floor_label": "Outdoor surface",
       "floor_id": null,
@@ -1513,9 +1513,7 @@
       "contacts": {
         "email": "parking@airportkosice.sk"
       },
-      "fact_ids": [
-        "parking-p3"
-      ],
+      "fact_ids": [],
       "rag_ids": [
         "ksc-parking-p1-p2-p3",
         "ksc-terminal-layout-zones"
@@ -1526,7 +1524,7 @@
         "parking-en",
         "parking-sk"
       ],
-      "verification_status": "verified_official_diagram",
+      "verification_status": "verified_official_diagram_tariff_excluded",
       "live_open_status": null,
       "coordinates": null,
       "map_node_id": null,

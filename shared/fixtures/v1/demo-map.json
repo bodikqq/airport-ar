@@ -40,6 +40,13 @@
       "name": "Gate A1 entrance"
     },
     {
+      "id": "gate-a2-node",
+      "x": 18,
+      "z": 14,
+      "kind": "service",
+      "name": "Gate A2 entrance"
+    },
+    {
       "id": "pharmacy-node",
       "x": -6,
       "z": 8,
@@ -109,6 +116,14 @@
       "bidirectional": true,
       "lengthMeters": 6,
       "accessible": true
+    },
+    {
+      "id": "edge-help-gate-a2",
+      "from": "help-desk-node",
+      "to": "gate-a2-node",
+      "bidirectional": true,
+      "lengthMeters": 6,
+      "accessible": true
     }
   ],
   "destinations": [
@@ -120,8 +135,36 @@
       "aliases": [
         "gate a1",
         "a1",
+        "gate 1",
         "my gate",
-        "departure gate"
+        "departure gate",
+        "brána a1",
+        "brana a1",
+        "bránu a1",
+        "branu a1",
+        "brána 1",
+        "brana 1",
+        "bránu 1",
+        "branu 1"
+      ]
+    },
+    {
+      "id": "gate-a2",
+      "name": "Gate A2",
+      "category": "gate",
+      "nodeId": "gate-a2-node",
+      "aliases": [
+        "gate a2",
+        "a2",
+        "gate 2",
+        "brána a2",
+        "brana a2",
+        "bránu a2",
+        "branu a2",
+        "brána 2",
+        "brana 2",
+        "bránu 2",
+        "branu 2"
       ]
     },
     {
@@ -132,7 +175,10 @@
       "aliases": [
         "pharmacy",
         "chemist",
-        "medicine"
+        "medicine",
+        "lekáreň",
+        "lekarne",
+        "lekaren"
       ]
     },
     {
@@ -144,7 +190,11 @@
         "restroom",
         "toilet",
         "washroom",
-        "bathroom"
+        "bathroom",
+        "toaleta",
+        "toalety",
+        "záchod",
+        "zachod"
       ]
     },
     {
@@ -155,7 +205,10 @@
       "aliases": [
         "help desk",
         "information",
-        "information desk"
+        "information desk",
+        "informácie",
+        "informacie",
+        "pomoc"
       ]
     }
   ],

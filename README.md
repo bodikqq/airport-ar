@@ -223,11 +223,19 @@ web client generates a fresh `web-…` id per page load. In live mode the
 response `mode` is `live`; the mock assistant ignores the id but still accepts
 it.
 
-The assistant is intentionally small and deterministic. It resolves demo
-destination aliases, `STOP_NAVIGATION`, and the seeded `DEMO-100` flight when no
-conflicting flight context is supplied. An explicitly unknown `demoFlightId`
-returns no action and an unknown outcome for gate/status questions. It does not
-call an LLM, start a route, or invent coordinates.
+The mock assistant is intentionally small and deterministic. It distinguishes
+information questions (`Where is Gate A1?`) from explicit navigation commands
+(`Take me to Gate A1`, `Change my route to Gate A2`, `Zmeň mi trasu na bránu 2`),
+resolves EN/SK destination aliases, reports ambiguity, and handles
+`STOP_NAVIGATION` plus the seeded `DEMO-100` flight. An explicitly unknown
+`demoFlightId` returns no action and an unknown outcome for gate/status
+questions. It does not call an LLM, start a route, or invent coordinates.
+
+The web page now uses the platform-neutral `shared/src/core/` modules to keep
+session navigation state, validate structured actions, replace an active route,
+and ignore stale responses. It still uses a labelled synthetic calibrated
+position; real headset tracking and XR rendering are not connected. See
+[docs/navigation-core-manual-testing.md](docs/navigation-core-manual-testing.md).
 
 When the local API is unreachable, including when Vite's proxy returns a
 non-JSON 502/503/504 gateway response, the web page marks itself offline and
@@ -241,7 +249,8 @@ shown instead of being replaced by a fixture.
 - `web/`: real non-XR page, same-origin API client, and a runtime-neutral
   adapter interface. No XR implementation or fake tracking.
 - `shared/`: canonical Draft 2020-12 schemas, TypeScript contracts, semantic
-  map validation, and development fixtures.
+  map validation, development fixtures, and the DOM-free assistant,
+  navigation, route-planning, and voice-input core.
 - `backend/`: FastAPI endpoints, independent Python contract validation, and a
   deterministic mock assistant.
 - `docs/`: contract ownership/version workflow and pending workstream

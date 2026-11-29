@@ -4,7 +4,7 @@
   "airport": "KSC",
   "total_fragments": 66,
   "mvp_priority_count": 37,
-  "notes": "Upgraded RAG corpus v2.0 fixing language mismatches, time-period mixing (Bus 23 & DPMK fares split by validity), carrier mixing inside KSC FAQ, false full-text labels on WAF-partial fragments, and mvp_priority misalignment. Adds direct KSC visual SVG parking/forecourt evidence, Priority Pass Business Lounge specs, BENZE operator & transfer data, LPS SR LZKZ metadata, Slovak Civil Aviation Act 143/1998 screening obligation, ICAO 2024 1,519 SDR MC99 update, EU 2026/2202 entry-into-force vs application distinction, and 4 additional KSC terminal practical scenarios.",
+  "notes": "Upgraded RAG corpus v2.0 fixing language mismatches, time-period mixing (Bus 23 & DPMK fares split by validity), carrier mixing inside KSC FAQ, false full-text labels on WAF-partial fragments, and mvp_priority misalignment. Adds direct KSC visual SVG parking/forecourt evidence, Priority Pass Business Lounge specs, BENZE operator & transfer data, LPS SR LZKZ metadata, Slovak Civil Aviation Act 143/1998 screening obligation, ICAO 2024 1,519 SDR MC99 update, EU 2026/2202 entry-into-force vs application distinction, and 4 additional KSC terminal practical scenarios. Excluded unconfirmed P3 pricing and disputed BENZE Františkánska 1 footer hours comparison.",
   "fragments": [
     {
       "id": "faq-ksc-arrival-time",
@@ -383,7 +383,7 @@
       "category": "faq",
       "block": "A_FAQ_KSC",
       "language": "en",
-      "content": "[OFFICIAL SOURCE DATA — UNAVAILABLE FAQ BODY]: Košice Airport FAQ lists questions on terminal opening hours and staying/sleeping overnight, but direct fetch to EN & SK FAQ pages returned HTTP 403 WAF on 2026-11-29 and answers were NOT extracted earlier.\n[VERIFIED PARTIAL TIMINGS ONLY]: Official SVG parking map confirms parking P1/P2/P3 is 'Open 24/7'; LZKZ AIP AD 2.3 shows ATS/Customs/Handling H24; KSC food page calls public Benze 24h (conflicting with benze.sk footer hours); Business Lounge closes overnight per Priority Pass hours (Mon/Tue/Fri/Sat 03:30-15:30 etc.).\n[GAP]: Whether passenger terminal doors stay open 24h for overnight waiting/sleeping is NOT verified — confirm directly via info desk (+421 55 6832 232).",
+      "content": "[OFFICIAL SOURCE DATA — UNAVAILABLE FAQ BODY]: Košice Airport FAQ lists questions on terminal opening hours and staying/sleeping overnight, but direct fetch to EN & SK FAQ pages returned HTTP 403 WAF on 2026-11-29 and answers were NOT extracted earlier.\n[VERIFIED PARTIAL TIMINGS ONLY]: Official SVG parking map confirms parking P1/P2/P3 is 'Open 24/7'; LZKZ AIP AD 2.3 shows ATS/Customs/Handling H24; KSC food extract describes public Benze as 24h (live status unconfirmed); Business Lounge closes overnight per Priority Pass hours (Mon/Tue/Fri/Sat 03:30-15:30 etc.).\n[GAP]: Whether passenger terminal doors stay open 24h for overnight waiting/sleeping is NOT verified — confirm directly via info desk (+421 55 6832 232).",
       "synthesis_note": null,
       "source_id": "airport-faq",
       "source_ids": [
@@ -477,7 +477,7 @@
       "category": "airport_info",
       "block": "B_AIRPORT_INFO",
       "language": "en",
-      "content": "[OFFICIAL SOURCE DATA — KSC FOOD EXTRACT + BENZE OPERATOR PAGES]:\nCafés and bars at Košice Airport separated strictly by access zone:\n1. Public / Landside (before security):\n   - Fénix Fly Caffe: inside terminal T2 next to departures hall + summer outdoor terrace; hours linked to departures.\n   - BENZE (public / Arrivals Hall — gastronomy.benze.sk/benze-prilety/): phone +421 948 088 660, manager@benze.sk. HOURS CONFLICT: airportkosice.sk lists 24/7 for public Benze, whereas gastronomy.benze.sk shared footer lists Mon 08:00-15:00, Tue-Thu 08:00-22:00, Fri 08:00-23:00, Sat 08:30-23:00, Sun 08:30-15:00.\n2. Airside (after security control, Schengen/general departure side before passport control):\n   - Bar Runway 01-19: immediately on the left after security control on the way to gates A and B; departure-aligned.\n   - BENZE (Departures / Gate D — gastronomy.benze.sk/benze-odlety/): next to departure gate D; departure-aligned per KSC page.\n3. Airside Non-Schengen (after BOTH security AND passport control):\n   - Bar Taxiway Alfa: at Gate G beyond passport control; departure-aligned.\n[UNVERIFIED GAP]: Retail / Duty Free shop tab on airportkosice.sk remained inaccessible (403 WAF).",
+      "content": "[OFFICIAL SOURCE DATA — KSC FOOD EXTRACT + BENZE OPERATOR PAGES]:\nCafés and bars at Košice Airport separated strictly by access zone:\n1. Public / Landside (before security):\n   - Fénix Fly Caffe: inside terminal T2 next to departures hall + summer outdoor terrace; hours linked to departures.\n   - BENZE (public / Arrivals Hall — gastronomy.benze.sk/benze-prilety/): phone +421 948 088 660, manager@benze.sk; KSC shops extract lists public-terminal Benze as 24/7, while live current open status cannot be verified without an operational feed.\n2. Airside (after security control, Schengen/general departure side before passport control):\n   - Bar Runway 01-19: immediately on the left after security control on the way to gates A and B; departure-aligned.\n   - BENZE (Departures / Gate D — gastronomy.benze.sk/benze-odlety/): next to departure gate D; departure-aligned per KSC page.\n3. Airside Non-Schengen (after BOTH security AND passport control):\n   - Bar Taxiway Alfa: at Gate G beyond passport control; departure-aligned.\n[UNVERIFIED GAP]: Retail / Duty Free shop tab on airportkosice.sk remained inaccessible (403 WAF).",
       "synthesis_note": null,
       "source_id": "airport-food",
       "source_ids": [
@@ -518,7 +518,7 @@
         "Schengen",
         "non-Schengen"
       ],
-      "content_nature": "official_with_conflict_synthesis",
+      "content_nature": "official_excerpt_and_synthesis",
       "archive_path": null
     },
     {
@@ -661,7 +661,7 @@
       "category": "parking",
       "block": "B_AIRPORT_INFO",
       "language": "en",
-      "content": "[OFFICIAL SOURCE DATA — KSC PARKING MAPS (200 OK SVG) & PRICING PAGES (403 PARTIAL)]:\n- Visual diagram confirmation (mapa-parking-EN.svg / mapa-parking-SK.svg): All zones labeled 'Open 24/7' / 'Otvorené 24/7'. Approach road splits into 'Turnoff to P3' vs straight 'P1 a P2'. Three ACD pay stations sit on sidewalk outside Departures; P2 includes 3 marked wheelchair-accessible bays beside its barrier; exit barriers on P1, P2, AND P3 ALL display orange 'ACC' markers (card-only barrier exit terminals).\n- P1 (Pick-up/drop-off oval): First 10 min free (max 2 free entries per calendar day combined across P1+P2); €5 per commenced 15 min thereafter.\n- P2 (Short-term, south of P1): UNRESOLVED PROSE vs TABLE CONFLICT — prose mixes 'first 10 min free' vs 'first 5 min free' and promises '€3/hour', while published table shows non-linear tiers (€3/€6/€10/€14/€17/€20/€23) and 1h-interval €23 cap.\n- P3 (Long-term, camera-monitored): Separate entrance/exit with ACC; €25 first day and €25 each subsequent started day (weekly cost depends on exact entry-to-exit duration, up to 7 started days = €175).\n- Exit card payment prose conflict: EN prose says P2/P3 vs SK prose says P1/P2, whereas official SVG diagram marks ACC at all three (P1, P2, P3). Contact: parking@airportkosice.sk. Advance booking is NOT available; live space count unknown.",
+      "content": "[OFFICIAL SOURCE DATA — KSC PARKING MAPS (200 OK SVG) & PRICING PAGES (403 PARTIAL)]:\n- Visual diagram confirmation (mapa-parking-EN.svg / mapa-parking-SK.svg): All zones labeled 'Open 24/7' / 'Otvorené 24/7'. Approach road splits into 'Turnoff to P3' vs straight 'P1 a P2'. Three ACD pay stations sit on sidewalk outside Departures; P2 includes 3 marked wheelchair-accessible bays beside its barrier; exit barriers on P1, P2, AND P3 ALL display orange 'ACC' markers (card-only barrier exit terminals).\n- P1 (Pick-up/drop-off oval): First 10 min free (max 2 free entries per calendar day combined across P1+P2); €5 per commenced 15 min thereafter.\n- P2 (Short-term, south of P1): UNRESOLVED PROSE vs TABLE CONFLICT — prose mixes 'first 10 min free' vs 'first 5 min free' and promises '€3/hour', while published table shows non-linear tiers (€3/€6/€10/€14/€17/€20/€23) and 1h-interval €23 cap.\n- P3 (Long-term, camera-monitored): Separate entrance/exit with ACC barrier shown on official SVG map. NOTE: P3 tariff amounts are EXCLUDED as unconfirmed pending direct re-verification on KSC parking portal.\n- Exit card payment prose conflict: EN prose says P2/P3 vs SK prose says P1/P2, whereas official SVG diagram marks ACC at all three (P1, P2, P3). Contact: parking@airportkosice.sk. Advance booking is NOT available; live space count unknown.",
       "synthesis_note": null,
       "source_id": "parking-en",
       "source_ids": [
@@ -688,7 +688,7 @@
       },
       "section": "Parking tariffs & conditions",
       "retrieval_status": "частковий",
-      "uncertainty_notes": "Contains verified EN/SK exit-card conflict and P2 prose-vs-table conflict; direct fetch returned 403 WAF on 2026-11-29.",
+      "uncertainty_notes": "Contains verified EN/SK exit-card conflict and P2 prose-vs-table conflict; direct fetch returned 403 WAF on 2026-11-29. Unconfirmed P3 price schedule excluded from model context.",
       "mvp_priority": true,
       "keywords": [
         "parking",
@@ -2759,13 +2759,13 @@
     },
     {
       "id": "ksc-benze-operators-and-transfer",
-      "title": "BENZE Airport cafés (Arrivals/Departures) and BENZE Transfer — operator facts & hours conflict",
+      "title": "BENZE Airport cafés (Arrivals/Departures) and BENZE Transfer — operator facts & contacts",
       "category": "airport_info",
       "block": "B_AIRPORT_INFO",
       "language": "en",
-      "content_nature": "official_with_conflict_synthesis",
-      "content": "[OFFICIAL SOURCE DATA — BENZE OPERATOR SITES (200 OK)]:\n- Operator: B&Z Group s.r.o. (Košice).\n- Airport Café Branches: 'BENZE – príletová hala' (Arrivals Hall, gastronomy.benze.sk/benze-prilety/) and 'BENZE – odletová hala' (Departures Hall, gastronomy.benze.sk/benze-odlety/); contact +421 948 088 660, manager@benze.sk.\n- EXPLICIT HOURS CONFLICT: Both airport subpages display the shared website footer hours of city café Františkánska 1 (Mon 08:00-15:00, Tue-Thu 08:00-22:00, Fri 08:00-23:00, Sat 08:30-23:00, Sun 08:30-15:00), whereas airportkosice.sk states the public-terminal Benze is open 24/7 and Gate D Benze follows departure schedules. Treat live open status as unconfirmed.\n- BENZE Transfer (transfer.benze.sk): Official partner outside terminal ('PRED TERMINÁLOM LETISKA KOŠICE'); +421 940 645 645, transfer@benze.sk; minimum airport walk-up fare €25, pre-booked minimum €30, €1.80 start + €1.80/km, night booking (22:00-06:00) within Košice €35.",
-      "synthesis_note": "Directly fetched 200 OK operator pages compared against KSC shops extract to preserve hours conflict.",
+      "content_nature": "structured_official_source",
+      "content": "[OFFICIAL SOURCE DATA — BENZE OPERATOR SITES (200 OK)]:\n- Operator: B&Z Group s.r.o. (Košice).\n- Airport Café Branches: 'BENZE – príletová hala' (Arrivals Hall, gastronomy.benze.sk/benze-prilety/) and 'BENZE – odletová hala' (Departures Hall, gastronomy.benze.sk/benze-odlety/); contact +421 948 088 660, manager@benze.sk. KSC page lists public-terminal Benze 24/7 and Gate D Benze as departure-aligned; note live open-now status is not confirmed.\n- BENZE Transfer (transfer.benze.sk): Official partner outside terminal ('PRED TERMINÁLOM LETISKA KOŠICE'); +421 940 645 645, transfer@benze.sk; minimum airport walk-up fare €25, pre-booked minimum €30, €1.80 start + €1.80/km, night booking (22:00-06:00) within Košice €35.",
+      "synthesis_note": "Removed disputed Františkánska 1 footer comparison; preserved verified BENZE Airport branch identities, contacts and BENZE Transfer tariff.",
       "source_id": "ksc-benze-prilety",
       "source_ids": [
         "ksc-benze-prilety",
@@ -2786,14 +2786,17 @@
       },
       "section": "BENZE Arrivals / Departures / Transfer",
       "retrieval_status": "повний текст",
-      "uncertainty_notes": "Operator pages fetched 200 OK; shared footer hours conflict with airportkosice.sk 24h claim.",
+      "uncertainty_notes": "Website footer hours belonging to city branch Františkánska 1 were excluded to avoid false conflict with airport branches.",
       "mvp_priority": false,
       "keywords": [
         "BENZE",
         "prílety",
         "odlety",
         "BENZE Transfer",
-        "opening hours conflict"
+        "BENZE",
+        "prílety",
+        "odlety",
+        "BENZE Transfer"
       ],
       "archive_path": "sources/web/ksc-benze-prilety.txt"
     },
@@ -2967,8 +2970,8 @@
       "block": "G_PRACTICAL_SCENARIOS",
       "language": "uk",
       "content_nature": "grounded_author_synthesis",
-      "content": "[АВТОРСЬКИЙ СИНТЕЗ ІЗ ПЕРЕВІРЕНИХ ДЖЕРЕЛ]\nВибір закладів залежить від того, у якій зоні ви перебуваєте:\n1. ДО контролю безпеки (публічна зона / landside — доступно і зустрічаючим):\n   - **Fénix Fly Caffe:** біля залу вильоту в T2 (кава, напої, влітку тераса; працює під час вильотів).\n   - **BENZE (приліт / публічна частина):** підтверджена точка в залі прильоту (`gastronomy.benze.sk/benze-prilety/`, +421 948 088 660). Увага щодо годин: сайт KSC вказує 24/7, тоді як футер benze.sk показує обмежений графік (Пн/Нд до 15:00) — наявність роботи «прямо зараз» не гарантована.\n2. ПІСЛЯ контролю безпеки (Шенген / загальна зона airside — потрібен посадковий):\n   - **Bar Runway 01-19:** одразу ліворуч після контролю на шляху до гейтів A та B.\n   - **BENZE (відліт / біля гейту D):** кава, напої, випічка поруч із гейтом D.\n   - **Business Lounge (1-й поверх за контролем):** закуски та напої за правом класу/карти (Priority Pass/LoungeKey/DragonPass/Star Alliance Gold) або за €29 (макс. 2 год, дрес-код без сандалів, шортів та майок).\n3. ПОЗА Шенгеном (лише після паспортного контролю для вильоту поза Шенген):\n   - **Bar Taxiway Alfa:** біля гейту G.",
-      "synthesis_note": "Maps verified KSC dining & lounge options cleanly across landside, airside Schengen, and airside non-Schengen zones with Benze hours conflict.",
+      "content": "[АВТОРСЬКИЙ СИНТЕЗ ІЗ ПЕРЕВІРЕНИХ ДЖЕРЕЛ]\nВибір закладів залежить від того, у якій зоні ви перебуваєте:\n1. ДО контролю безпеки (публічна зона / landside — доступно і зустрічаючим):\n   - **Fénix Fly Caffe:** біля залу вильоту в T2 (кава, напої, влітку тераса; працює під час вильотів).\n   - **BENZE (приліт / публічна частина):** підтверджена точка в залі прильоту (`gastronomy.benze.sk/benze-prilety/`, +421 948 088 660; витяг KSC вказує 24/7, однак фактичне «відкрито зараз» не гарантується без оперативного каналу).\n2. ПІСЛЯ контролю безпеки (Шенген / загальна зона airside — потрібен посадковий):\n   - **Bar Runway 01-19:** одразу ліворуч після контролю на шляху до гейтів A та B.\n   - **BENZE (відліт / біля гейту D):** кава, напої, випічка поруч із гейтом D.\n   - **Business Lounge (1-й поверх за контролем):** закуски та напої за правом класу/карти (Priority Pass/LoungeKey/DragonPass/Star Alliance Gold) або за €29 (макс. 2 год, дрес-код без сандалів, шортів та майок).\n3. ПОЗА Шенгеном (лише після паспортного контролю для вильоту поза Шенген):\n   - **Bar Taxiway Alfa:** біля гейту G.",
+      "synthesis_note": "Maps verified KSC dining & lounge options cleanly across landside, airside Schengen, and airside non-Schengen zones; disputed Františkánska footer comparison removed.",
       "source_id": "airport-food",
       "source_ids": [
         "airport-food",
@@ -2990,7 +2993,7 @@
       },
       "section": "Practical Scenario — Dining by Zone",
       "retrieval_status": "частковий",
-      "uncertainty_notes": "Live open-now status unknown; Benze hours conflict between KSC page and benze.sk footer.",
+      "uncertainty_notes": "Live open-now status unknown.",
       "mvp_priority": true,
       "keywords": [
         "де поїсти",

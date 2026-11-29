@@ -1,19 +1,33 @@
 import {
+  AssistantService,
+  NavigationService,
+  validateCalibratedPosition,
   validateChatResponse,
   validateMap,
 } from "@aerolens/shared";
 import type {
+  AssistantTurn,
+  CalibratedMapPosition,
   ChatResponse,
   Destination,
   NavigationAction,
+  NavigationActionResult,
   NavigationMap,
+  NavigationState,
   SourceMetadata,
 } from "@aerolens/shared";
+import bundledCalibratedPosition from "@aerolens/shared/fixtures/v1/demo-calibrated-position.json";
 import bundledChatFixture from "@aerolens/shared/fixtures/v1/demo-chat-response.json";
 import bundledMapFixture from "@aerolens/shared/fixtures/v1/demo-map.json";
 
-import { ApiClientError, getHealth, getMap, sendChat } from "./api/client";
+import {
+  ApiClientError,
+  getHealth,
+  getMap,
+  sendChatRequest,
+} from "./api/client";
 import "./styles.css";
+import { VoiceInput as WebVoiceInput } from "./voice";
 
 const chatForm = requireElement<HTMLFormElement>("chat-form");
 const messageInput = requireElement<HTMLInputElement>("message");
@@ -33,11 +47,25 @@ const dataStatus = document.querySelector<HTMLDivElement>(".data-status");
 const destinationList = requireElement<HTMLDivElement>("destination-list");
 const destinationCount = requireElement<HTMLSpanElement>("destination-count");
 const mapProvenance = requireElement<HTMLDivElement>("map-provenance");
+const navigationStatus = requireElement<HTMLSpanElement>("navigation-status");
+const navigationBody = requireElement<HTMLDivElement>("navigation-body");
+const cancelRouteButton =
+  requireElement<HTMLButtonElement>("cancel-route-button");
 
 const localMapResult = validateMap(bundledMapFixture);
 if (!localMapResult.valid || localMapResult.value === undefined) {
   throw new Error("The bundled demo map does not satisfy the shared contract.");
 }
+
+const demoPositionResult = validateCalibratedPosition(
+  bundledCalibratedPosition,
+);
+if (!demoPositionResult.valid || demoPositionResult.value === undefined) {
+  throw new Error(
+    "The bundled demo calibrated position does not satisfy the shared contract.",
+  );
+}
+const demoCalibratedPosition: CalibratedMapPosition = demoPositionResult.value;
 
 let activeMap: NavigationMap = localMapResult.value;
 
@@ -70,8 +98,35 @@ let backendMode: "mock" | "live" | undefined;
 
 function connectedStatusText(): string {
   return backendMode === "live"
-    ? "Local API connected (live mode)"
+    ? "Live KSC knowledge assistant connected"
     : "Local API connected";
+}
+
+function createAssistant(navigation: NavigationService): AssistantService {
+  return new AssistantService({
+    navigation,
+    conversationId,
+    transport: (request, options) =>
+      sendChatRequest(request, options?.signal),
+  });
+}
+
+let navigationService = new NavigationService({
+  map: activeMap,
+  position: demoCalibratedPosition.mapPosition,
+});
+let assistantService = createAssistant(navigationService);
+let unsubscribeNavigation = navigationService.subscribe(renderNavigation);
+
+function rebuildServices(map: NavigationMap): void {
+  unsubscribeNavigation();
+  activeMap = map;
+  navigationService = new NavigationService({
+    map,
+    position: demoCalibratedPosition.mapPosition,
+  });
+  assistantService = createAssistant(navigationService);
+  unsubscribeNavigation = navigationService.subscribe(renderNavigation);
 }
 
 function renderMap(map: NavigationMap): void {
@@ -92,8 +147,11 @@ function renderMap(map: NavigationMap): void {
     const sourceLabel = document.createElement("span");
     sourceLabel.textContent = source.label;
     const timestamp = document.createElement("time");
-    timestamp.dateTime = source.updatedAt;
-    timestamp.textContent = `Updated ${formatTimestamp(source.updatedAt)}`;
+    const updatedAt = source.updatedAt ?? source.retrievedAt;
+    if (updatedAt !== null) {
+      timestamp.dateTime = updatedAt;
+    }
+    timestamp.textContent = `Updated ${formatTimestamp(updatedAt)}`;
     mapProvenance.append(geometry, sourceLabel, timestamp);
   }
 }
@@ -136,6 +194,7 @@ function createDestinationCard(destination: Destination): HTMLElement {
 
 function setLoading(isLoading: boolean): void {
   submitButton.disabled = isLoading;
+  voiceButton.disabled = isLoading;
   submitButton.toggleAttribute("aria-busy", isLoading);
   messageInput.readOnly = isLoading;
   if (isLoading) {
@@ -171,6 +230,8 @@ function renderResponse(
   response: ChatResponse,
   origin: "api" | "fixture",
   notice?: string,
+  messageOverride?: string,
+  actionResults?: NavigationActionResult[],
 ): void {
   responseOrigin.textContent =
     origin === "api"
@@ -179,27 +240,11 @@ function renderResponse(
         : "Mock API response"
       : "Bundled fixture fallback";
   responseMode.textContent = origin === "api" ? response.mode : "fixture";
+  const message = messageOverride ?? response.message;
   responseMessage.textContent =
-    notice === undefined ? response.message : `${notice} ${response.message}`;
+    notice === undefined ? message : `${notice} ${message}`;
 
-  responseAction.replaceChildren();
-  if (response.actions.length === 0) {
-    const noAction = document.createElement("p");
-    noAction.className = "no-action";
-    noAction.textContent = "No navigation action was returned.";
-    responseAction.append(noAction);
-  } else {
-    const action = response.actions[0];
-    const destinationIssue = validateActionDestination(action, activeMap);
-    if (destinationIssue !== undefined) {
-      const invalid = document.createElement("p");
-      invalid.className = "action-invalid";
-      invalid.textContent = destinationIssue;
-      responseAction.append(invalid);
-    } else {
-      responseAction.append(createActionView(action));
-    }
-  }
+  renderActionResults(response.actions, actionResults);
 
   responseSources.replaceChildren(
     ...response.sources.map((source) => createSourceItem(source)),
@@ -212,6 +257,59 @@ function renderResponse(
       ? `Validated contract response received at ${new Date().toLocaleTimeString()}`
       : "Backend unavailable; static contract fixture displayed";
   requestState.append(complete);
+}
+
+function renderActionResults(
+  actions: NavigationAction[],
+  results?: NavigationActionResult[],
+): void {
+  responseAction.replaceChildren();
+  if (actions.length === 0) {
+    const noAction = document.createElement("p");
+    noAction.className = "no-action";
+    noAction.textContent = "No navigation action was returned.";
+    responseAction.append(noAction);
+    return;
+  }
+
+  actions.forEach((action, index) => {
+    const result = results?.[index];
+    if (result === undefined) {
+      const destinationIssue = validateActionDestination(action, activeMap);
+      if (destinationIssue !== undefined) {
+        const invalid = document.createElement("p");
+        invalid.className = "action-invalid";
+        invalid.textContent = destinationIssue;
+        responseAction.append(invalid);
+      } else {
+        responseAction.append(createActionView(action));
+      }
+      return;
+    }
+
+    const wrapper = document.createElement("div");
+    wrapper.className = "action-view";
+    const type = document.createElement("code");
+    type.textContent = action.type;
+    wrapper.append(type);
+    if (action.type === "START_NAVIGATION") {
+      const destination = document.createElement("span");
+      destination.textContent = `destinationId: ${action.destinationId}`;
+      wrapper.append(destination);
+    }
+    const note = document.createElement("p");
+    if (result.ok) {
+      note.textContent =
+        result.kind === "cancel"
+          ? "Applied by the shared navigation core: route cancelled."
+          : "Applied by the shared navigation core: active route replaced.";
+    } else {
+      wrapper.className = "action-view action-invalid";
+      note.textContent = `Rejected ${result.code}: ${result.message}`;
+    }
+    wrapper.append(note);
+    responseAction.append(wrapper);
+  });
 }
 
 function validateActionDestination(
@@ -256,10 +354,22 @@ function createSourceItem(source: SourceMetadata): HTMLLIElement {
   const badges = document.createElement("span");
   badges.className = "source-meta";
   badges.textContent = source.synthetic ? "Synthetic" : source.type;
+  if (source.retrievalStatus !== undefined) {
+    const retrievalStatus = document.createElement("span");
+    retrievalStatus.className = "source-meta source-meta--status";
+    retrievalStatus.textContent = source.retrievalStatus.replace("-", " ");
+    badges.append(" ", retrievalStatus);
+  }
 
+  const sourceDate = selectSourceDate(source);
   const updated = document.createElement("time");
-  updated.dateTime = source.updatedAt;
-  updated.textContent = `Updated ${formatTimestamp(source.updatedAt)}`;
+  if (sourceDate.value !== undefined && sourceDate.value !== null) {
+    updated.dateTime = sourceDate.value;
+  }
+  updated.textContent =
+    sourceDate.value === null
+      ? "Date unknown"
+      : `${sourceDate.label} ${formatTimestamp(sourceDate.value)}`;
 
   item.append(label, badges, updated);
   if (source.url !== undefined) {
@@ -273,15 +383,99 @@ function createSourceItem(source: SourceMetadata): HTMLLIElement {
   return item;
 }
 
-function formatTimestamp(value: string): string {
+function selectSourceDate(source: SourceMetadata): {
+  label: string;
+  value: string | null | undefined;
+} {
+  if (source.updatedAt !== null && source.updatedAt !== undefined) {
+    return { label: "Updated", value: source.updatedAt };
+  }
+  if (source.publishedDate !== undefined) {
+    return { label: "Published", value: source.publishedDate };
+  }
+  if (source.retrievedAt !== null && source.retrievedAt !== undefined) {
+    return { label: "Retrieved", value: source.retrievedAt };
+  }
+  if (source.checkedDate !== undefined) {
+    return { label: "Checked", value: source.checkedDate };
+  }
+  return { label: "Date", value: null };
+}
+
+function formatTimestamp(value: string | null | undefined): string {
+  if (value === undefined || value === null || value.trim().length === 0) {
+    return "Date unknown";
+  }
   const date = new Date(value);
   if (Number.isNaN(date.valueOf())) {
-    return value;
+    return "Date unknown";
   }
   return date.toLocaleString(undefined, {
     dateStyle: "medium",
     timeStyle: "short",
   });
+}
+
+function renderNavigation(state: NavigationState): void {
+  navigationStatus.textContent = state.status;
+  cancelRouteButton.disabled = state.route === null && state.destination === null;
+  navigationBody.replaceChildren();
+
+  if (state.position !== null) {
+    appendNavigationRow(
+      "Position",
+      `${state.position.x.toFixed(1)}, ${state.position.z.toFixed(1)} m (labelled demo position)`,
+    );
+  } else {
+    appendNavigationRow(
+      "Position",
+      "No calibrated position. A position source is required to build a route.",
+    );
+  }
+
+  if (state.destination !== null) {
+    appendNavigationRow(
+      "Target",
+      `${state.destination.name} (${state.destination.id})`,
+    );
+  }
+
+  if (state.route !== null) {
+    appendNavigationRow(
+      "Route",
+      `${state.route.estimatedDistanceMeters} m, about ${state.route.estimatedDurationSeconds} s, ${state.route.segments.length} segments`,
+    );
+  }
+
+  if (state.synthetic) {
+    appendNavigationRow(
+      "Data",
+      "Synthetic demo graph; not a physically verified terminal route.",
+    );
+  }
+
+  if (state.lastError !== undefined) {
+    const error = document.createElement("p");
+    error.className = "navigation-error";
+    error.textContent = `${state.lastError.code}: ${state.lastError.message}`;
+    navigationBody.append(error);
+  }
+
+  if (
+    state.destination === null &&
+    state.route === null &&
+    state.lastError === undefined
+  ) {
+    appendNavigationRow("Session", "No active route in this browser session.");
+  }
+}
+
+function appendNavigationRow(label: string, value: string): void {
+  const row = document.createElement("p");
+  const strong = document.createElement("strong");
+  strong.textContent = `${label}: `;
+  row.append(strong, document.createTextNode(value));
+  navigationBody.append(row);
 }
 
 async function initialize(): Promise<void> {
@@ -292,6 +486,7 @@ async function initialize(): Promise<void> {
     const health = await getHealth();
     backendMode = health.mode;
     const remoteMap = await getMap();
+    rebuildServices(remoteMap);
     renderMap(remoteMap);
     setApiStatus(connectedStatusText(), "ok");
   } catch {
@@ -299,19 +494,34 @@ async function initialize(): Promise<void> {
   }
 }
 
-chatForm.addEventListener("submit", async (event) => {
-  event.preventDefault();
-  const message = messageInput.value.trim();
+let requestInFlight = false;
+
+async function submitMessage(message: string): Promise<void> {
   if (message.length === 0) {
     showError("Message required", "Enter a question or destination request.");
     messageInput.focus();
     return;
   }
+  if (requestInFlight) {
+    return;
+  }
 
+  requestInFlight = true;
   setLoading(true);
   try {
-    const response = await sendChat(message, undefined, { conversationId });
-    renderResponse(response, "api");
+    const turn: AssistantTurn = await assistantService.sendMessage(message, {
+      calibratedPosition: demoCalibratedPosition,
+    });
+    if (turn.stale) {
+      return;
+    }
+    renderResponse(
+      turn.response,
+      "api",
+      undefined,
+      turn.message,
+      turn.actionResults,
+    );
     setApiStatus(connectedStatusText(), "ok");
   } catch (error) {
     if (error instanceof ApiClientError && error.kind === "network") {
@@ -332,9 +542,15 @@ chatForm.addEventListener("submit", async (event) => {
       showError("Assistant request failed", "An unexpected client error occurred.");
     }
   } finally {
+    requestInFlight = false;
     setLoading(false);
     messageInput.readOnly = false;
   }
+}
+
+chatForm.addEventListener("submit", (event) => {
+  event.preventDefault();
+  void submitMessage(messageInput.value.trim());
 });
 
 document.querySelectorAll<HTMLButtonElement>("[data-prompt]").forEach((button) => {
@@ -342,6 +558,53 @@ document.querySelectorAll<HTMLButtonElement>("[data-prompt]").forEach((button) =
     messageInput.value = button.dataset.prompt ?? "";
     messageInput.focus();
   });
+});
+
+const voiceButton = requireElement<HTMLButtonElement>("voice-button");
+const voiceStatus = requireElement<HTMLElement>("voice-status");
+const voice = new WebVoiceInput({
+  onState: (state) => {
+    const recording = state === "recording";
+    voiceButton.classList.toggle("is-recording", recording);
+    voiceButton.setAttribute("aria-pressed", String(recording));
+    voiceButton.setAttribute("aria-label", recording ? "Stop recording and send" : "Record a voice question");
+    voiceButton.title = recording ? "Stop recording and send" : "Record a voice question";
+    voiceButton.disabled = state === "requesting" || state === "transcribing";
+    messageInput.disabled = state !== "idle";
+    submitButton.disabled = state !== "idle";
+    if (state === "recording") voiceStatus.textContent = "Listening… Click the microphone again to send.";
+    if (state === "requesting") voiceStatus.textContent = "Allow microphone access in your browser.";
+    if (state === "transcribing") voiceStatus.textContent = "Recognizing speech…";
+  },
+  onTranscript: (text) => {
+    messageInput.value = text;
+    voiceStatus.textContent = `You said: ${text}`;
+    void submitMessage(text);
+  },
+  onError: (message) => { voiceStatus.textContent = message; },
+});
+voiceButton.addEventListener("click", () => {
+  if (voice.state === "recording") voice.stop();
+  else void voice.start();
+});
+window.addEventListener("keydown", (event) => {
+  if (event.key === "Escape" && voice.state !== "idle") {
+    voice.cancel();
+    voiceStatus.textContent = "Recording cancelled.";
+  }
+});
+window.addEventListener("pagehide", () => {
+  voice.cancel();
+  assistantService.cancelPending();
+});
+
+cancelRouteButton.addEventListener("click", () => {
+  assistantService.cancelPending();
+  navigationService.cancelRoute();
+  requestState.replaceChildren();
+  const cancelled = document.createElement("span");
+  cancelled.textContent = "Route cancelled in the shared navigation core.";
+  requestState.append(cancelled);
 });
 
 void initialize();

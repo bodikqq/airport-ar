@@ -89,13 +89,25 @@ function expectValid<T>(
   return result.value;
 }
 
-async function fetchJson(path: string, init?: RequestInit): Promise<unknown> {
+async function fetchJson(
+  path: string,
+  init?: RequestInit,
+  externalSignal?: AbortSignal,
+): Promise<unknown> {
   const controller = new AbortController();
   let timedOut = false;
   const timeoutId = setTimeout(() => {
     timedOut = true;
     controller.abort();
   }, REQUEST_TIMEOUT_MS);
+  const abortFromExternal = () => controller.abort();
+  if (externalSignal?.aborted) {
+    controller.abort();
+  } else {
+    externalSignal?.addEventListener("abort", abortFromExternal, {
+      once: true,
+    });
+  }
 
   try {
     let response: Response;
@@ -129,6 +141,7 @@ async function fetchJson(path: string, init?: RequestInit): Promise<unknown> {
     return body;
   } finally {
     clearTimeout(timeoutId);
+    externalSignal?.removeEventListener("abort", abortFromExternal);
   }
 }
 
@@ -161,28 +174,42 @@ export async function getFlightInfo(
   );
 }
 
+export async function sendChatRequest(
+  request: ChatRequest,
+  signal?: AbortSignal,
+): Promise<ChatResponse> {
+  return expectValid(
+    validateChatResponse(
+      await fetchJson(
+        "/assistant/chat",
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            Accept: "application/json",
+          },
+          body: JSON.stringify(request),
+        },
+        signal,
+      ),
+    ),
+    "Assistant response",
+  );
+}
+
 export async function sendChat(
   message: string,
   calibratedPosition?: CalibratedMapPosition,
   context?: ChatContext,
+  signal?: AbortSignal,
 ): Promise<ChatResponse> {
-  const request: ChatRequest = {
-    contractVersion: CONTRACT_VERSION,
-    message,
-    ...(calibratedPosition === undefined ? {} : { calibratedPosition }),
-    ...(context === undefined ? {} : { context }),
-  };
-  return expectValid(
-    validateChatResponse(
-      await fetchJson("/assistant/chat", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          Accept: "application/json",
-        },
-        body: JSON.stringify(request),
-      }),
-    ),
-    "Assistant response",
+  return sendChatRequest(
+    {
+      contractVersion: CONTRACT_VERSION,
+      message,
+      ...(calibratedPosition === undefined ? {} : { calibratedPosition }),
+      ...(context === undefined ? {} : { context }),
+    },
+    signal,
   );
 }

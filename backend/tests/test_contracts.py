@@ -5,6 +5,7 @@ import json
 from pathlib import Path
 
 from app.contracts import (
+    CHAT_RESPONSE_CONTRACT_VERSION,
     validate_calibrated_position_contract,
     validate_contract,
     validate_map_contract,
@@ -111,6 +112,95 @@ def test_source_provenance_rules_reject_contradictions() -> None:
     )
 
 
+def source_v11() -> dict:
+    return {
+        "id": "ryanair-cutoff",
+        "type": "official",
+        "label": "Ryanair check-in and bag-drop cut-off",
+        "url": "https://example.test/ryanair-cutoff",
+        "synthetic": False,
+        "retrievedAt": None,
+        "updatedAt": None,
+        "checkedDate": "2026-11-29",
+        "publishedDate": "2026-11-10",
+        "retrievalStatus": "partial",
+        "notes": "Calendar dates remain calendar dates.",
+    }
+
+
+def test_source_v11_accepts_nullable_timestamps_and_calendar_dates() -> None:
+    source = source_v11()
+    assert validate_contract("source-v1.1", source) == []
+    assert validate_contract("source-v1.1", {**source, "retrievedAt": "2026-11-29T10:11:12Z"}) == []
+
+    synthetic = {
+        **source,
+        "id": "synthetic-v11-source",
+        "type": "synthetic",
+        "synthetic": True,
+        "retrievedAt": None,
+        "updatedAt": None,
+    }
+    synthetic.pop("checkedDate")
+    synthetic.pop("publishedDate")
+    assert validate_contract("source-v1.1", synthetic) == []
+
+
+def test_source_v11_rejects_missing_provenance_and_fabricated_dates() -> None:
+    no_provenance = source_v11()
+    no_provenance["checkedDate"] = None
+    no_provenance["publishedDate"] = None
+    assert_rejected(
+        validate_contract("source-v1.1", no_provenance),
+        "ANYOF",
+    )
+
+    date_only_updated = source_v11()
+    date_only_updated["updatedAt"] = "2026-11-29"
+    assert_rejected(validate_contract("source-v1.1", date_only_updated))
+
+    invalid_checked_date = source_v11()
+    invalid_checked_date["checkedDate"] = "29/11/2026"
+    assert_rejected(validate_contract("source-v1.1", invalid_checked_date))
+
+    missing_url = source_v11()
+    missing_url.pop("url")
+    assert_rejected(validate_contract("source-v1.1", missing_url), "REQUIRED")
+
+    contradictory = source_v11()
+    contradictory["synthetic"] = True
+    assert_rejected(validate_contract("source-v1.1", contradictory), "CONST")
+
+    invalid_status = source_v11()
+    invalid_status["retrievalStatus"] = "complete"
+    assert_rejected(validate_contract("source-v1.1", invalid_status))
+
+    long_notes = source_v11()
+    long_notes["notes"] = "x" * 501
+    assert_rejected(validate_contract("source-v1.1", long_notes), "MAXLENGTH")
+
+
+def test_chat_response_v11_dispatches_independently_from_v1() -> None:
+    response = {
+        "id": "chat-live-rag",
+        "contractVersion": CHAT_RESPONSE_CONTRACT_VERSION,
+        "mode": "live",
+        "message": "Check the operating carrier before applying a bag limit.",
+        "actions": [],
+        "sources": [source_v11()],
+        "createdAt": "2026-11-29T10:11:12Z",
+    }
+    assert validate_contract("chat-response", response) == []
+
+    invalid = copy.deepcopy(response)
+    invalid["sources"][0]["updatedAt"] = "2026-11-29"
+    assert_rejected(validate_contract("chat-response", invalid))
+
+    wrong_version = copy.deepcopy(response)
+    wrong_version["contractVersion"] = "1.0.0"
+    assert_rejected(validate_contract("chat-response", wrong_version))
+
+
 def test_chat_request_accepts_calibrated_map_position() -> None:
     request = {
         "contractVersion": "1.0.0",
@@ -192,8 +282,14 @@ def test_map_semantics_reject_disconnection() -> None:
 
 def test_map_semantics_reject_colocated_and_mismatched_edges() -> None:
     colocated = copy.deepcopy(fixture("demo-map.json"))
-    colocated["nodes"][4]["x"] = colocated["nodes"][1]["x"]
-    colocated["nodes"][4]["z"] = colocated["nodes"][1]["z"]
+    pharmacy = next(
+        node for node in colocated["nodes"] if node["id"] == "pharmacy-node"
+    )
+    main = next(
+        node for node in colocated["nodes"] if node["id"] == "main-junction"
+    )
+    pharmacy["x"] = main["x"]
+    pharmacy["z"] = main["z"]
     assert_rejected(
         validate_map_contract(colocated),
         "ZERO_LENGTH_GEOMETRY",

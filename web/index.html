@@ -33,8 +33,8 @@
             <p class="eyebrow">Web foundation</p>
             <h1 id="page-title">Ask the demo terminal.</h1>
             <p class="lede">
-              Explore fixture destinations and exercise the validated mock
-              assistant contract. No physical route is active.
+              Explore fixture destinations and exercise validated assistant
+              actions with a demo route state. No physical route is active.
             </p>
           </div>
           <div class="data-status" role="status" aria-live="polite">
@@ -46,8 +46,9 @@
         <div class="notice" role="note">
           <strong>Illustrative workspace.</strong>
           <span>
-            The demo graph is synthetic and not measured. Assistant actions are
-            returned for inspection and are never executed by this page.
+            The demo graph and the browser route are synthetic and not
+            measured. Route changes use a labelled demo position; no real
+            headset tracking is connected on this page.
           </span>
         </div>
 
@@ -89,10 +90,17 @@
                   placeholder="Where is Gate A1?"
                   required
                 />
+                <button id="voice-button" class="voice-button" type="button" aria-label="Record a voice question" title="Record a voice question" aria-pressed="false">
+                  <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect x="9" y="2" width="6" height="12" rx="3" />
+                    <path d="M5 10v2a7 7 0 0 0 14 0v-2M12 19v3M8 22h8" />
+                  </svg>
+                </button>
                 <button class="primary-button" id="submit-button" type="submit">
                   Send
                 </button>
               </div>
+              <p id="voice-status" class="voice-status" role="status"></p>
               <div class="suggestions" aria-label="Example questions">
                 <button type="button" data-prompt="Where is Gate A1?">
                   Gate A1
@@ -102,6 +110,9 @@
                 </button>
                 <button type="button" data-prompt="Where is my gate?">
                   My demo gate
+                </button>
+                <button type="button" data-prompt="Change my route to Gate A2">
+                  Change to Gate A2
                 </button>
                 <button type="button" data-prompt="Stop navigation">
                   Stop
@@ -138,13 +149,27 @@
               <strong id="error-title">Request failed</strong>
               <p id="error-message"></p>
             </div>
+
+            <section class="navigation-state" id="navigation-state" aria-live="polite">
+              <div class="section-heading">
+                <div>
+                  <p class="eyebrow">Session navigation</p>
+                  <h3>Route state</h3>
+                </div>
+                <span class="mode-badge" id="navigation-status">Idle</span>
+              </div>
+              <div id="navigation-body" class="navigation-body"></div>
+              <button class="text-button" id="cancel-route-button" type="button" disabled>
+                Cancel route
+              </button>
+            </section>
           </section>
         </div>
       </main>
 
       <footer>
-        <span>AeroLens foundation issue #2</span>
-        <span>No tracking, routing, or live provider calls</span>
+        <span>AeroLens headset-readiness foundation</span>
+        <span>Demo routing only; no real tracking or physical navigation</span>
       </footer>
     </div>
 
