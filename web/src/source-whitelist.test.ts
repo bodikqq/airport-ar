@@ -1,21 +1,47 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
-import type { SourceWhitelistResponse } from "@aerolens/shared";
+import type {
+  SourceWhitelistResponse,
+  UserDocumentSummary,
+} from "@aerolens/shared";
 
-import { ApiClientError, getSourceWhitelist } from "./api/client";
 import {
+  ApiClientError,
+  addUserDocument,
+  deleteUserDocument,
+  getSourceWhitelist,
+} from "./api/client";
+import {
+  filterUserDocuments,
   filterWhitelistSources,
-  groupWhitelistSources,
   initSourceWhitelist,
   type SourceWhitelistElements,
 } from "./source-whitelist";
 
 vi.mock("./api/client", async (importOriginal) => {
   const actual = await importOriginal<typeof import("./api/client")>();
-  return { ...actual, getSourceWhitelist: vi.fn() };
+  return {
+    ...actual,
+    getSourceWhitelist: vi.fn(),
+    addUserDocument: vi.fn(),
+    deleteUserDocument: vi.fn(),
+  };
 });
 
 const mockedGetSourceWhitelist = vi.mocked(getSourceWhitelist);
+const mockedAddUserDocument = vi.mocked(addUserDocument);
+const mockedDeleteUserDocument = vi.mocked(deleteUserDocument);
+
+const addedDocument: UserDocumentSummary = {
+  id: "user-abc123def456",
+  title: "My airport notes",
+  publisher: "Passenger notes",
+  url: "https://example.test/notes",
+  language: "en",
+  addedAt: "2026-11-29T09:00:00Z",
+  chunkCount: 2,
+  verified: false,
+};
 
 const whitelist: SourceWhitelistResponse = {
   contractVersion: "1.1.0",
@@ -60,9 +86,18 @@ const whitelist: SourceWhitelistResponse = {
       enabled: false,
     },
   ],
+  userDocuments: {
+    enabled: true,
+    maxDocuments: 20,
+    maxChars: 300000,
+  },
+  userAddedDocuments: [addedDocument],
 };
 
-type Listener = (event?: { target?: unknown }) => void;
+type Listener = (event: {
+  target?: unknown;
+  preventDefault: () => void;
+}) => void;
 
 class FakeNode {
   readonly children: FakeNode[] = [];
@@ -91,11 +126,21 @@ class FakeNode {
   setAttribute(name: string, value: string): void {
     this.attributes.set(name, value);
   }
+
+  removeAttribute(name: string): void {
+    this.attributes.delete(name);
+  }
 }
 
 class FakeElement extends FakeNode {
   private readonly listeners = new Map<string, Listener[]>();
   value = "";
+  type = "";
+  checked = false;
+  disabled = false;
+  maxLength = 0;
+  accept = "";
+  files: Array<{ name: string }> | undefined;
   open = false;
   focused = false;
 
@@ -111,7 +156,7 @@ class FakeElement extends FakeNode {
 
   dispatch(type: string): void {
     for (const listener of this.listeners.get(type) ?? []) {
-      listener({ target: this });
+      listener({ target: this, preventDefault: () => undefined });
     }
   }
 
@@ -121,6 +166,11 @@ class FakeElement extends FakeNode {
 
   focus(): void {
     this.focused = true;
+  }
+
+  reset(): void {
+    this.value = "";
+    this.checked = false;
   }
 
   showModal(): void {
@@ -160,6 +210,10 @@ function collectAttribute(node: FakeNode, name: string): string[] {
   ];
 }
 
+function collectNodes(node: FakeNode): FakeNode[] {
+  return [node, ...node.children.flatMap(collectNodes)];
+}
+
 function makeElements() {
   const documentRef = new FakeDocument();
   const dialog = documentRef.createElement("dialog");
@@ -168,9 +222,20 @@ function makeElements() {
   const status = documentRef.createElement("div");
   const counts = documentRef.createElement("div");
   const filter = documentRef.createElement("input");
-  const groupBy = documentRef.createElement("select");
   const results = documentRef.createElement("div");
-  groupBy.value = "publisher";
+  const userList = documentRef.createElement("div");
+  const userDisabled = documentRef.createElement("p");
+  const userForm = documentRef.createElement("form");
+  const userTitle = documentRef.createElement("input");
+  const userPublisher = documentRef.createElement("input");
+  const userUrl = documentRef.createElement("input");
+  const userFile = documentRef.createElement("input");
+  const userText = documentRef.createElement("textarea");
+  const userConsent = documentRef.createElement("input");
+  const userSubmit = documentRef.createElement("button");
+  const userStatus = documentRef.createElement("p");
+  const userError = documentRef.createElement("p");
+  const liveProviders = documentRef.createElement("div");
 
   const elements = {
     dialog,
@@ -179,8 +244,20 @@ function makeElements() {
     status,
     counts,
     filter,
-    groupBy,
     results,
+    userList,
+    userDisabled,
+    userForm,
+    userTitle,
+    userPublisher,
+    userUrl,
+    userFile,
+    userText,
+    userConsent,
+    userSubmit,
+    userStatus,
+    userError,
+    liveProviders,
   } as unknown as SourceWhitelistElements;
 
   return {
@@ -191,17 +268,34 @@ function makeElements() {
     closeButton,
     counts,
     filter,
-    groupBy,
     results,
+    userList,
+    userDisabled,
+    userForm,
+    userTitle,
+    userPublisher,
+    userUrl,
+    userText,
+    userConsent,
+    userSubmit,
+    userStatus,
+    userError,
+    liveProviders,
   };
+}
+
+async function flush(): Promise<void> {
+  await new Promise((resolve) => setTimeout(resolve, 0));
 }
 
 beforeEach(() => {
   mockedGetSourceWhitelist.mockReset();
+  mockedAddUserDocument.mockReset();
+  mockedDeleteUserDocument.mockReset();
 });
 
 describe("source whitelist filtering", () => {
-  it("filters by title, publisher, and id", () => {
+  it("filters verified sources by title, publisher, id, and status", () => {
     expect(
       filterWhitelistSources(whitelist.sources, "commission").map(
         (source) => source.id,
@@ -212,28 +306,24 @@ describe("source whitelist filtering", () => {
         (source) => source.id,
       ),
     ).toEqual(["airport-home"]);
+    expect(
+      filterWhitelistSources(whitelist.sources, "partial").map(
+        (source) => source.id,
+      ),
+    ).toEqual(["airport-home"]);
     expect(filterWhitelistSources(whitelist.sources, "missing")).toEqual([]);
   });
 
-  it("groups by publisher or source type", () => {
-    expect(
-      groupWhitelistSources(whitelist.sources, "publisher").map(
-        (group) => group.label,
-      ),
-    ).toEqual(["Airport Košice", "European Commission"]);
-    expect(
-      groupWhitelistSources(whitelist.sources, "sourceType").map(
-        (group) => group.label,
-      ),
-    ).toEqual([
-      "official_legal_guidance",
-      "official_operator_information",
+  it("filters documents added by the user", () => {
+    expect(filterUserDocuments([addedDocument], "airport")).toEqual([
+      addedDocument,
     ]);
+    expect(filterUserDocuments([addedDocument], "missing")).toEqual([]);
   });
 });
 
 describe("source whitelist dialog", () => {
-  it("opens, renders counts, sources, and reveals live providers", async () => {
+  it("opens, renders counts, verified sources, user documents, and providers", async () => {
     mockedGetSourceWhitelist.mockResolvedValue(whitelist);
     const view = makeElements();
     const controller = initSourceWhitelist(
@@ -244,22 +334,26 @@ describe("source whitelist dialog", () => {
     await controller.open();
 
     expect(view.dialog.open).toBe(true);
-    expect(collectText(view.counts)).toContain("Total in registry");
-    expect(collectText(view.counts)).toContain("3");
+    expect(collectText(view.counts)).toContain("Verified");
+    expect(collectText(view.counts)).toContain("Added by you");
     expect(collectText(view.results)).toContain("Official airport homepage");
     expect(collectText(view.results)).toContain("Archived");
     expect(collectAttribute(view.results, "target")).toContain("_blank");
     expect(collectAttribute(view.results, "rel")).toContain(
       "noopener noreferrer",
     );
-    expect(collectText(view.results)).toContain("Live data providers");
-    expect(collectText(view.results)).toContain("Disabled");
+    expect(collectText(view.userList)).toContain("My airport notes");
+    expect(collectText(view.userList)).toContain("Unverified");
+    expect(collectText(view.liveProviders)).toContain("Live data providers");
+    expect(collectText(view.liveProviders)).toContain("Disabled");
+    expect(view.userForm.hidden).toBe(false);
+    expect(view.userDisabled.hidden).toBe(true);
 
     view.dialog.close();
     expect(view.openButton.focused).toBe(true);
   });
 
-  it("filters the rendered list and regroup by source type", async () => {
+  it("filters both sections", async () => {
     mockedGetSourceWhitelist.mockResolvedValue(whitelist);
     const view = makeElements();
     const controller = initSourceWhitelist(
@@ -274,10 +368,73 @@ describe("source whitelist dialog", () => {
       "Travel documents for EU nationals",
     );
     expect(collectText(view.results)).not.toContain("Official airport homepage");
+    expect(collectText(view.userList)).toContain("No documents added by you");
 
-    view.groupBy.value = "sourceType";
-    view.groupBy.dispatch("change");
-    expect(collectText(view.results)).toContain("official_legal_guidance");
+    view.filter.value = "airport notes";
+    view.filter.dispatch("input");
+    expect(collectText(view.userList)).toContain("My airport notes");
+  });
+
+  it("hides the add form when the server disables user documents", async () => {
+    mockedGetSourceWhitelist.mockResolvedValue({
+      ...whitelist,
+      userDocuments: { ...whitelist.userDocuments, enabled: false },
+    });
+    const view = makeElements();
+    const controller = initSourceWhitelist(view.elements, view.documentRef);
+
+    await controller.open();
+
+    expect(view.userForm.hidden).toBe(true);
+    expect(view.userDisabled.hidden).toBe(false);
+    expect(collectText(view.userDisabled)).toContain("disabled by the server");
+  });
+
+  it("adds a document and renders it immediately", async () => {
+    mockedGetSourceWhitelist.mockResolvedValue(whitelist);
+    mockedAddUserDocument.mockResolvedValue({
+      ...addedDocument,
+      id: "user-feedface1234",
+      title: "Security notes",
+    });
+    const view = makeElements();
+    const controller = initSourceWhitelist(view.elements, view.documentRef);
+    await controller.open();
+
+    view.userTitle.value = "Security notes";
+    view.userText.value = "Security opens at 04:00.";
+    view.userConsent.checked = true;
+    view.userForm.dispatch("submit");
+    await flush();
+
+    expect(mockedAddUserDocument).toHaveBeenCalledWith({
+      title: "Security notes",
+      text: "Security opens at 04:00.",
+    });
+    expect(collectText(view.userList)).toContain("Security notes");
+    expect(collectText(view.userStatus)).toContain("Indexed: 2 chunks");
+    expect(view.userText.value).toBe("");
+  });
+
+  it("removes a user document", async () => {
+    mockedGetSourceWhitelist.mockResolvedValue(whitelist);
+    mockedDeleteUserDocument.mockResolvedValue(addedDocument);
+    const view = makeElements();
+    const controller = initSourceWhitelist(view.elements, view.documentRef);
+    await controller.open();
+
+    const removeButton = collectNodes(view.userList).find(
+      (node) =>
+        node.textContent === "Remove" &&
+        typeof (node as FakeElement).click === "function",
+    ) as FakeElement | undefined;
+    expect(removeButton).toBeDefined();
+    removeButton?.click();
+    await flush();
+
+    expect(mockedDeleteUserDocument).toHaveBeenCalledWith(addedDocument.id);
+    expect(collectText(view.userList)).not.toContain("My airport notes");
+    expect(collectText(view.userStatus)).toContain("Removed");
   });
 
   it("shows an error when the API is unreachable", async () => {
@@ -292,11 +449,12 @@ describe("source whitelist dialog", () => {
 
     await controller.open();
 
-    expect(collectText(view.results)).toContain("Source whitelist unavailable");
+    expect(collectText(view.results)).toContain("Sources unavailable");
     expect(collectText(view.results)).toContain(
       "The local API is unavailable.",
     );
     expect(view.counts.children).toHaveLength(0);
+    expect(view.userForm.hidden).toBe(true);
     expect(view.dialog.open).toBe(true);
   });
 });

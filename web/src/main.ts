@@ -9,7 +9,6 @@ import type {
   AssistantTurn,
   CalibratedMapPosition,
   ChatResponse,
-  Destination,
   NavigationAction,
   NavigationActionResult,
   NavigationMap,
@@ -28,6 +27,7 @@ import {
 } from "./api/client";
 import "./styles.css";
 import { initSourceWhitelist } from "./source-whitelist";
+import { modeStatusClass, modeStatusText } from "./status";
 import { VoiceInput as WebVoiceInput } from "./voice";
 
 const chatForm = requireElement<HTMLFormElement>("chat-form");
@@ -43,11 +43,8 @@ const responseSources = requireElement<HTMLUListElement>("response-sources");
 const errorPanel = requireElement<HTMLDivElement>("error-panel");
 const errorTitle = requireElement<HTMLElement>("error-title");
 const errorMessage = requireElement<HTMLParagraphElement>("error-message");
-const apiStatus = requireElement<HTMLSpanElement>("api-status");
-const dataStatus = document.querySelector<HTMLDivElement>(".data-status");
-const destinationList = requireElement<HTMLDivElement>("destination-list");
-const destinationCount = requireElement<HTMLSpanElement>("destination-count");
-const mapProvenance = requireElement<HTMLDivElement>("map-provenance");
+const modeStatus = requireElement<HTMLSpanElement>("mode-status");
+const navigationState = requireElement<HTMLElement>("navigation-state");
 const navigationStatus = requireElement<HTMLSpanElement>("navigation-status");
 const navigationBody = requireElement<HTMLDivElement>("navigation-body");
 const cancelRouteButton =
@@ -60,8 +57,20 @@ initSourceWhitelist({
   status: requireElement<HTMLElement>("source-whitelist-status"),
   counts: requireElement<HTMLElement>("source-whitelist-counts"),
   filter: requireElement<HTMLInputElement>("source-whitelist-filter"),
-  groupBy: requireElement<HTMLSelectElement>("source-whitelist-group"),
   results: requireElement<HTMLElement>("source-whitelist-results"),
+  userList: requireElement<HTMLElement>("user-source-list"),
+  userDisabled: requireElement<HTMLElement>("user-doc-disabled"),
+  userForm: requireElement<HTMLFormElement>("user-document-form"),
+  userTitle: requireElement<HTMLInputElement>("user-doc-title"),
+  userPublisher: requireElement<HTMLInputElement>("user-doc-publisher"),
+  userUrl: requireElement<HTMLInputElement>("user-doc-url"),
+  userFile: requireElement<HTMLInputElement>("user-doc-file"),
+  userText: requireElement<HTMLTextAreaElement>("user-doc-text"),
+  userConsent: requireElement<HTMLInputElement>("user-doc-consent"),
+  userSubmit: requireElement<HTMLButtonElement>("user-doc-submit"),
+  userStatus: requireElement<HTMLElement>("user-doc-status"),
+  userError: requireElement<HTMLElement>("user-doc-error"),
+  liveProviders: requireElement<HTMLElement>("live-provider-list"),
 });
 
 const localMapResult = validateMap(bundledMapFixture);
@@ -89,9 +98,12 @@ function requireElement<T extends HTMLElement>(id: string): T {
   return element as T;
 }
 
-function setApiStatus(message: string, state: "ok" | "fixture" | "error"): void {
-  apiStatus.textContent = message;
-  dataStatus?.setAttribute("data-state", state);
+function setModeStatus(
+  message: string,
+  state: "checking" | "ok" | "error",
+): void {
+  modeStatus.textContent = message;
+  modeStatus.className = modeStatusClass(state);
 }
 
 function createConversationId(): string {
@@ -106,14 +118,6 @@ function createConversationId(): string {
 const conversationId = createConversationId();
 
 // Reported by /health; drives the status badge wording without naming providers.
-let backendMode: "mock" | "live" | undefined;
-
-function connectedStatusText(): string {
-  return backendMode === "live"
-    ? "Live KSC knowledge assistant connected"
-    : "Local API connected";
-}
-
 function createAssistant(navigation: NavigationService): AssistantService {
   return new AssistantService({
     navigation,
@@ -141,69 +145,6 @@ function rebuildServices(map: NavigationMap): void {
   unsubscribeNavigation = navigationService.subscribe(renderNavigation);
 }
 
-function renderMap(map: NavigationMap): void {
-  activeMap = map;
-  destinationCount.textContent = `${map.destinations.length} places`;
-  destinationList.replaceChildren(
-    ...map.destinations.map((destination) => createDestinationCard(destination)),
-  );
-
-  const source = map.sources[0];
-  mapProvenance.replaceChildren();
-  if (source !== undefined) {
-    const geometry = document.createElement("span");
-    geometry.textContent =
-      map.geometryStatus === "illustrative"
-        ? "Illustrative geometry"
-        : "Measured geometry";
-    const sourceLabel = document.createElement("span");
-    sourceLabel.textContent = source.label;
-    const timestamp = document.createElement("time");
-    const updatedAt = source.updatedAt ?? source.retrievedAt;
-    if (updatedAt !== null) {
-      timestamp.dateTime = updatedAt;
-    }
-    timestamp.textContent = `Updated ${formatTimestamp(updatedAt)}`;
-    mapProvenance.append(geometry, sourceLabel, timestamp);
-  }
-}
-
-function createDestinationCard(destination: Destination): HTMLElement {
-  const article = document.createElement("article");
-  article.className = "destination-card";
-
-  const top = document.createElement("div");
-  top.className = "destination-card__top";
-
-  const category = document.createElement("span");
-  category.className = "category";
-  category.textContent = destination.category.replace("-", " ");
-
-  const synthetic = document.createElement("span");
-  synthetic.className = "synthetic-label";
-  synthetic.textContent = "Fixture";
-
-  const name = document.createElement("h3");
-  name.textContent = destination.name;
-
-  const alias = document.createElement("p");
-  alias.textContent = destination.aliases[0] ?? destination.id;
-
-  const ask = document.createElement("button");
-  ask.type = "button";
-  ask.className = "text-button";
-  ask.textContent = "Ask";
-  ask.setAttribute("aria-label", `Ask about ${destination.name}`);
-  ask.addEventListener("click", () => {
-    messageInput.value = `Take me to the ${destination.name}`;
-    messageInput.focus();
-  });
-
-  top.append(category, synthetic);
-  article.append(top, name, alias, ask);
-  return article;
-}
-
 function setLoading(isLoading: boolean): void {
   submitButton.disabled = isLoading;
   voiceButton.disabled = isLoading;
@@ -215,10 +156,7 @@ function setLoading(isLoading: boolean): void {
     requestState.replaceChildren();
     const loading = document.createElement("span");
     loading.className = "loading-state";
-    loading.textContent =
-      backendMode === "live"
-        ? "Waiting for the live API"
-        : "Waiting for the mock API";
+    loading.textContent = "Waiting for the assistant…";
     requestState.append(loading);
   }
 }
@@ -248,9 +186,9 @@ function renderResponse(
   responseOrigin.textContent =
     origin === "api"
       ? response.mode === "live"
-        ? "Live API response"
-        : "Mock API response"
-      : "Bundled fixture fallback";
+        ? "Live answer"
+        : "Demo answer"
+      : "Offline demo answer";
   responseMode.textContent = origin === "api" ? response.mode : "fixture";
   const message = messageOverride ?? response.message;
   responseMessage.textContent =
@@ -266,8 +204,8 @@ function renderResponse(
   const complete = document.createElement("span");
   complete.textContent =
     origin === "api"
-      ? `Validated contract response received at ${new Date().toLocaleTimeString()}`
-      : "Backend unavailable; static contract fixture displayed";
+      ? `Answer received at ${new Date().toLocaleTimeString()}`
+      : "Backend unavailable; showing a static demo answer";
   requestState.append(complete);
 }
 
@@ -365,7 +303,11 @@ function createSourceItem(source: SourceMetadata): HTMLLIElement {
 
   const badges = document.createElement("span");
   badges.className = "source-meta";
-  badges.textContent = source.synthetic ? "Synthetic" : source.type;
+  badges.textContent = source.synthetic
+    ? "Demo"
+    : source.type === "user_provided"
+      ? "Added by you · not verified"
+      : source.type;
   if (source.retrievalStatus !== undefined) {
     const retrievalStatus = document.createElement("span");
     retrievalStatus.className = "source-meta source-meta--status";
@@ -384,6 +326,12 @@ function createSourceItem(source: SourceMetadata): HTMLLIElement {
       : `${sourceDate.label} ${formatTimestamp(sourceDate.value)}`;
 
   item.append(label, badges, updated);
+  if (source.notes !== undefined) {
+    const note = document.createElement("span");
+    note.className = "source-note";
+    note.textContent = source.notes;
+    item.append(note);
+  }
   if (source.url !== undefined) {
     const link = document.createElement("a");
     link.href = source.url;
@@ -429,6 +377,12 @@ function formatTimestamp(value: string | null | undefined): string {
 }
 
 function renderNavigation(state: NavigationState): void {
+  const visible =
+    state.status !== "idle" ||
+    state.destination !== null ||
+    state.route !== null ||
+    state.lastError !== undefined;
+  navigationState.hidden = !visible;
   navigationStatus.textContent = state.status;
   cancelRouteButton.disabled = state.route === null && state.destination === null;
   navigationBody.replaceChildren();
@@ -446,10 +400,7 @@ function renderNavigation(state: NavigationState): void {
   }
 
   if (state.destination !== null) {
-    appendNavigationRow(
-      "Target",
-      `${state.destination.name} (${state.destination.id})`,
-    );
+    appendNavigationRow("Target", state.destination.name);
   }
 
   if (state.route !== null) {
@@ -491,18 +442,15 @@ function appendNavigationRow(label: string, value: string): void {
 }
 
 async function initialize(): Promise<void> {
-  renderMap(activeMap);
-  setApiStatus("Loading map from local API", "fixture");
+  setModeStatus("Checking assistant…", "checking");
 
   try {
     const health = await getHealth();
-    backendMode = health.mode;
     const remoteMap = await getMap();
     rebuildServices(remoteMap);
-    renderMap(remoteMap);
-    setApiStatus(connectedStatusText(), "ok");
+    setModeStatus(modeStatusText(health.mode), "ok");
   } catch {
-    setApiStatus("API offline; showing bundled fixtures", "error");
+    setModeStatus("API offline", "error");
   }
 }
 
@@ -534,7 +482,7 @@ async function submitMessage(message: string): Promise<void> {
       turn.message,
       turn.actionResults,
     );
-    setApiStatus(connectedStatusText(), "ok");
+    setModeStatus(modeStatusText(turn.response.mode), "ok");
   } catch (error) {
     if (error instanceof ApiClientError && error.kind === "network") {
       const fallback = validateChatResponse(bundledChatFixture);
@@ -544,7 +492,7 @@ async function submitMessage(message: string): Promise<void> {
           "fixture",
           "The backend is unreachable. This static fixture simulates contract shape, not an answer to your message.",
         );
-        setApiStatus("API offline; bundled fixture used", "error");
+        setModeStatus("API offline", "error");
       } else {
         showError("Fixture validation failed", "The bundled response is invalid.");
       }

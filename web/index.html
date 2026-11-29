@@ -5,10 +5,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta
       name="description"
-      content="AeroLens web foundation and mock airport assistant"
+      content="AeroLens Košice Airport assistant and demo terminal map"
     />
     <link rel="icon" type="image/svg+xml" href="/aerolens-mark.svg" />
-    <title>AeroLens | Mock terminal assistant</title>
+    <title>AeroLens | Košice Airport assistant</title>
   </head>
   <body>
     <div class="page-shell">
@@ -17,69 +17,39 @@
           <img src="/aerolens-mark.svg" alt="" width="38" height="38" />
           <span>
             <strong>AeroLens</strong>
-            <small>Terminal assistant</small>
+            <small>Košice airport assistant</small>
           </span>
         </a>
-        <div class="status-cluster" aria-label="System status">
-          <span class="status-pill status-pill--mock">Mock mode</span>
-          <span class="status-pill">Synthetic data</span>
-          <span class="status-pill">No XR session</span>
+        <div class="status-cluster" aria-label="Assistant status">
+          <span
+            id="mode-status"
+            class="status-pill status-pill--checking"
+            role="status"
+            aria-live="polite"
+          >
+            Checking assistant…
+          </span>
         </div>
       </header>
 
       <main>
         <section class="intro" aria-labelledby="page-title">
           <div>
-            <p class="eyebrow">Web foundation</p>
-            <h1 id="page-title">Ask the demo terminal.</h1>
+            <h1 id="page-title">Ask Košice Airport.</h1>
             <p class="lede">
-              Explore fixture destinations and exercise validated assistant
-              actions with a demo route state. No physical route is active.
+              Ask about the airport, or request a demo route. The demo map and
+              routes are illustrative.
             </p>
-          </div>
-          <div class="data-status" role="status" aria-live="polite">
-            <span class="data-status__dot" aria-hidden="true"></span>
-            <span id="api-status">Connecting to local API</span>
           </div>
         </section>
 
-        <div class="notice" role="note">
-          <strong>Illustrative workspace.</strong>
-          <span>
-            The demo graph and the browser route are synthetic and not
-            measured. Route changes use a labelled demo position; no real
-            headset tracking is connected on this page.
-          </span>
-        </div>
-
-        <div class="workspace">
-          <section class="destinations" aria-labelledby="destinations-title">
+        <section class="assistant-panel" aria-labelledby="assistant-title">
             <div class="section-heading">
-              <div>
-                <p class="eyebrow">Known places</p>
-                <h2 id="destinations-title">Demo destinations</h2>
-              </div>
-              <span class="count-badge" id="destination-count">0 places</span>
-            </div>
-            <div
-              class="destination-grid"
-              id="destination-list"
-              aria-live="polite"
-            ></div>
-            <div class="provenance" id="map-provenance"></div>
-          </section>
-
-          <section class="assistant-panel" aria-labelledby="assistant-title">
-            <div class="section-heading">
-              <div>
-                <p class="eyebrow">Assistant</p>
-                <h2 id="assistant-title">Message the mock API</h2>
-              </div>
-              <span class="contract-badge">Contract v1.0.0</span>
+              <h2 id="assistant-title">Ask Košice Airport</h2>
             </div>
 
             <form id="chat-form" novalidate>
-              <label for="message">Ask about a demo place</label>
+              <label for="message">Your question</label>
               <div class="composer">
                 <input
                   id="message"
@@ -87,7 +57,7 @@
                   type="text"
                   maxlength="1000"
                   autocomplete="off"
-                  placeholder="Where is Gate A1?"
+                  placeholder="Where can I get coffee?"
                   required
                 />
                 <button id="voice-button" class="voice-button" type="button" aria-label="Record a voice question" title="Record a voice question" aria-pressed="false">
@@ -101,55 +71,56 @@
                 </button>
               </div>
               <p id="voice-status" class="voice-status" role="status"></p>
+              <div class="composer-actions">
+                <button
+                  id="source-whitelist-button"
+                  class="secondary-button"
+                  type="button"
+                  aria-haspopup="dialog"
+                >
+                  Source whitelist
+                </button>
+              </div>
               <div class="suggestions" aria-label="Example questions">
-                <button type="button" data-prompt="Where is Gate A1?">
-                  Gate A1
+                <button type="button" data-prompt="Where can I get coffee?">
+                  Coffee
                 </button>
-                <button type="button" data-prompt="Take me to the pharmacy">
-                  Pharmacy
+                <button type="button" data-prompt="Where can I get help with lost baggage?">
+                  Lost baggage
                 </button>
-                <button type="button" data-prompt="Where is my gate?">
-                  My demo gate
+                <button type="button" data-prompt="What is the checked baggage allowance?">
+                  Baggage allowance
                 </button>
-                <button type="button" data-prompt="Change my route to Gate A2">
-                  Change to Gate A2
+                <button type="button" data-prompt="What is the status of flight FR1234?">
+                  Flight status
                 </button>
-                <button type="button" data-prompt="Stop navigation">
-                  Stop
+                <button type="button" data-prompt="I need wheelchair assistance at Košice Airport.">
+                  Assistance
                 </button>
               </div>
             </form>
 
             <div class="request-state" id="request-state" aria-live="polite">
-              <span class="request-state__idle">
-                Ready to call <code>POST /api/v1/assistant/chat</code>
-              </span>
+              <span>Ask a question to get started.</span>
             </div>
 
             <article class="response" id="response" hidden>
               <header class="response__header">
                 <div>
-                  <p class="eyebrow" id="response-origin">Mock API response</p>
-                  <h3>Assistant reply</h3>
+                  <h3 id="response-origin">Assistant answer</h3>
                 </div>
                 <span class="mode-badge" id="response-mode"></span>
               </header>
               <p class="response__message" id="response-message"></p>
               <div class="response__block">
-                <h4>Returned action</h4>
+                <div class="response__block-heading">
+                  <h4>Route action</h4>
+                </div>
                 <div id="response-action"></div>
               </div>
               <div class="response__block">
                 <div class="response__block-heading">
                   <h4>Sources</h4>
-                  <button
-                    id="source-whitelist-button"
-                    class="text-button"
-                    type="button"
-                    aria-haspopup="dialog"
-                  >
-                    Source whitelist
-                  </button>
                 </div>
                 <ul class="source-list" id="response-sources"></ul>
               </div>
@@ -160,12 +131,17 @@
               <p id="error-message"></p>
             </div>
 
-            <section class="navigation-state" id="navigation-state" aria-live="polite">
+            <section
+              class="navigation-state"
+              id="navigation-state"
+              aria-live="polite"
+              hidden
+            >
+              <p class="route-demo-note">
+                Demo map is simulated; routes are illustrative.
+              </p>
               <div class="section-heading">
-                <div>
-                  <p class="eyebrow">Session navigation</p>
-                  <h3>Route state</h3>
-                </div>
+                <h3>Demo route</h3>
                 <span class="mode-badge" id="navigation-status">Idle</span>
               </div>
               <div id="navigation-body" class="navigation-body"></div>
@@ -173,13 +149,16 @@
                 Cancel route
               </button>
             </section>
-          </section>
-        </div>
+        </section>
       </main>
 
       <footer>
-        <span>AeroLens headset-readiness foundation</span>
-        <span>Demo routing only; no real tracking or physical navigation</span>
+        <span>AeroLens hackathon demo</span>
+        <span>Demo routing only; no real tracking or physical navigation.</span>
+        <span class="footer-legal">
+          Hackathon prototype. Not an official product of Letisko Košice or the
+          City of Košice. Colours inspired by Košice heraldry.
+        </span>
       </footer>
     </div>
 
@@ -190,21 +169,20 @@
     >
       <div class="whitelist-dialog__header">
         <div>
-          <p class="eyebrow">Transparency</p>
-          <h2 id="source-whitelist-title">Source whitelist</h2>
+          <h2 id="source-whitelist-title">Sources</h2>
         </div>
         <button
           id="source-whitelist-close"
           class="text-button"
           type="button"
-          aria-label="Close source whitelist"
+          aria-label="Close sources"
         >
           Close
         </button>
       </div>
       <p class="whitelist-dialog__note">
-        Only these sources can back factual answers; items marked
-        partial/unavailable were not fully retrieved.
+        Verified sources can back factual answers. Documents added by you are
+        used for this session but are not verified by the project.
       </p>
       <div
         id="source-whitelist-status"
@@ -220,15 +198,80 @@
           id="source-whitelist-filter"
           type="search"
           autocomplete="off"
-          placeholder="Title, publisher, or ID"
+          placeholder="Title, publisher, or status"
         />
-        <label for="source-whitelist-group">Group by</label>
-        <select id="source-whitelist-group">
-          <option value="publisher">Publisher</option>
-          <option value="sourceType">Source type</option>
-        </select>
       </div>
-      <div id="source-whitelist-results" class="whitelist-results"></div>
+
+      <section class="whitelist-section">
+        <h3>Verified sources</h3>
+        <div id="source-whitelist-results" class="whitelist-results"></div>
+      </section>
+
+      <section class="whitelist-section">
+        <h3>Added by you</h3>
+        <div id="user-source-list" class="whitelist-results"></div>
+        <p id="user-doc-disabled" class="whitelist-empty" hidden>
+          Adding documents is disabled by the server.
+        </p>
+        <form id="user-document-form" class="user-document-form" hidden novalidate>
+          <h4>Add a document</h4>
+          <label for="user-doc-title">Title</label>
+          <input
+            id="user-doc-title"
+            type="text"
+            maxlength="160"
+            autocomplete="off"
+            required
+          />
+          <div class="user-document-form__row">
+            <div>
+              <label for="user-doc-publisher">Publisher (optional)</label>
+              <input
+                id="user-doc-publisher"
+                type="text"
+                maxlength="160"
+                autocomplete="off"
+              />
+            </div>
+            <div>
+              <label for="user-doc-url">Link (optional)</label>
+              <input
+                id="user-doc-url"
+                type="url"
+                maxlength="1000"
+                autocomplete="off"
+                placeholder="https://"
+              />
+            </div>
+          </div>
+          <label for="user-doc-file">Text or Markdown file</label>
+          <input
+            id="user-doc-file"
+            type="file"
+            accept=".txt,.md,text/plain,text/markdown"
+          />
+          <label for="user-doc-text">Or paste text</label>
+          <textarea
+            id="user-doc-text"
+            rows="6"
+            maxlength="300000"
+            placeholder="Paste the document text here."
+          ></textarea>
+          <label class="checkbox-label">
+            <input id="user-doc-consent" type="checkbox" />
+            I'm allowed to use this document
+          </label>
+          <button id="user-doc-submit" class="primary-button" type="submit">
+            Add document
+          </button>
+          <p id="user-doc-status" class="whitelist-status" role="status"></p>
+          <p id="user-doc-error" class="whitelist-error" role="alert" hidden></p>
+        </form>
+      </section>
+
+      <section class="whitelist-section">
+        <div id="live-provider-list"></div>
+      </section>
     </dialog>
 
     <script type="module" src="/src/main.ts"></script>
