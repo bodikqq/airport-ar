@@ -1,14 +1,21 @@
 import { rigidMatrix, type AnchorBinding } from '../xr/anchor-localizer.js';
+import type { Vec3 } from '../xr/session-state.js';
 import { validGeometry, type RoomGeometry } from './geometry.js';
 import type { RoomStorage } from '../survey/room-storage.js';
 import { locationName } from '../survey/location-library.js';
 
 export const SCANS_KEY = 'aerolens-room-scans-v1';
+export interface RoomPlace extends Vec3 {
+  id: string;
+  name: string;
+}
+
 export interface SavedScan {
   id: string;
   name: string;
   binding: AnchorBinding;
   geometry: RoomGeometry;
+  places?: RoomPlace[];
 }
 
 export function readScans(storage: RoomStorage, origin: string): SavedScan[] {
@@ -25,14 +32,20 @@ export function readScans(storage: RoomStorage, origin: string): SavedScan[] {
   return records;
 }
 
-export function storeScan(storage: RoomStorage, scan: SavedScan, origin: string, replacingHandle?: string): SavedScan[] {
+export function storeScan(
+  storage: RoomStorage,
+  scan: SavedScan,
+  origin: string,
+  replacement?: { handle: string; placeCount: number },
+): SavedScan[] {
   validateScan(scan, origin);
   const records = readScans(storage, origin);
   const existing = records.find(room => room.id === scan.id);
-  if (replacingHandle !== undefined && existing?.binding.handle !== replacingHandle) {
+  if (replacement && (existing?.binding.handle !== replacement.handle ||
+    (existing.places?.length ?? 0) !== replacement.placeCount)) {
     throw new Error('Локація змінилася в іншій вкладці. Відкрийте сторінку знову.');
   }
-  if ((existing && replacingHandle === undefined) || records.some(room =>
+  if ((existing && !replacement) || records.some(room =>
     room.id !== scan.id && room.name.toLowerCase() === scan.name.toLowerCase())) {
     throw new Error('Локація з такою назвою вже існує.');
   }
@@ -43,6 +56,24 @@ export function storeScan(storage: RoomStorage, scan: SavedScan, origin: string,
   return updated;
 }
 
+export function storePlace(
+  storage: RoomStorage,
+  origin: string,
+  selected: SavedScan,
+  place: RoomPlace,
+): { scans: SavedScan[]; scan: SavedScan } {
+  const records = readScans(storage, origin);
+  const existing = records.find(room => room.id === selected.id);
+  if (!existing || selected.binding.handle !== existing.binding.handle) {
+    throw new Error('Локація змінилася. Відкрийте сторінку знову й повторіть додавання.');
+  }
+  const scan = { ...existing, places: [...(existing.places ?? []), place] };
+  validateScan(scan, origin);
+  const scans = records.map(room => room.id === scan.id ? scan : room);
+  storage.setItem(SCANS_KEY, JSON.stringify(scans));
+  return { scans, scan };
+}
+
 function validateScan(scan: SavedScan, origin: string): void {
   if (!scan || typeof scan.id !== 'string' || typeof scan.name !== 'string' ||
     scan.name !== locationName(scan.name) || !scan.binding || scan.binding.version !== 1 ||
@@ -51,4 +82,11 @@ function validateScan(scan: SavedScan, origin: string): void {
     throw new Error('Збережений скан пошкоджений або належить іншій адресі.');
   }
   rigidMatrix(scan.binding.anchorFromMap);
+  if (scan.places !== undefined && (!Array.isArray(scan.places) ||
+    scan.places.some(place => !place || typeof place.id !== 'string' || !place.id ||
+      typeof place.name !== 'string' || place.name !== locationName(place.name) ||
+      ![place.x, place.y, place.z].every(Number.isFinite)) ||
+    new Set(scan.places.map(place => place.id)).size !== scan.places.length)) {
+    throw new Error('Збережені місця в кімнаті пошкоджені.');
+  }
 }

@@ -9,7 +9,7 @@ import { AnchorLocalizer, usableHead } from '../xr/anchor-localizer.js';
 import type { PoseSessionSnapshot, SessionPhase } from '../xr/session-state.js';
 import { RoomCapture } from './capture.js';
 import { scannedFloorContains, type RoomGeometry } from './geometry.js';
-import { readScans, storeScan, type SavedScan } from './storage.js';
+import { readScans, storePlace, storeScan, type RoomPlace, type SavedScan } from './storage.js';
 
 function element<T extends HTMLElement>(id: string): T {
   return document.getElementById(id) as T;
@@ -20,6 +20,9 @@ export class RoomView {
   private readonly form = element<HTMLFormElement>('room-new-form');
   private readonly name = element<HTMLInputElement>('location-name');
   private readonly newButton = element<HTMLButtonElement>('survey-new');
+  private readonly placeForm = element<HTMLFormElement>('room-place-form');
+  private readonly placeName = element<HTMLInputElement>('place-name');
+  private readonly addPlaceButton = element<HTMLButtonElement>('room-add-place');
   private readonly status = element('room-status');
   private readonly confirmScan = element<HTMLButtonElement>('room-confirm-scan');
   private readonly rescanButton = element<HTMLButtonElement>('room-rescan');
@@ -31,8 +34,10 @@ export class RoomView {
   private surfaceGeometry: RoomGeometry | null = null;
   private scans: SavedScan[] = [];
   private legacy: SavedLocation[] = [];
-  private draft: { id: string; name: string; origin: string; replacingHandle?: string } | null = null;
+  private draft: { id: string; name: string; origin: string; replacement?: { handle: string; placeCount: number } } | null = null;
   private selected: SavedScan | SavedLocation | null = null;
+  private pendingPlaceName: string | null = null;
+  private placeMessage = '';
   private phase: SessionPhase = 'checking';
   private capture: RoomCapture | null = null;
   private currentSession: XRSession | null = null;
@@ -43,7 +48,7 @@ export class RoomView {
   private floorStatus = '';
   private nextFloorCheckAt = 0;
 
-  constructor() {
+  constructor(private readonly mode: 'survey' | 'demo' = 'survey') {
     this.canvas.width = 1024;
     this.canvas.height = 384;
     this.texture.colorSpace = SRGBColorSpace;
@@ -56,18 +61,26 @@ export class RoomView {
     let storageError = false;
     try { this.scans = readScans(localStorage, location.origin); }
     catch { storageError = true; }
-    try {
-      this.legacy = loadLocations(localStorage, location.origin).locations.filter(entry => entry.room.binding);
-    } catch { storageError = true; }
+    if (this.mode === 'survey') {
+      try {
+        this.legacy = loadLocations(localStorage, location.origin).locations.filter(entry => entry.room.binding);
+      } catch { storageError = true; }
+    }
     this.refreshPicker(this.scans.at(-1)?.id ?? this.legacy.at(-1)?.id ?? '');
     this.selectSaved();
     if (storageError) this.status.textContent = 'Деякі збережені локації не вдалося прочитати.';
 
     this.picker.addEventListener('change', () => this.selectSaved());
+    if (this.mode === 'demo') {
+      this.form.hidden = true;
+      return;
+    }
     this.rescanButton.addEventListener('click', () => {
       if (this.busy || !this.selected || !('geometry' in this.selected)) return;
-      const { id, name, binding } = this.selected;
-      this.prepareCapture({ id, name, origin: location.origin, replacingHandle: binding.handle });
+      const { id, name, binding, places } = this.selected;
+      const placeCount = places?.length ?? 0;
+      if (placeCount > 0 && !window.confirm('Після успішного пересканування мітки цієї кімнати потрібно буде додати заново. Пересканувати?')) return;
+      this.prepareCapture({ id, name, origin: location.origin, replacement: { handle: binding.handle, placeCount } });
     });
     this.confirmScan.addEventListener('click', () => {
       if (!this.draft || this.busy) return;
@@ -87,14 +100,26 @@ export class RoomView {
         this.name.value = '';
       } catch (error) { this.status.textContent = String(error); }
     });
+    this.placeForm.addEventListener('submit', event => {
+      event.preventDefault();
+      if (this.busy || !this.selected || !('geometry' in this.selected)) return;
+      try {
+        this.pendingPlaceName = locationName(this.placeName.value);
+        this.status.textContent = `«${this.pendingPlaceName}» готове до розміщення. Увійдіть в AR.`;
+        element<HTMLButtonElement>('enter-xr').click();
+      } catch (error) { this.status.textContent = String(error); }
+    });
   }
 
   private get busy(): boolean { return this.phase === 'active' || this.phase === 'requesting'; }
   get scanning(): boolean { return this.draft !== null; }
+  get canRecoverReferenceReset(): boolean { return Boolean(this.selected); }
 
   private prepareCapture(draft: NonNullable<RoomView['draft']>): void {
     this.draft = draft;
     this.selected = null;
+    this.pendingPlaceName = null;
+    this.placeForm.hidden = true;
     this.picker.value = '';
     this.manuallyScanned = false;
     this.confirmScan.hidden = true;
@@ -104,6 +129,13 @@ export class RoomView {
 
   canEnter(): boolean {
     if (this.draft || this.selected) return true;
+    if (this.mode === 'demo') {
+      this.status.textContent = this.scans.length
+        ? 'Оберіть збережену кімнату.'
+        : 'Спочатку збережіть кімнату в розділі «Мої локації».';
+      this.picker.focus();
+      return false;
+    }
     this.status.textContent = 'Створіть нову локацію або виберіть збережену.';
     this.name.focus();
     return false;
@@ -116,10 +148,18 @@ export class RoomView {
     this.name.disabled = this.busy;
     this.newButton.disabled = this.busy;
     this.rescanButton.disabled = this.busy;
+    this.placeName.disabled = this.busy;
+    this.addPlaceButton.disabled = this.busy;
     if (this.phase === 'active') return;
     this.room.visible = false;
     this.hud.visible = false;
     if (!this.currentSession) return;
+    if (this.selected && snapshot.endedReason === 'runtime') {
+      this.status.textContent = 'Quest завершив AR. Натисніть «Увійти знову», щоб відкрити цю кімнату з її мітками.';
+    } else if (this.pendingPlaceName) {
+      this.pendingPlaceName = null;
+      this.status.textContent = 'Додавання місця скасовано.';
+    }
     if (this.capture && this.capture.state !== 'saved') {
       if (this.capture.needsExternalSetup || this.capture.awaitingSetupResult) {
         this.confirmScan.hidden = false;
@@ -134,15 +174,29 @@ export class RoomView {
 
   attach(world: World, getSnapshot: () => PoseSessionSnapshot, exit: () => void): void {
     world.createTransformEntity(this.room);
-    world.createTransformEntity(this.hud);
+    const input = world.input.xr;
+    if (this.mode === 'survey') {
+      world.createTransformEntity(this.hud);
+    } else {
+      for (const pointer of Object.values(input.multiPointers)) {
+        pointer.toggleSubPointer('ray', false);
+        pointer.toggleSubPointer('touch', false);
+      }
+    }
     this.removeFrame = world.onXRFrame(frame => {
       const snapshot = getSnapshot();
       if (snapshot.phase !== 'active') return;
       const now = performance.now();
       if (frame.session !== this.currentSession) this.begin(frame.session, now);
       const reference = world.xrReferenceSpace ?? world.renderer.xr.getReferenceSpace();
-      const pads = world.input.xr.gamepads;
+      const pads = input.gamepads;
       const finish = (pads.right?.getButtonDown('a-button') ?? false) || (pads.left?.getButtonDown('x-button') ?? false);
+      if (this.mode === 'demo') {
+        for (const { left, right } of [input.visualAdapters.controller, input.visualAdapters.hand]) {
+          left.visual?.toggle(false);
+          right.visual?.toggle(false);
+        }
+      }
       if (this.capture) {
         this.capture.tick(frame, reference, snapshot, now, finish);
         if (this.capture.state === 'saved') {
@@ -157,7 +211,13 @@ export class RoomView {
       } else if (this.selected) {
         if (finish) { exit(); return; }
         this.localizer.update(frame, reference, snapshot, now);
-        this.setPlacement(this.localizer.mapTransform);
+        const placement = this.localizer.mapTransform;
+        this.setPlacement(placement);
+        if (this.mode === 'demo') return;
+        if (this.pendingPlaceName && reference && placement && 'geometry' in this.selected &&
+          pads.right?.getButtonDown('xr-standard-trigger')) {
+          this.placeMessage = this.savePlace(this.selected, this.pendingPlaceName, frame, reference, placement);
+        }
         const position = this.localizer.position(snapshot, now);
         if (position && 'geometry' in this.selected && now >= this.nextFloorCheckAt) {
           this.nextFloorCheckAt = now + 200;
@@ -169,7 +229,9 @@ export class RoomView {
           : this.localizer.state === 'manual-required'
             ? 'Якір не знайдено. Переконайтеся, що ви в цій кімнаті, і озирніться навколо.'
             : 'Відновлюю прив’язку до кімнати…';
-        this.renderHud(hint, snapshot, now);
+        const placeHint = placement && (this.placeMessage || (this.pendingPlaceName
+          ? 'Піднесіть правий контролер до точки й натисніть курок.' : ''));
+        this.renderHud(placeHint ? `${placeHint} ${hint}` : hint, snapshot, now);
       }
     });
   }
@@ -180,14 +242,15 @@ export class RoomView {
     this.clearRoom();
     this.lastHudAt = -Infinity;
     this.floorStatus = '';
+    this.placeMessage = '';
     this.nextFloorCheckAt = 0;
     if (this.draft) {
       this.localizer.binding = null;
       const draft = this.draft;
       this.capture = new RoomCapture(session, now, this.localizer, draft, scan => {
-        this.scans = storeScan(localStorage, scan, location.origin, draft.replacingHandle);
-        if (draft.replacingHandle && draft.replacingHandle !== scan.binding.handle) {
-          try { void session.deletePersistentAnchor?.(draft.replacingHandle).catch(() => {}); }
+        this.scans = storeScan(localStorage, scan, location.origin, draft.replacement);
+        if (draft.replacement && draft.replacement.handle !== scan.binding.handle) {
+          try { void session.deletePersistentAnchor?.(draft.replacement.handle).catch(() => {}); }
           catch { /* The new scan is already committed. */ }
         }
         this.selected = scan;
@@ -195,6 +258,7 @@ export class RoomView {
         this.localizer.binding = scan.binding;
         this.refreshPicker(scan.id);
         this.rescanButton.hidden = false;
+        this.placeForm.hidden = false;
         this.status.textContent = `«${scan.name}» збережено. Можна відкрити її знову.`;
       }, this.manuallyScanned);
       this.manuallyScanned = false;
@@ -202,8 +266,10 @@ export class RoomView {
     } else if (this.selected) {
       this.localizer.binding = 'geometry' in this.selected ? this.selected.binding : this.selected.room.binding;
       this.localizer.begin(session);
-      if ('geometry' in this.selected) this.renderGeometry(this.selected.geometry);
-      else this.renderLegacy(this.selected);
+      if ('geometry' in this.selected) {
+        if (this.mode === 'survey') this.renderGeometry(this.selected.geometry);
+        this.renderPlaces(this.selected.places ?? []);
+      } else this.renderLegacy(this.selected);
     }
   }
 
@@ -217,13 +283,69 @@ export class RoomView {
   private selectSaved(): void {
     if (this.busy) return;
     this.draft = null;
+    this.pendingPlaceName = null;
+    this.placeName.value = '';
     this.manuallyScanned = false;
     this.confirmScan.hidden = true;
     this.selected = [...this.scans, ...this.legacy].find(room => room.id === this.picker.value) ?? null;
-    this.rescanButton.hidden = !this.selected || !('geometry' in this.selected);
-    this.status.textContent = this.selected
-      ? `Обрано «${this.selected.name}». Увійдіть в AR, перебуваючи в цій кімнаті.`
-      : 'Створіть нову локацію або виберіть збережену.';
+    this.rescanButton.hidden = this.mode === 'demo' || !this.selected || !('geometry' in this.selected);
+    this.placeForm.hidden = this.rescanButton.hidden;
+    if (this.mode === 'demo') {
+      this.status.textContent = this.selected
+        ? 'Увійдіть в AR, перебуваючи в обраній кімнаті. A або X — вийти.'
+        : this.scans.length ? 'Оберіть збережену кімнату.' : 'Спочатку збережіть кімнату в розділі «Мої локації».';
+    } else {
+      this.status.textContent = this.selected
+        ? `Обрано «${this.selected.name}». Увійдіть в AR, перебуваючи в цій кімнаті.`
+        : 'Створіть нову локацію або виберіть збережену.';
+    }
+  }
+
+  private savePlace(scan: SavedScan, name: string, frame: XRFrame, reference: XRReferenceSpace, placement: Matrix4): string {
+    try {
+      const grip = Array.from(frame.session.inputSources).find(source =>
+        source.handedness === 'right' && source.gamepad && source.gripSpace)?.gripSpace;
+      const pose = grip ? frame.getPose(grip, reference) : null;
+      if (!pose || pose.emulatedPosition) return 'Позиція контролера недоступна. Натисніть курок ще раз.';
+
+      const point = new Vector3().copy(pose.transform.position).applyMatrix4(placement.clone().invert());
+      const place = { id: crypto.randomUUID(), name, x: point.x, y: point.y, z: point.z };
+      const saved = storePlace(localStorage, location.origin, scan, place);
+      this.scans = saved.scans;
+      this.selected = saved.scan;
+      this.pendingPlaceName = null;
+      this.placeName.value = '';
+      this.renderPlaces(saved.scan.places ?? []);
+      return `«${name}» збережено.`;
+    } catch (error) {
+      return `Помилка додавання місця: ${error instanceof Error ? error.message : String(error)}`;
+    }
+  }
+
+  private renderPlaces(places: RoomPlace[]): void {
+    for (const place of places) {
+      if (this.room.getObjectByName(place.id)) continue;
+      const canvas = document.createElement('canvas');
+      canvas.width = 768;
+      canvas.height = 192;
+      const context = canvas.getContext('2d');
+      if (!context) continue;
+      context.fillStyle = '#0b2535';
+      context.fillRect(0, 0, canvas.width, canvas.height);
+      context.fillStyle = '#71ffcb';
+      context.textAlign = 'center';
+      context.textBaseline = 'middle';
+      context.font = 'bold 72px sans-serif';
+      context.fillText(place.name, canvas.width / 2, canvas.height / 2, canvas.width - 64);
+
+      const texture = new CanvasTexture(canvas);
+      texture.colorSpace = SRGBColorSpace;
+      const sprite = new Sprite(new SpriteMaterial({ map: texture, depthWrite: false }));
+      sprite.name = place.id;
+      sprite.position.set(place.x, place.y, place.z);
+      sprite.scale.set(0.64, 0.16, 1);
+      this.room.add(sprite);
+    }
   }
 
   private renderGeometry(geometry: RoomGeometry | null): void {
@@ -303,6 +425,9 @@ export class RoomView {
       if (child instanceof Mesh || child instanceof LineSegments) {
         child.geometry.dispose();
         if (!Array.isArray(child.material)) child.material.dispose();
+      } else if (child instanceof Sprite) {
+        child.material.map?.dispose();
+        child.material.dispose();
       }
     }
     this.surfaceGeometry = null;

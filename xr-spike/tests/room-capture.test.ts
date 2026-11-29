@@ -110,9 +110,9 @@ describe('Quest room scan', () => {
     reopened.end();
 
     const replacement = { ...scan, binding: { ...scan.binding, handle: 'second-anchor' } };
-    expect(() => storeScan(f.storage, replacement, IDENTITY.origin, 'missing-anchor')).toThrow();
+    expect(() => storeScan(f.storage, replacement, IDENTITY.origin, { handle: 'missing-anchor', placeCount: 0 })).toThrow();
     expect(readScans(f.storage, IDENTITY.origin)).toEqual([scan]);
-    expect(storeScan(f.storage, replacement, IDENTITY.origin, scan.binding.handle)).toEqual([replacement]);
+    expect(storeScan(f.storage, replacement, IDENTITY.origin, { handle: scan.binding.handle, placeCount: 0 })).toEqual([replacement]);
   });
 
   it('accepts updated surfaces for the same room and keeps AR open if persisting fails', async () => {

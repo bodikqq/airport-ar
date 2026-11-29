@@ -130,7 +130,8 @@ export class SessionRuntime {
   constructor(
     private readonly world: World,
     private readonly adapter: PoseSessionAdapter,
-    private readonly marker: FloorMarker,
+    private readonly marker: FloorMarker | null,
+    private readonly canRecoverReferenceReset: () => boolean = () => false,
   ) {
     this.xrManager = world.renderer.xr as unknown as XrManagerLike;
   }
@@ -151,7 +152,7 @@ export class SessionRuntime {
 
     this.exitRequested = false;
     this.endedForCurrentSession = false;
-    this.marker.armForNewSession();
+    this.marker?.armForNewSession();
     this.requestStartedAtMs = nowMs();
 
     try {
@@ -218,12 +219,14 @@ export class SessionRuntime {
   };
 
   private readonly handleReferenceReset = (): void => {
-    this.adapter.onReferenceReset(nowMs());
-    this.marker.update(this.adapter.getSnapshot());
+    const canRecover = this.adapter.getSnapshot().referenceSpace === 'local-floor' && this.canRecoverReferenceReset();
+    this.adapter.onReferenceReset(nowMs(), canRecover);
+    this.marker?.update(this.adapter.getSnapshot());
   };
 
   private readonly handleXRFrame = (frame: XRFrame): void => {
-    if (this.adapter.getSnapshot().phase !== 'active') {
+    const previous = this.adapter.getSnapshot();
+    if (previous.phase !== 'active') {
       return;
     }
     const session = this.session ?? this.xrManager.getSession();
@@ -246,6 +249,7 @@ export class SessionRuntime {
         controllers: controllerSamples(frame, session, referenceSpace),
       },
       nowMs(),
+      previous.referenceResetAtMs !== null && session.visibilityState === 'visible' && this.canRecoverReferenceReset(),
     );
 
     const snapshot = this.adapter.getSnapshot();
@@ -255,9 +259,9 @@ export class SessionRuntime {
       (snapshot.referenceSpace === 'local-floor' ||
         snapshot.referenceSpace === 'local')
     ) {
-      this.marker.placeFromHead(snapshot.headPose, snapshot.referenceSpace);
+      this.marker?.placeFromHead(snapshot.headPose, snapshot.referenceSpace);
     }
-    this.marker.update(snapshot);
+    this.marker?.update(snapshot);
   };
 
   private async resolveReferenceSpace(session: XRSession): Promise<void> {
@@ -315,7 +319,7 @@ export class SessionRuntime {
     this.session = null;
     this.referenceSpace = null;
     this.adapter.onSessionEnd(this.exitRequested ? 'user' : 'runtime');
-    this.marker.update(this.adapter.getSnapshot());
+    this.marker?.update(this.adapter.getSnapshot());
     this.exitRequested = false;
   }
 

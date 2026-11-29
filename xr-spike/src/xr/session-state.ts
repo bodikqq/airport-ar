@@ -519,12 +519,17 @@ export class PoseSessionAdapter {
     });
   }
 
-  onTrackedFrame(sample: ViewerFrameSample, nowMs: number): void {
+  onTrackedFrame(sample: ViewerFrameSample, nowMs: number, canRecoverReferenceReset = false): void {
     if (this.snapshot.phase !== 'active') {
       return;
     }
 
-    if (this.snapshot.referenceResetAtMs != null) {
+    const referenceReset = this.snapshot.referenceResetAtMs !== null;
+    const head = sample.viewerPose;
+    // An anchored room can be placed again from fresh poses in the new
+    // reference frame. A session-local calibration still needs re-entry.
+    if (referenceReset && (!canRecoverReferenceReset || this.snapshot.referenceSpace !== 'local-floor' ||
+      !head || head.emulatedPosition || ![head.position.x, head.position.y, head.position.z].every(Number.isFinite))) {
       this.update({
         tracking: 'reset',
         poseValid: false,
@@ -567,10 +572,12 @@ export class PoseSessionAdapter {
       controllers: sample.controllers,
       lastPoseAtMs: nowMs,
       missedPoseFrames: 0,
+      referenceResetAtMs: null,
+      warning: referenceReset ? blendWarning(this.snapshot.blendMode) : this.snapshot.warning,
     });
   }
 
-  onReferenceReset(nowMs: number): void {
+  onReferenceReset(nowMs: number, canRecoverReferenceReset = false): void {
     if (this.snapshot.phase !== 'active') {
       return;
     }
@@ -582,7 +589,9 @@ export class PoseSessionAdapter {
       missedPoseFrames: 0,
       referenceResetAtMs: nowMs,
       warning: joinWarnings(
-        'XR reference space reset. Маркер більше не можна вважати world-aligned; завершіть і повторно увійдіть в AR.',
+        canRecoverReferenceReset
+          ? 'Відновлюю прив’язку до збереженої кімнати.'
+          : 'XR reference space reset. Маркер більше не можна вважати world-aligned; завершіть і повторно увійдіть в AR.',
         blendWarning(this.snapshot.blendMode),
       ),
     });

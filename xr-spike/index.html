@@ -13,7 +13,7 @@
   </head>
   <body>
     <div id="scene-container" aria-hidden="true"></div>
-    <main class="hud" aria-label="Діагностика XR runtime">
+    <main class="hud" aria-labelledby="main-title">
       <section class="panel">
         <header class="brand-row">
           <div>
@@ -22,7 +22,11 @@
           </div>
           <span id="phase-badge" class="badge badge--checking">Ініціалізація</span>
         </header>
-        <nav class="mode-links"><a href="/">Мої локації</a><a href="/?runtime=1">Діагностика XR</a></nav>
+        <nav class="mode-links" aria-label="Режими XR">
+          <a href="/">Мої локації</a>
+          <a href="/?demo=1">AR-демо</a>
+          <a href="/?runtime=1">Діагностика XR</a>
+        </nav>
 
         <section id="survey-controls">
           <section class="location-card" aria-label="Мої локації">
@@ -39,10 +43,17 @@
                 <button id="survey-new" type="submit" class="primary">Нова локація</button>
               </div>
             </form>
+            <form id="room-place-form" hidden>
+              <label for="place-name">Назва місця в кімнаті</label>
+              <div class="location-row">
+                <input id="place-name" type="text" maxlength="80" placeholder="Наприклад, Gate A1" autocomplete="off" required />
+                <button id="room-add-place" type="submit" class="secondary">Додати місце в AR</button>
+              </div>
+            </form>
             <p id="room-status" aria-live="polite">Створіть нову локацію або виберіть збережену.</p>
             <button id="room-confirm-scan" type="button" class="secondary" hidden>Я завершив нове сканування в Quest</button>
           </section>
-          <p>У новій локації огляньте кімнату й виконайте підказки Quest. <strong>A справа або X зліва</strong> зберігає скан і завершує AR.</p>
+          <p class="survey-only">У новій локації огляньте кімнату й виконайте підказки Quest. <strong>A справа або X зліва</strong> зберігає скан і завершує AR.</p>
         </section>
 
         <div id="status-card" class="status-card" aria-live="polite">

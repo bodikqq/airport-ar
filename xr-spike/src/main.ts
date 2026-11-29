@@ -25,18 +25,19 @@ function navigatorXr(): ImmersiveArSystem | null {
 }
 
 async function boot(view: AppView, adapter: PoseSessionAdapter, report:(stage:string)=>void): Promise<void> {
-  const surveyMode = !new URLSearchParams(location.search).has('runtime');
-  document.documentElement.dataset.mode = surveyMode ? 'survey' : 'runtime';
-  document.getElementById('main-title')!.textContent=surveyMode?'Локації':'Діагностика XR';
-  document.title=surveyMode?'AeroLens · Локації':'AeroLens · Діагностика XR';
-  const room = surveyMode ? new RoomView() : null;
+  const params = new URLSearchParams(location.search);
+  const mode = params.has('runtime') ? 'runtime' : params.has('demo') ? 'demo' : 'survey';
+  const title = { runtime: 'Діагностика XR', demo: 'AR-демо', survey: 'Локації' }[mode];
+  document.documentElement.dataset.mode = mode;
+  document.getElementById('main-title')!.textContent = title;
+  document.title = `AeroLens · ${title}`;
+  const room = mode === 'runtime' ? null : new RoomView(mode);
   let marker: FloorMarker | null = null;
   let runtime: SessionRuntime | null = null;
 
   const unsubscribe = adapter.subscribe((snapshot) => {
     view.render(snapshot, marker?.position ?? null);
     room?.update(snapshot);
-    if (room && marker) marker.group.visible = false;
   });
 
   view.setMicrophoneEnabled(true);
@@ -82,13 +83,10 @@ async function boot(view: AppView, adapter: PoseSessionAdapter, report:(stage:st
     throw error;
   }
 
-  marker = createFloorMarker(world);
-  runtime = new SessionRuntime(world, adapter, marker);
+  if (!room) marker = createFloorMarker(world);
+  runtime = new SessionRuntime(world, adapter, marker, () => room?.canRecoverReferenceReset ?? false);
   runtime.start();
   room?.attach(world, () => adapter.getSnapshot(), () => runtime?.exit());
-  // Runtime still updates its marker after adapter notifications. Hide the
-  // diagnostic marker at the end of each XR frame in survey mode.
-  if (room) world.onXRFrame(() => { if (marker) marker.group.visible = false; });
   view.setRuntimeReady(true);
 
   if (support.error != null) {
