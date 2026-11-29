@@ -15,6 +15,8 @@ import poseSchema from "../schemas/v1/pose.schema.json";
 import routeSchema from "../schemas/v1/route.schema.json";
 import sourceSchema from "../schemas/v1/source.schema.json";
 import chatResponseV11Schema from "../schemas/v1.1/chat-response.schema.json";
+import liveFlightBoardSchema from "../schemas/v1.1/live-flight-board.schema.json";
+import sourceWhitelistSchema from "../schemas/v1.1/source-whitelist.schema.json";
 import sourceV11Schema from "../schemas/v1.1/source.schema.json";
 
 import { findMapSemanticIssues } from "./semantic-map.js";
@@ -27,11 +29,13 @@ import type {
   DestinationLookupResponse,
   FlightInfoResponse,
   HealthResponse,
+  LiveFlightBoardResponse,
   NavigationAction,
   NavigationMap,
   Pose,
   RouteContract,
   SourceMetadata,
+  SourceWhitelistResponse,
 } from "./types.js";
 import type { ContractIssue, ValidationResult } from "./validation-types.js";
 
@@ -59,6 +63,8 @@ const schemas = {
   route: routeSchema,
   source: sourceSchema,
   sourceV11: sourceV11Schema,
+  sourceWhitelist: sourceWhitelistSchema,
+  liveFlightBoard: liveFlightBoardSchema,
   chatResponseV11: chatResponseV11Schema,
 } as const;
 
@@ -276,6 +282,18 @@ export function validateAirportInfo(
   input: unknown,
 ): ValidationResult<AirportInfoResponse> {
   return validateSchema("airportInfo", input);
+}
+
+export function validateSourceWhitelist(
+  input: unknown,
+): ValidationResult<SourceWhitelistResponse> {
+  return validateSchema("sourceWhitelist", input);
+}
+
+export function validateLiveFlightBoard(
+  input: unknown,
+): ValidationResult<LiveFlightBoardResponse> {
+  return validateSchema("liveFlightBoard", input);
 }
 
 export function validateHealth(input: unknown): ValidationResult<HealthResponse> {

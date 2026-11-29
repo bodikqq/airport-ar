@@ -16,10 +16,16 @@ from app.contracts import (
 
 ROOT = Path(__file__).resolve().parents[2]
 FIXTURES = ROOT / "shared" / "fixtures" / "v1"
+FIXTURES_V11 = ROOT / "shared" / "fixtures" / "v1.1"
 
 
 def fixture(name: str) -> dict:
     with (FIXTURES / name).open(encoding="utf-8") as fixture_file:
+        return json.load(fixture_file)
+
+
+def fixture_v11(name: str) -> dict:
+    with (FIXTURES_V11 / name).open(encoding="utf-8") as fixture_file:
         return json.load(fixture_file)
 
 
@@ -48,6 +54,20 @@ def test_all_representative_fixtures_validate() -> None:
         == []
     )
     assert validate_contract("flight-info", fixture("demo-flight.json")) == []
+    assert (
+        validate_contract(
+            "source-whitelist",
+            fixture_v11("source-whitelist.json"),
+        )
+        == []
+    )
+    assert (
+        validate_contract(
+            "live-flight-board",
+            fixture_v11("live-flight-board.json"),
+        )
+        == []
+    )
 
 
 def test_health_contract_accepts_mock_and_live_modes() -> None:
@@ -178,6 +198,46 @@ def test_source_v11_rejects_missing_provenance_and_fabricated_dates() -> None:
     long_notes = source_v11()
     long_notes["notes"] = "x" * 501
     assert_rejected(validate_contract("source-v1.1", long_notes), "MAXLENGTH")
+
+
+def test_source_v11_accepts_live_nature_and_provider() -> None:
+    source = source_v11()
+    source["dataNature"] = "live"
+    source["provider"] = "Example provider"
+    assert validate_contract("source-v1.1", source) == []
+
+    source["dataNature"] = "realtime"
+    assert_rejected(validate_contract("source-v1.1", source))
+
+
+def test_source_whitelist_counts_and_public_fields() -> None:
+    payload = fixture_v11("source-whitelist.json")
+    assert validate_contract("source-whitelist", payload) == []
+
+    invalid_status = copy.deepcopy(payload)
+    invalid_status["sources"][0]["retrievalStatus"] = "complete"
+    assert_rejected(validate_contract("source-whitelist", invalid_status))
+
+    leaked_path = copy.deepcopy(payload)
+    leaked_path["sources"][0]["archive_path"] = "docs/research/private.pdf"
+    assert_rejected(validate_contract("source-whitelist", leaked_path))
+
+
+def test_live_flight_board_requires_nullable_optional_fields_and_live_source() -> None:
+    payload = fixture_v11("live-flight-board.json")
+    assert validate_contract("live-flight-board", payload) == []
+
+    missing_gate = copy.deepcopy(payload)
+    missing_gate["flights"][0].pop("gate")
+    assert_rejected(validate_contract("live-flight-board", missing_gate))
+
+    static_source = copy.deepcopy(payload)
+    static_source["source"]["dataNature"] = "static"
+    assert_rejected(validate_contract("live-flight-board", static_source))
+
+    v1_shape = copy.deepcopy(payload)
+    v1_shape["flights"][0]["gateDestinationId"] = "gate-a1"
+    assert_rejected(validate_contract("live-flight-board", v1_shape))
 
 
 def test_chat_response_v11_dispatches_independently_from_v1() -> None:

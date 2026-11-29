@@ -63,6 +63,19 @@
         "unavailable"
       ]
     },
+    "dataNature": {
+      "type": "string",
+      "enum": [
+        "live",
+        "synthetic",
+        "static"
+      ]
+    },
+    "provider": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 80
+    },
     "synthetic": {
       "type": "boolean"
     },

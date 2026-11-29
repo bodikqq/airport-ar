@@ -6,6 +6,9 @@ export type ContractVersion =
   | typeof CHAT_RESPONSE_CONTRACT_VERSION;
 export type RetrievalStatus = "full" | "partial" | "unavailable";
 export type SourceType = "synthetic" | "official" | "computed";
+export type DataNature = "live" | "synthetic" | "static";
+export type FlightDirection = "arrivals" | "departures";
+export type LiveFlightBoardStatus = "ok" | "empty" | "unavailable";
 export type TrackingState = "tracked" | "limited" | "lost" | "uninitialized";
 export type DestinationCategory =
   | "gate"
@@ -28,6 +31,8 @@ export interface SourceMetadata {
   checkedDate?: string;
   publishedDate?: string;
   retrievalStatus?: RetrievalStatus;
+  dataNature?: DataNature;
+  provider?: string;
   notes?: string;
 }
 
@@ -241,4 +246,82 @@ export interface HealthResponse {
   status: "ok";
   mode: "mock" | "live";
   service: "aerolens-api";
+}
+
+export interface WhitelistSource {
+  id: string;
+  publisher: string;
+  title: string;
+  url: string;
+  language: string;
+  sourceType: string;
+  retrievalStatus: RetrievalStatus;
+  checkedDate: string | null;
+  archived: boolean;
+}
+
+export interface LiveDataProvider {
+  id: string;
+  name: string;
+  url: string;
+  freeTierNote: string;
+  lastSuccessfulFetchAt: string | null;
+  enabled: boolean;
+}
+
+export interface SourceWhitelistCounts {
+  totalInRegistry: number;
+  approved: number;
+  excluded: number;
+  retrievalStatus: Record<RetrievalStatus, number>;
+}
+
+export interface SourceWhitelistResponse {
+  contractVersion: typeof CHAT_RESPONSE_CONTRACT_VERSION;
+  generatedAt: string;
+  counts: SourceWhitelistCounts;
+  sources: WhitelistSource[];
+  liveProviders: LiveDataProvider[];
+}
+
+export interface LiveFlightRecord {
+  flightNumber: string | null;
+  airline: string | null;
+  status: string | null;
+  scheduledAt: string | null;
+  scheduledAtLocal: string | null;
+  estimatedAt: string | null;
+  estimatedAtLocal: string | null;
+  actualAt: string | null;
+  actualAtLocal: string | null;
+  gate: string | null;
+  terminal: string | null;
+  origin: string | null;
+  destination: string | null;
+}
+
+export interface LiveFlightProvider {
+  id: string;
+  name: string;
+  url: string;
+  freeTierNote: string;
+}
+
+export interface LiveFlightBoardResponse {
+  contractVersion: typeof CHAT_RESPONSE_CONTRACT_VERSION;
+  direction: FlightDirection;
+  airport: {
+    iata: "KSC";
+    icao: "LZKZ";
+    name: string;
+  };
+  status: LiveFlightBoardStatus;
+  stale: boolean;
+  provider: LiveFlightProvider;
+  retrievedAt: string | null;
+  generatedAt: string;
+  timezone: "Europe/Bratislava";
+  reason?: string | null;
+  flights: LiveFlightRecord[];
+  source: SourceMetadata;
 }
